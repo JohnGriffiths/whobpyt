@@ -6,6 +6,12 @@ Papers using WhoBPyT
 Papers whose modelling is replicated step by step in the
 :ref:`examples gallery <examples-gallery>`:
 
+* Griffiths JD, Wang Z, Ather SH, Momi D, Rich S, Diaconescu A, McIntosh AR,
+  Shen K. **Deep Learning-Based Parameter Estimation for Neurophysiological
+  Models of Neuroimaging Data.** *bioRxiv* (2022).
+  `doi:10.1101/2022.05.19.492664 <https://doi.org/10.1101/2022.05.19.492664>`__
+  · Example: :ref:`ex-griffiths2022`
+
 * Momi D, Wang Z, Griffiths JD. **TMS-evoked responses are driven by recurrent
   large-scale network dynamics.** *eLife* (2023).
   `doi:10.7554/eLife.83232 <https://doi.org/10.7554/eLife.83232>`__

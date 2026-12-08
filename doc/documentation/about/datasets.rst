@@ -54,6 +54,13 @@ Overview
      - Evoked MEG for verb generation and noise trials, empirical and
        simulated source and sensor time series, lead field, structural
        weights and distances.
+   * - ``fetch_eggriffiths2022``
+     - :ref:`ex-griffiths2022`
+     - Hagmann 66-region connectome, synthetic BOLD and fitting results for
+       50 synthetic subjects; HCP resting-state BOLD and structural
+       connectivity (83-region Lausanne 2008 parcellation), fsaverage5
+       surfaces, and fitting results for three HCP subjects; single-node
+       bifurcation results.
 
 
 File details
@@ -86,6 +93,14 @@ File details
    (empirical and simulated time series), ``leadfield_3d.mat``,
    ``weights.csv`` (structural connectivity), ``distance.txt``, and
    ``info.pkl`` / ``info_nosubjinfo.pkl`` (MNE measurement info).
+
+``fetch_eggriffiths2022`` → ``~/.whobpyt/data/eg__griffiths2022``
+   ``hagmann/`` (``weights.txt`` connectome, ``bold_connectivity_66.txt``
+   synthetic BOLD, ``Syn_*.npy`` synthetic-subject fitting results),
+   ``hcp/`` (``weights_<subject>.txt``, ``<subject>_rfMRI_REST1_LR_*_ts.pkl``
+   region time series, ``fsav5_*`` surfaces and ``aparc`` annotations),
+   ``hcp_fits/`` (``fit_<subject>.npz`` fitting results),
+   ``bifurcation_results.npz`` and ``regime_search_I0_result.json``.
 
 
 Using your own data
