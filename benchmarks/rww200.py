@@ -70,8 +70,19 @@ def tasks(n_train=N_TRAIN_TASKS):
     return list(range(n_train)) + SBC_TASKS + ["cohort", "realsc"]
 
 
-def load_sc(path=DATA):
-    d = np.load(path)
+def data_path(path=None):
+    """sc.npz: ``path`` if given, else the lab copy if present, else downloaded
+    with :func:`whobpyt.datasets.fetchers.fetch_egschaefer200sc`."""
+    if path:
+        return path
+    if os.path.exists(DATA):
+        return DATA
+    from whobpyt.datasets.fetchers import fetch_egschaefer200sc
+    return os.path.join(fetch_egschaefer200sc(), "sc.npz")
+
+
+def load_sc(path=None):
+    d = np.load(data_path(path))
     return d["template"].astype(np.float64), d["sc"][d["train"]].astype(np.float64), \
         d["sc"][d["test"]].astype(np.float64), d["ids"][d["test"]]
 
@@ -146,7 +157,7 @@ def test_connectomes(task, template, train_sc, test_sc, pool_eps=0.0):
             {"test_index": torch.as_tensor(k)})
 
 
-def run_bank(task, data=DATA, pool_eps=0.0):
+def run_bank(task, data=None, pool_eps=0.0):
     from whobpyt.core import ParameterSet
     from whobpyt.inference import simulate_bank
     from whobpyt.simulate import ConnectomePrior
@@ -242,7 +253,7 @@ def _corr(a, b):
     return float(np.corrcoef(a, b)[0, 1])
 
 
-def evaluate(pca_k, threads, data=DATA, n_sbc_draws=500, n_draws=2000, n_train=N_TRAIN_TASKS):
+def evaluate(pca_k, threads, data=None, n_sbc_draws=500, n_draws=2000, n_train=N_TRAIN_TASKS):
     from whobpyt.analysis import FCPCA
     from whobpyt.inference import NPEEstimator
     torch.set_num_threads(threads)
@@ -377,7 +388,8 @@ def main(argv=None):
     p.add_argument("--index", type=int, help="bank: slurm array index into tasks()")
     p.add_argument("--task", help="bank: task number, 'cohort' or 'realsc'")
     p.add_argument("--n-train-tasks", type=int, default=N_TRAIN_TASKS)
-    p.add_argument("--data", default=DATA, help="sc.npz (template, sc, train, test, ids)")
+    p.add_argument("--data", default=None,
+                   help="sc.npz (template, sc, train, test, ids); default: lab copy or fetch_egschaefer200sc()")
     p.add_argument("--pool-eps", type=float, default=0.0)
     p.add_argument("--pca", type=int, default=0, help="FC-PCA components (0 = v2 only)")
     p.add_argument("--max-epochs", type=int, default=500)

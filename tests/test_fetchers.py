@@ -56,7 +56,8 @@ def server(monkeypatch):
     httpd.shutdown()
 
 
-def test_default_data_path():
+def test_default_data_path(monkeypatch):
+    monkeypatch.delenv("WHOBPYT_DATA", raising=False)
     assert fetchers.get_localdefaultdatapath() == os.path.expanduser("~/.whobpyt/data")
 
 
@@ -170,3 +171,40 @@ def test_momi2023_anatomy_only(monkeypatch, tmp_path):
         "stim_weights.npy", "sub_1_leadfield",
         "Schaefer2018_200Parcels_7Networks_order_FSLMNI152_2mm.Centroid_RAS.txt",
     }
+
+
+class _FakeGdown:
+    """Stands in for gdown: 'downloads' a Drive file ID by writing a zip."""
+
+    def __init__(self):
+        self.ids = []
+
+    def download(self, id, output, quiet=False):  # noqa: A002
+        self.ids.append(id)
+        with open(output, "wb") as f:
+            f.write(_zip_bytes())
+        return output
+
+
+def test_pull_folder_gdown_zip(monkeypatch, tmp_path):
+    fake = _FakeGdown()
+    monkeypatch.setattr(fetchers, "_gdown", lambda: fake)
+    out = fetchers.pull_folder("FILEID", "ds", dest_folder=str(tmp_path),
+                               download_method="gdown_zip")
+    assert fake.ids == ["FILEID"]
+    assert open(os.path.join(out, "sub", "two.txt")).read() == "2"
+    assert not os.path.exists(os.path.join(out, "download.zip"))
+
+
+def test_schaefer200sc_fetcher(monkeypatch, tmp_path):
+    fake = _FakeGdown()
+    monkeypatch.setattr(fetchers, "_gdown", lambda: fake)
+    monkeypatch.setattr(fetchers, "SCHAEFER200_SC_GDRIVE_ID", "SCID")
+    out = fetchers.fetch_egschaefer200sc(dest_folder=str(tmp_path))
+    assert out == os.path.join(str(tmp_path), "eg__schaefer200_sc")
+    assert fake.ids == ["SCID"] and os.path.isfile(os.path.join(out, "one.txt"))
+
+
+def test_data_folder_env_override(monkeypatch, tmp_path):
+    monkeypatch.setenv("WHOBPYT_DATA", str(tmp_path))
+    assert fetchers.get_localdefaultdatapath() == str(tmp_path)

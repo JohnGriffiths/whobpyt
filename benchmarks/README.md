@@ -232,7 +232,8 @@ in its `STATUS.md`) with the current API.
   sig_xi=0.1)` as the nuisance of `simulate_bank`. It supplies each
   simulation's connectome and, as the `node_gain` target, its least-squares
   node gains relative to the template. SCs are read from the prototype's
-  `data/sc.npz` (`--data`); nothing HCP-derived is copied into the repo (the
+  `data/sc.npz` (`--data`) on the lab machine, otherwise from
+  `fetch_egschaefer200sc()` (Google Drive zip); nothing HCP-derived is copied into the repo (the
   test sets' connectomes are redrawn from it, seeded, at evaluation).
 - **Features:** `bold_node_summaries(bold, template, sc_weighted=True)`
   (1612, "v2"), optionally plus `FCPCA(500)` scores fitted on the first 8

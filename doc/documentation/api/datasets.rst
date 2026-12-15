@@ -12,6 +12,7 @@ it is called and returns the folder it was saved to. See
 .. autofunction:: fetch_egmomi2025
 .. autofunction:: fetch_egismail2026
 .. autofunction:: fetch_eggriffiths2022
+.. autofunction:: fetch_egschaefer200sc
 .. autofunction:: get_localdefaultdatapath
 
 Older datasets

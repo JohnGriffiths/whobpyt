@@ -105,13 +105,14 @@ def pull_folder(dlcode, newfolder_name, dest_folder=None, download_method='wget'
     Parameters
     ----------
     dlcode : str
-        URL of a zip archive (``download_method='wget'``) or a Google Drive
-        folder ID (``'gdown'``).
+        URL of a zip archive (``download_method='wget'``), a Google Drive
+        folder ID (``'gdown'``) or the Google Drive file ID of a zip archive
+        (``'gdown_zip'``). Zip archives are extracted into the new folder.
     newfolder_name : str
         Name of the folder to create inside ``dest_folder``.
     dest_folder : str | None
         Parent folder. Defaults to :func:`get_localdefaultdatapath`.
-    download_method : {'wget', 'gdown'}
+    download_method : {'wget', 'gdown', 'gdown_zip'}
 
     Returns
     -------
@@ -129,9 +130,12 @@ def pull_folder(dlcode, newfolder_name, dest_folder=None, download_method='wget'
     os.makedirs(dest_folder, exist_ok=True)
     tmp_folder = tempfile.mkdtemp(dir=dest_folder, prefix='.%s-' % newfolder_name)
     try:
-        if download_method == 'wget':
+        if download_method in ('wget', 'gdown_zip'):
             zip_path = os.path.join(tmp_folder, 'download.zip')
-            _download_url(dlcode, zip_path)
+            if download_method == 'wget':
+                _download_url(dlcode, zip_path)
+            elif _gdown().download(id=dlcode, output=zip_path, quiet=False) is None:
+                raise RuntimeError('Failed to download Google Drive file %s' % dlcode)
             with zipfile.ZipFile(zip_path) as zf:
                 zf.extractall(tmp_folder)
             os.remove(zip_path)
@@ -141,7 +145,7 @@ def pull_folder(dlcode, newfolder_name, dest_folder=None, download_method='wget'
             if not out:
                 raise RuntimeError('Failed to download Google Drive folder %s' % dlcode)
         else:
-            raise ValueError("download_method must be 'wget' or 'gdown', got %r"
+            raise ValueError("download_method must be 'wget', 'gdown' or 'gdown_zip', got %r"
                              % (download_method,))
         if os.path.isdir(newfolder):
             os.rmdir(newfolder)  # only reached if it exists and is empty
@@ -371,6 +375,49 @@ def fetch_eggriffiths2022(dest_folder=None, redownload=False):
         shutil.rmtree(newfolder)
     return pull_folder(osf_folder_url, newfolder_name='eg__griffiths2022',
                        dest_folder=dest_folder, download_method='wget')
+
+
+# --------------------------------------------------------------------------
+# Datasets hosted on Google Drive as zip archives (until they move to OSF)
+# --------------------------------------------------------------------------
+
+#: Google Drive file ID of ``eg__schaefer200_sc.zip``.
+SCHAEFER200_SC_GDRIVE_ID = '1G28Fpg1ljY79x4ZQ235BK61ddSUiN0E6'
+
+
+def fetch_egschaefer200sc(dest_folder=None, redownload=False):
+    """Fetch the Schaefer-200 structural connectomes (200 HCP subjects).
+
+    Used by the 200-region fMRI benchmark (``benchmarks/rww200.py``). The
+    folder ``eg__schaefer200_sc`` holds ``sc.npz`` with ``sc`` (200, 200, 200)
+    subject connectomes, the group ``template`` (200, 200) and its ``mask``,
+    the ``train`` (180) / ``test`` (20) subject split and HCP subject ``ids``;
+    ``README.txt`` describes them. Downloaded from Google Drive as one zip
+    (needs ``gdown``).
+
+    Parameters
+    ----------
+    dest_folder : str | None
+        Parent folder. Defaults to :func:`get_localdefaultdatapath`.
+    redownload : bool
+        If True, delete any existing copy and download again.
+
+    Returns
+    -------
+    str
+        The folder containing the data.
+    """
+    if dest_folder is None:
+        dest_folder = get_localdefaultdatapath()
+    newfolder = os.path.join(dest_folder, 'eg__schaefer200_sc')
+    if redownload and os.path.isdir(newfolder):
+        shutil.rmtree(newfolder)
+    if SCHAEFER200_SC_GDRIVE_ID is None and not os.path.isdir(newfolder):
+        raise FileNotFoundError(
+            '%s not found and eg__schaefer200_sc.zip is not online yet; '
+            'unzip it there by hand.' % newfolder)
+    return pull_folder(SCHAEFER200_SC_GDRIVE_ID, newfolder_name='eg__schaefer200_sc',
+                       dest_folder=dest_folder, download_method='gdown_zip')
 
 
 # --------------------------------------------------------------------------
