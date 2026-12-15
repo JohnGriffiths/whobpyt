@@ -32,6 +32,10 @@ _repo = os.environ.get("WHOBPYT_DOCS_REPO") or os.environ.get("GITHUB_REPOSITORY
     or "GriffithsLab/whobpyt"
 gh_owner, gh_repo = _repo.split("/", 1)
 site_url = f"https://{gh_owner.lower()}.github.io/{gh_repo}/"
+# Branch the Colab notebooks install whobpyt from: the branch being built on
+# GitHub Actions (the PR's source branch for pull requests), else main.
+gh_branch = os.environ.get("WHOBPYT_DOCS_BRANCH") or os.environ.get("GITHUB_HEAD_REF") \
+    or os.environ.get("GITHUB_REF_NAME") or "main"
 
 # -- General configuration ---------------------------------------------------
 
@@ -117,6 +121,15 @@ numpydoc_xref_ignore = {
 
 sphinx_gallery_conf = {
     "examples_dirs": ["../examples"],
+    # First cell of every downloadable/Binder/Colab notebook: installs whobpyt
+    # when the notebook runs in Google Colab (does nothing elsewhere). The
+    # "Open in Colab" buttons are added by _static/colab.js.
+    "first_notebook_cell": (
+        "# Running in Google Colab? This installs whobpyt and the example extras.\n"
+        "import sys\n"
+        "if 'google.colab' in sys.modules:\n"
+        f"    %pip install -q \"whobpyt[examples] @ git+https://github.com/{gh_owner}/{gh_repo}.git@{gh_branch}\""
+    ),
     "gallery_dirs": ["auto_examples"],
     "doc_module": ("whobpyt",),
     "backreferences_dir": "generated",
@@ -157,6 +170,7 @@ html_baseurl = site_url  # used for <link rel="canonical">
 html_favicon = "_static/favicon.ico"
 html_static_path = ["_static"]
 html_css_files = ["style.css", "css/fix-sidebar.css"]
+html_js_files = ["colab.js"]
 html_show_sourcelink = False
 html_copy_source = False
 html_show_sphinx = False

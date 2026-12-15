@@ -452,3 +452,17 @@ figure.wn-figure figcaption {
   transform: translateY(-2px);
   transition: transform 0.15s ease-in-out;
 }
+
+/* "Open in Colab" / Binder buttons on example pages (added by colab.js) */
+.colab-launch-bar {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.25rem 0 1.25rem;
+}
+.colab-launch-bar img { height: 22px; width: auto !important; }
+.colab-badge-link.colab-bottom { margin-left: 0.6rem; }
+.colab-badge-link.colab-bottom img { height: 22px; vertical-align: middle; }
+.binder-badge { display: flex; align-items: center; }
+.binder-badge img { vertical-align: middle; }
+.colab-launch-bar a:hover img, .binder-badge a:hover img { opacity: 0.85; }
