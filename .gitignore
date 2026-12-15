@@ -127,3 +127,9 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Benchmark artefacts too large for git (simulation banks, trained networks, slurm logs)
+benchmarks/results/**/*.pt
+benchmarks/results/rww200/bank/
+benchmarks/results/**/*.log
+runs/

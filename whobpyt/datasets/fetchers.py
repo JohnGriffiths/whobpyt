@@ -24,8 +24,12 @@ _TIMEOUT = 60  # seconds, per network read
 
 
 def get_localdefaultdatapath():
-    """Return the default data folder (``~/.whobpyt/data``, expanded)."""
-    return os.path.expanduser(WHOBPYT_DATA_FOLDER)
+    """Return the default data folder.
+
+    ``$WHOBPYT_DATA`` if set (use it to keep multi-GB example datasets off a
+    small home quota), otherwise ``~/.whobpyt/data``; ``~`` is expanded.
+    """
+    return os.path.expanduser(os.environ.get('WHOBPYT_DATA') or WHOBPYT_DATA_FOLDER)
 
 
 # --------------------------------------------------------------------------

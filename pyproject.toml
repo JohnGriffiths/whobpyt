@@ -21,6 +21,7 @@ classifiers = [
 ]
 # Only what the whobpyt package itself imports.
 dependencies = [
+    "pyyaml",
     "torch",
     "numpy",
     "scipy",
@@ -55,9 +56,15 @@ docs = [
 test = [
     "pytest",
 ]
+sbi = [
+    "sbi",          # simulation-based inference backend (whobpyt.inference.sbi.run_npe)
+]
 dev = [
     "whobpyt[examples,docs,test]",
 ]
+
+[project.scripts]
+whobpyt = "whobpyt.cli:main"
 
 [project.urls]
 Homepage = "https://griffithslab.github.io/whobpyt/"
@@ -73,3 +80,5 @@ include = ["whobpyt*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]   # always test this checkout, even if another copy is installed
+markers = ["slow: longer-running tests (deselect with -m 'not slow')"]

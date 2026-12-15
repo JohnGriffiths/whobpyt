@@ -8,11 +8,18 @@ package, organised by sub-module.
 
 .. toctree::
    :maxdepth: 2
+   :caption: Current API
 
+   Parameters and priors <core>
    Models <models>
-   Data types <datatypes>
-   Objective functions <optimization>
-   Model fitting & simulation <run>
+   Simulation <simulate>
+   Inference <inference>
+   Analysis <analysis>
    Datasets <datasets>
    Visualization <visualization>
-   Base classes <base_classes>
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Legacy API
+
+   legacy

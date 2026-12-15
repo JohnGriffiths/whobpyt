@@ -11,46 +11,58 @@ Glossary
       In this project, a neural mass model coupled by a structural connectivity matrix (``sc``), with optional distance-based delays (``dist``) and a measurement model.
 
    Neural mass model (NMM)
-      A reduced biophysical model of population activity per region. In WhoBPyT, NMMs inherit from ``whobpyt.datatypes.AbstractNeuralModel``.
+      A reduced biophysical model of population activity per region. In WhoBPyT, models subclass ``whobpyt.models.NeuralMassModel`` (``JansenRit``, ``WongWang``, ``LinearNetwork``).
 
    Structural connectivity (SC)
-      The inter-regional coupling matrix used for long-range interactions (for example ``sc`` in ``JansenRitModel``), often derived from diffusion MRI tractography.
+      The inter-regional coupling matrix used for long-range interactions (the ``sc`` argument of a model), often derived from diffusion MRI tractography.
 
    Distance matrix
-      Pairwise inter-regional distances (``dist``), used to compute integer delay indices in delayed coupling terms.
+      Pairwise inter-regional distances (``dist``). Divided by the conduction parameter ``mu``, they give delays in output samples.
 
    Lead field matrix
-      A source-to-sensor projection matrix (``lm``) used to map simulated source activity to M/EEG channel space.
+      A source-to-sensor projection matrix (``lead_field``, parameter ``lm``) that maps simulated source activity to M/EEG channel space.
 
    State variables
-      Dynamical variables integrated by the model at each step. For ``JansenRitModel`` these are ``E``, ``Ev``, ``I``, ``Iv``, ``P``, and ``Pv``.
+      Dynamical variables integrated by the model at each step. ``JansenRit``: ``P``, ``E``, ``I`` and their velocities ``Pv``, ``Ev``, ``Iv``. ``WongWang``: ``E``, ``I`` and the haemodynamic ``x``, ``f``, ``v``, ``q``.
 
    Output variables
-      Simulated observables exposed by a model for fitting. For the current Jansen-Rit implementation, ``output_names = ["eeg"]``.
+      Simulated observables exposed by a model for fitting (``output_names``): ``eeg`` for ``JansenRit``, ``bold`` for ``WongWang``.
 
-   Timeseries
-      The ``whobpyt.datatypes.Timeseries`` container for empirical or simulated data, typically shaped as ``num_regions x ts_length``.
+   Batch dimension
+      The leading dimension ``B`` of every parameter value, state and output. It carries parameter sweeps, multi-start fits, noise ensembles and posterior draws, so these run as one simulation.
 
-   Windowed fitting
-      A training pattern where longer recordings are split into windows (``Timeseries.windowedTensor``), and gradients are backpropagated window-by-window.
-
-   Objective function / loss
-      A differentiable criterion minimized during fitting, implemented via ``AbstractLoss`` and concrete classes such as ``CostsTS``, ``CostsFC``, and ``CostsMean``.
-
-   Prior loss
-      A regularization term from ``AbstractLoss.prior_loss`` that penalizes deviation from parameter priors when hyperparameters are fit.
+   Raw value
+      The unconstrained number an optimiser or posterior works on. A parameter's constraint maps it to the parameter value (``Positive``: exp; ``Interval``: scaled sigmoid).
 
    Parameter object
-      The ``whobpyt.datatypes.Parameter`` class storing a value, optional prior mean/precision, and flags controlling whether values and/or priors are trainable.
+      ``whobpyt.core.Param``: a value, whether it is fitted, a constraint and a prior. ``ParameterSet`` holds a model's parameters.
 
-   Fitting paradigm
-      A training workflow class (for example ``ModelFitting``, ``FittingBatch``, ``FittingFNGFPG``) that defines simulation, optimization, and bookkeeping behavior.
+   Windowed fitting
+      Truncated back-propagation through time: the recording is split into windows. Each window is simulated from the state the previous one reached, and gradients flow back through one window at a time.
 
-   FNG-FPG
-      ``FittingFNGFPG`` ("Forward No Gradient, Forward Parallel Gradient"), a specialized approach for long simulations using a serial pass for initial conditions and a gradient-enabled blocked pass.
+   Noise ensemble
+      ``n_noise`` simulations of the same parameters with independent noise. Fits compare the ensemble mean with the data and correct for the ensemble variance (``debias``).
 
-   Training statistics
-      The ``TrainingStats`` record of losses, tracked parameters, and selected matrices (for example fitted connectivity/lead-field terms) across optimization.
+   Objective function / loss
+      A differentiable criterion minimised during fitting, subclassing ``whobpyt.inference.Objective``, e.g. ``GaussianTimeSeries``, ``FCCorrelation``, ``PSDLogMSE``. A likelihood (``is_likelihood = True``) is needed for calibrated posteriors.
+
+   Whitened likelihood
+      A Gaussian likelihood applied to residuals passed through a ``NoiseWhitener``, which removes their temporal and spatial correlations.
+
+   MAP estimate
+      Maximum a posteriori: the parameter values minimising the negative log posterior. This is what ``Fitter`` with ``prior_weight='auto'`` finds.
+
+   Laplace approximation
+      A Gaussian posterior centred at the mode, with covariance from the inverse curvature of the negative log posterior (``inference.laplace``).
+
+   Neural posterior estimation (NPE)
+      Simulation-based inference: a neural density estimator is trained on simulated (parameters, summary statistics) pairs to give ``p(parameters | statistics)`` for any data set (``inference.npe``).
+
+   Summary statistics
+      Low-dimensional features of the data used by NPE, e.g. BOLD autocorrelation and FC statistics (``analysis.bold_summaries``).
 
    External input / stimulus
-      The ``u`` or ``external`` input tensor supplied to forward simulation for resting-state (often zero) or evoked/stimulus-driven modeling.
+      The input tensor ``(B or 1, regions, samples, steps_per_sample)`` supplied to a simulation, built with ``whobpyt.simulate.stimuli``. It is zero for resting-state modelling.
+
+   Legacy API
+      The original classes (``ModelFitting``, ``JansenRitModel``, ``whobpyt.datatypes.Parameter`` and ``Timeseries``, ``Costs*``). They are kept working and used by the paper replications; see :ref:`legacy-api`.

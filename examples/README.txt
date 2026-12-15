@@ -4,12 +4,23 @@ WhoBPyT Examples
 ================
 
 Worked examples showing how to use WhoBPyT to build, fit, and analyse
-whole-brain models of neuroimaging and neurophysiology data. Most examples
-reproduce the main analyses of a published paper. Each one can be downloaded
-as a Python script or a Jupyter notebook using the links at the bottom of the
-example page.
+whole-brain models of neuroimaging and neurophysiology data. Each one can be
+downloaded as a Python script or a Jupyter notebook using the links at the
+bottom of the example page.
 
-Start with :ref:`ex-getting-started` for a quick demonstration of fitting
-mechanics on a toy network. Continue with :ref:`ex-getting-started-connectome`
-for real anatomical connectivity, alternative stimulation sites, and fitting
-to synthetic evoked responses before moving on to empirical paper examples.
+**Tutorials** (current API):
+
+* :ref:`ex-getting-started`: simulate and fit a Jansen-Rit model on a toy
+  network, with posterior uncertainty. Start here.
+* :ref:`ex-api-tour`: a quick tour of parameters, batched sweeps,
+  multi-start fitting, Laplace and variational posteriors.
+* :ref:`ex-getting-started-connectome`: real anatomy (Schaefer-200),
+  alternative stimulation sites, propagation, and fitting synthetic
+  evoked responses.
+* :ref:`ex-tmseeg`: fit a whole-brain model to an empirical TMS-evoked
+  potential.
+* :ref:`ex-fmri-npe`: resting-state fMRI with the reduced Wong-Wang model
+  and neural posterior estimation.
+
+**Paper replications** reproduce published analyses with the original code
+kept in ``whobpyt.archive`` (Momi et al. 2023, 2025; Ismail et al. 2026).

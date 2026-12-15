@@ -3,277 +3,170 @@
 Algorithms and other implementation details
 ===========================================
 
-This page describes *how* WhoBPyT actually simulates and fits Whole Brain Models (WBMs), as
-distinct from the :doc:`architecture` page, which describes how the classes are organized.
-In short: a WBM is implemented as a PyTorch ``nn.Module`` whose
-``forward()`` method numerically integrates a set of coupled differential equations, and
-"fitting" the model means backpropagating a loss computed from the simulated output through
-that numerical integration in order to update the equations' parameters with gradient
-descent. The sections below unpack each part of that pipeline: the numerical solver, the
-connectivity/delay machinery, how parameters and priors are represented, the objective
-functions, and the windowed training loop that ties it all together.
-WhoBPyT is organized around composable building blocks for differentiable whole-brain modeling:
+This page describes how WhoBPyT simulates whole-brain models and estimates
+their parameters. The :doc:`architecture` page describes how the classes are
+organised. The legacy fitting loop (``ModelFitting``) is described under
+:ref:`legacy-implementation`.
 
-* **Model classes** in ``whobpyt.models`` implement neural dynamics and forward simulation.
-* **Datatypes** in ``whobpyt.datatypes`` define shared interfaces and containers (for example ``AbstractNeuralModel``, ``Parameter``, ``Timeseries``, ``TrainingStats``).
-* **Objective functions** in ``whobpyt.optimization`` implement fitting criteria such as time-series error and FC-based losses.
-* **Fitting paradigms** in ``whobpyt.run`` implement optimization workflows (for example ``ModelFitting``, ``FittingBatch``, ``FittingFNGFPG``).
-
-The current mainline model implementation is the Jansen-Rit neural mass model
-(``whobpyt/models/jansen_rit/jansen_rit.py``), with state variables
-``E``, ``Ev``, ``I``, ``Iv``, ``P``, ``Pv`` and output ``eeg``.
-
-Core simulation and training flow
----------------------------------
-
-At a high level, model fitting uses gradient-based optimization over parameters
-registered as trainable ``torch.nn.Parameter`` objects through ``AbstractNeuralModel.setModelParameters``.
-
-The standard ``ModelFitting.train`` workflow is:
-
-#. Initialize model state and (if used) delay history via ``createIC`` and ``createDelayIC``.
-#. Convert empirical recordings into windows with ``Timeseries.windowedTensor``.
-#. For each epoch and each window, call the model ``forward`` pass.
-#. Compute loss via a selected objective function (and optional prior terms).
-#. Backpropagate with ``loss.backward()`` and update parameters using Adam optimizers.
-#. Store fit diagnostics in ``TrainingStats``.
-
-Within ``JansenRitModel.forward``, numerical integration is implemented as an
-explicit Euler update over ``steps_per_TR`` integration steps per sampled output
-time point, with:
-
-* local population interactions,
-* long-range coupling weighted by structural connectivity (``sc``),
-* optional distance-based delays (``dist``),
-* optional Laplacian-like self-coupling terms,
-* stochastic input noise and external drive.
-
-Objective functions and priors
-------------------------------
-
-The optimization module provides reusable loss components, including:
-
-* ``CostsTS``: time-series RMSE-style loss,
-* ``CostsFC`` / ``CostsFixedFC``: FC similarity based on lower-triangle Pearson-correlation structure,
-* ``CostsMean``: target mean-value matching for selected variables.
-
-``AbstractLoss.prior_loss`` provides a prior-based penalty term when fitting
-parameter hyperparameters (for example prior mean/precision in ``Parameter`` objects).
-
-Alternative fitting paradigms
------------------------------
-
-Besides ``ModelFitting``, the repository includes:
-
-* ``FittingBatch``: batched simulation/optimization workflow,
-* ``FittingFNGFPG``: a serial-forward then blocked-gradient workflow for long-duration simulations.
-
-These paradigms reuse the same model/loss abstractions, so objective functions
-and model classes can be mixed as long as tensor shapes and expected keys align.
-
-Data handling in practice
--------------------------
-
-The repository includes both synthetic generators (for example ``datasets.generators.gen_cube``)
-and dataset fetchers (``datasets.fetchers``) for example and reproduction workflows.
-Common data objects across fitting APIs are:
-
-* structural connectivity matrices,
-* distance matrices for delays,
-* lead-field matrices for source-to-sensor mapping,
-* empirical ``Timeseries`` objects in region- or channel-space.
-
-Relation to published work
---------------------------
-
-WhoBPyT's implementation follows the same general project direction described in
-the published and linked work: differentiable large-scale neural modeling in
-PyTorch, fitted against empirical neuroimaging/neurophysiology targets.
-
-In this repository, that relation is visible through:
-
-* explicit dataset helpers and example paths named for these studies (for example
-  ``fetch_MomiEtAlELife2023``, ``fetch_egmomi2025``, ``fetch_egismail2026``),
-* archived/deprecated study-specific code under ``whobpyt/depr/*``,
-* core reusable abstractions in ``datatypes``, ``models``, ``optimization``, and ``run`` used to support similar workflows across studies.
-
-References:
-
-* `Momi et al. (2023), eLife <https://elifesciences.org/articles/83232>`_
-* `Momi et al. (2025), Nature Communications <https://www.nature.com/articles/s41467-025-58187-6>`_
-* `Ismail et al. (2026), Nature Communications <https://www.nature.com/articles/s41467-026-71918-7>`_
-
-Simulation as a recurrent computation graph
---------------------------------------------
-
-Every model in ``whobpyt.models`` (e.g. ``JansenRitModel``) subclasses
-``AbstractNeuralModel``, which in turn subclasses ``torch.nn.Module``. Its ``forward()``
-method advances the model's state variables (e.g. the current and voltage of the pyramidal,
-excitatory, and inhibitory populations in the Jansen-Rit model) forward in time using a
-fixed-step explicit numerical solver, currently the **forward Euler method**:
-
-.. math::
-
-   x_{t + \Delta t} = x_t + \Delta t \cdot f(x_t, \theta)
-
-where :math:`f` is the model's system of ODEs/SDEs and :math:`\theta` is the set of model
-parameters (see `Parameters and priors`_ below). Because integration is expressed with
-standard PyTorch tensor operations, the entire sequence of Euler updates is a differentiable
-computation graph: gradients of any scalar function of the simulated output (i.e. an
-objective/loss function) can be backpropagated all the way through the numerical solver to
-the model's parameters, using PyTorch's automatic differentiation (``autograd``). This is the
-central mechanism that WhoBPyT exploits and the reason for implementing WBMs in PyTorch
-rather than, say, NumPy or MATLAB: it turns classical parameter estimation for neural mass
-models into a deep-learning-style optimization problem.
-
-Simulation time is organized into four nested loops, matching the loops used in
-``ModelFitting.train()``:
-
-1. **Epochs** — full passes through the training dataset.
-2. **Recordings** — one or more empirical time series (each represented as a
-   ``Timeseries``/``Recording`` object) that make up a training dataset.
-3. **Windows** — each recording is split into fixed-length windows of ``TPperWindow`` time
-   points; one gradient update happens per window.
-4. **Integration steps** — within a window, the solver takes many small time steps
-   (``step_size``) for every simulated output sample (``steps_per_TR``), and only the state
-   at the end of each ``steps_per_TR`` block is kept as one time point of simulated output.
-
-This nesting is what allows the very small integration step required for numerical stability
-(fractions of a millisecond) to coexist with the much coarser sampling rate of the empirical
-neuroimaging data (e.g. TR of ~1s for fMRI, ~1ms for EEG).
+In short: a model is a PyTorch ``nn.Module`` whose ``forward`` integrates
+coupled stochastic differential equations with tensor operations. The whole
+simulation is therefore differentiable, and parameters can be fitted by
+back-propagating a data-fit objective through it. Because every tensor has a
+batch dimension, one simulation can carry many parameter sets or noise
+realisations. Noise ensembles, multi-start fits, posterior draws and
+simulation banks for NPE all build on that.
 
 
-Connectivity, gains, and delays
---------------------------------
+Simulation
+----------
 
-Whole Brain Models couple many local neural mass "nodes" (one per brain region/ROI) through a
-structural connectivity (SC) matrix. WhoBPyT treats the *strength* of these connections as
-learnable in the same way as any other model parameter:
+Integration
+   Fixed-step Euler-Maruyama. Each output sample (1 ms for EEG; one TR for
+   BOLD) is ``steps_per_sample = sample_period / dt`` integration steps.
+   Jansen-Rit: ``dt = 0.1`` ms, 10 steps per sample. Wong-Wang: ``dt =
+   0.05``, 14 steps per TR, as in the original code (``0.75 // 0.05`` is 14 in
+   floating point).
 
-- A raw SC matrix (from tractography, for example) is supplied at model construction.
-- If ``use_fit_gains=True``, an additional learnable gain matrix (or matrices, e.g.
-  ``w_p2e``, ``w_p2i``, ``w_p2p`` for pyramidal-to-excitatory, pyramidal-to-inhibitory, and
-  pyramidal-to-pyramidal connections in the Jansen-Rit model) is exponentiated,
-  elementwise-multiplied with the SC matrix, and normalized, so that the *effective*
-  connectivity used at each forward pass is always non-negative and can be optimized
-  by gradient descent without leaving that constraint.
-- If ``use_laplacian=True``, a graph-Laplacian term (row sums placed on the diagonal, with a
-  negative sign) is added to the connectivity operator, which is a common way of keeping
-  large-scale network dynamics stable when connection weights are themselves being learned.
+Delays (Jansen-Rit)
+   A history buffer of the pyramidal output, one column per past sample,
+   travels with the state. The delay from region *i* to *j* is ``dist_ij /
+   mu`` samples. ``delay_mode='legacy'`` truncates it to an integer
+   (reproducing the original code, with no gradient for ``mu``).
+   ``'linear'`` interpolates between samples, so ``mu`` can be fitted. The
+   lookup is a single gather on the flattened ``(B, N·D)`` history; its cost
+   grows with N², not N² × history length.
 
-Conduction delays between nodes are handled with an explicit **delay buffer**: a rolling
-history ``hE`` of a state variable (e.g. the pyramidal population current) is kept for as
-many past integration steps as the longest delay requires. At every step, each node's delayed
-input is read out of this buffer at an index computed from a distance matrix and a
-conduction-velocity-like parameter (``mu``), i.e. ``delay = distance / mu``. The buffer is
-carried over between windows (but, as described below, detached from the autograd graph),
-so that delayed dynamics are continuous across the training loop even though the loss is only
-backpropagated through one window at a time.
+Noise
+   Drawn from a ``torch.Generator``. Fits can replay the same noise
+   (``fixed_noise=True``) or use fresh noise every epoch.
 
+Batching
+   ``Simulator.run(values={name: (B, ...)})`` and ``Simulator.sweep``
+   simulate B parameter sets at once, with independent noise. A test
+   requirement for every model: each batch member evolves exactly as if
+   simulated alone.
+
+
+Fitting (``Fitter``)
+--------------------
+
+Windowed truncated back-propagation
+   The recording is split into windows (e.g. 100 samples). For each
+   window the model is simulated from the state the previous window
+   reached, the objective is evaluated, gradients flow back through that
+   window only, and the state is detached and carried on. ``rewarmup``
+   re-settles the model from rest before each epoch.
 
 Parameters and priors
-----------------------
+   Adam acts on raw values. With ``prior_weight='auto'`` the negative log
+   prior is spread over the windows, so one epoch minimises the negative
+   log posterior (MAP). On a log scale (``Positive``) the learning rate is
+   a relative step; ``lr=0.01`` is the benchmarked default.
 
-Every model-specific numerical constant (e.g. ``A``, ``a``, ``B``, ``b`` in the Jansen-Rit
-model) is wrapped in a small ``Parameter`` object (``whobpyt.datatypes.Parameter``)
-rather than being a plain float. This wrapper is what lets the same model class support a
-spectrum of use cases, from a completely fixed forward simulation to a fully hierarchical
-Bayesian-flavoured fit, with no change to the equations themselves. A ``Parameter`` stores:
+Noise ensembles
+   A noisy model's single simulation differs from a trial-averaged
+   recording by its own noise. Minimising the squared error then favours
+   parameters that suppress noise. With ``n_noise=K``, each parameter set is
+   simulated K times. The objective compares the ensemble mean with the
+   data and subtracts the ensemble variance over K, an unbiased estimate of
+   the expected squared error.
 
-- ``val`` — the current value (or, for spatially-varying parameters, one value per node).
-- ``prior_mean`` / ``prior_precision`` — an optional Gaussian prior on the value.
-- ``fit_par`` — whether ``val`` should be registered as a ``torch.nn.Parameter`` and thus
-  optimized directly.
-- ``fit_hyper`` — whether the *prior* itself (``prior_mean``/``prior_precision``) should also
-  be optimized, giving a second, hierarchical level of learnable "hyperparameters".
-- ``asLog`` — whether ``val`` is internally stored in log-space, which is a simple and
-  effective way of constraining a parameter (e.g. a rate constant or standard deviation) to
-  stay positive throughout optimization without needing a constrained optimizer.
+Correlated-noise likelihood (``NoiseWhitener``)
+   Residuals of an evoked response are temporally and spatially correlated
+   (ongoing oscillations, volume conduction). Treating them as independent
+   makes posteriors 3–30× too narrow. ``NoiseWhitener`` estimates, from
+   single trials or model simulations:
 
-``AbstractNeuralModel.setModelParameters()`` walks over all ``Parameter`` attributes of a
-model's params object and sorts them into two groups, ``modelparameter`` and
-``hyperparameter``, which are optimized with two separate ``torch.optim.Adam`` instances (see
-`Training loop`_) — this is what allows model parameters and their priors to be updated with
-independent learning rates.
+   * a projection that removes the null space (e.g. an average reference);
+   * a least-squares autoregressive filter per component;
+   * a time-varying scale;
+   * a spatial whitening matrix.
 
+   ``GaussianTimeSeries(whiten=W)`` then applies the Gaussian likelihood to
+   whitened residuals.
 
-Objective functions
----------------------
-
-Objective/loss functions subclass ``AbstractLoss`` and implement a ``main_loss(simData,
-empData)`` method that compares a simulated output (indexed out of the model's forward-pass
-output dictionary by a ``simKey`` such as ``"eeg"`` or ``"bold"``) against the corresponding
-empirical data for that training window. Several are provided out of the box, operating over
-different summary statistics of the signal rather than the raw time series itself, which
-tends to be more robust to arbitrary phase/timing mismatches between simulated and empirical
-data:
-
-- **CostsFC** — correlation between simulated and empirical functional connectivity (FC)
-  matrices.
-- **CostsTS** — direct time series similarity.
-- **CostsPSD** — power spectral density similarity.
-- **CostsMean** — target mean value of a state variable.
-
-The total loss used for backpropagation is the data-fit term above plus an optional
-**prior loss**, computed generically by ``AbstractLoss.prior_loss()`` for every parameter
-that has ``fit_hyper=True``:
-
-.. math::
-
-   \mathcal{L}_{\text{prior}} = \sum_{\theta}
-       \big(\lambda + \text{precision}_\theta\big)\,\big(\theta - \mu_\theta\big)^2
-       - \log\big(\lambda + \text{precision}_\theta\big)
-
-This is a Gaussian negative log-likelihood penalty that pulls each hierarchically-fit
-parameter back towards its (also-learnable) prior mean, weighted by its (also-learnable)
-prior precision — i.e. the model is discouraged from moving a parameter far from its prior
-unless the data strongly support it. Custom objective functions (e.g.
-``custom_cost_JR.py``) simply combine ``main_loss`` and ``prior_loss`` terms, optionally with
-their own weighting.
+Multi-start
+   ``n_starts=S`` optimises S parameter sets as one batch and reports the
+   best.
 
 
-Training loop
----------------
+Posteriors
+----------
 
-``ModelFitting.train()`` (``whobpyt.run.model_fitting``) implements gradient-based fitting as
-**truncated backpropagation through time (BPTT)**:
+Laplace (``laplace``)
+   A Gaussian at the mode, with covariance from the curvature of the
+   negative log posterior with respect to the raw parameters.
 
-1. At the start of each recording, a short *warm-up* period (100 windows on the first epoch,
-   ``warmupWindow`` thereafter) is simulated with gradients disabled, purely to let the state
-   variables and delay buffer settle away from their arbitrary initial conditions.
-2. For each subsequent window, the model is run forward for exactly one window's worth of
-   time points, a loss is computed against the corresponding empirical window, and
-   ``loss.backward()`` is called.
-3. Both optimizers (``modelparameter_optimizer`` and ``hyperparameter_optimizer``, each
-   ``torch.optim.Adam``, optionally with a ``OneCycleLR`` schedule) take a step.
-4. Critically, the state (``X``) and delay buffer (``hE``) that are carried forward into the
-   *next* window are **detached** from the autograd graph before the next window starts
-   (``X = next_window['current_state'].detach().clone()``). This bounds the length of the
-   computation graph that gradients are backpropagated through to a single window, which
-   keeps memory and compute roughly constant regardless of how long the empirical recording
-   is, at the cost of gradients not seeing the effect of a parameter change on windows before
-   the current one. This is what makes training WBMs on long recordings (whole resting-state
-   scans, for example) tractable.
+   * **Window starts:** by default (``starts='fixed'``) each window starts
+     from the state the model reaches at the current values, held fixed
+     under perturbation, as in truncated back-propagation. The objective is
+     then a sum of independent window terms, accumulated window by window.
+     ``starts='consistent'`` instead re-settles the model and simulates the
+     whole recording at every evaluated point (common noise; gradient and
+     Jacobian by central differences): the objective the data define,
+     without truncation.
+   * **Curvature:** by default the Gauss-Newton (Fisher) matrix ``JᵀJ`` of
+     the whitened ensemble-mean residual. ``J`` comes from central
+     differences with common noise, with no autograd graph. The ensemble
+     mean's Jacobian includes how each member's noise path moves with the
+     parameters, which adds ``Cov(J_k)/K`` to ``JᵀJ``. ``gn_debias=True``
+     (default) subtracts that, using the spread of the per-member Jacobians,
+     and projects the data term onto the positive semi-definite matrices.
+     Without it, weakly identified directions of noisy models look too
+     certain: on 200-region Jansen-Rit, the curvature along the feedforward
+     gain ``g_f`` was 5× too large. Optionally, the exact Hessian (double
+     back-propagation).
+   * **Refinement:** ``refine=k`` first takes up to k saddle-free Newton
+     steps from the Adam endpoint to the mode, each capped at 0.5 per raw
+     coordinate and with backtracking. A check on independent noise rejects
+     the refined mode if it is worse there.
 
-Across an epoch, the loss for every window and the current value of every tracked parameter
-(including the fitted SC/gain matrices) are logged into a ``TrainingStats`` object, which is
-what the visualization utilities in ``whobpyt.visualization`` plot to inspect convergence.
+Variational (``VariationalFitter``)
+   A mean-field, low-rank or full-rank Gaussian q, fitted by maximising the
+   evidence lower bound with reparameterised samples. It uses the same
+   windowed loop, with the samples as the batch.
+
+Neural posterior estimation (``inference.npe``)
+   ``simulate_bank`` draws parameters from the prior and simulates them in
+   batches. Nuisance variables, such as an unknown subject connectome, are
+   drawn per simulation and so marginalised. ``train_flow`` fits a
+   conditional normalizing flow ``q(raw θ | features)`` by maximum
+   likelihood: affine couplings with complementary random masks, conditioned
+   on an embedding of standardised features, optionally as an ensemble. The
+   trained estimator gives the posterior of any data set without further
+   simulation. This is the method for noise-driven data such as resting
+   fMRI. For hundreds of parameters and features (e.g. 200 regions with
+   per-region parameters) the default flow overfits; ``ARCH_REGULARISED``
+   (smaller couplings, wider embedding, dropout 0.1) with
+   ``weight_decay=1e-4, lr_plateau=True`` gave the lowest validation loss
+   and better calibration in the 200-region prototype.
+
+Synthetic-likelihood ADVI (``inference.synthetic_likelihood``)
+   Refines a posterior (typically NPE's) on one data set.
+   ``SyntheticLikelihoodVI`` fits a full-rank Gaussian ``q`` over the raw
+   parameters, optionally with a mean-field block of one log-weight per
+   template edge (``EdgeWeights``, e.g. ``WongWang``'s ``edge_gain`` with a
+   ``N(0, σ²)`` prior), which NPE cannot handle at that dimension. The
+   likelihood of the observed summary features is Gaussian, with mean
+   estimated from K simulations per draw and covariance pooled from recent
+   per-realisation residuals (full with shrinkage to the diagonal, or
+   diagonal plus low rank), held fixed within a step. Gradients are
+   pathwise through the whole simulation. The K simulations are split in
+   halves A and B and the cross term ``(m_A - s)ᵀ P m_B`` is differentiated
+   with one factor detached, so the noisy mean does not bias the fit toward
+   low-noise parameters. The result is the tail average of ``q``, as a
+   ``GaussianPosterior`` whose samples include the edge parameter. Any
+   model, differentiable summary and nuisance inputs (``values``,
+   ``nuisance``) work. It is costly (hundreds of steps, each a batch of
+   simulations with back-propagation), and its uncertainty is that of a
+   Gaussian ``q`` under a locally constant covariance.
 
 
-Practical notes
------------------
+Validation
+----------
 
-- **Device.** All the classes above accept a ``torch.device``, so the same code path runs on
-  CPU or GPU; the numerical operations are ordinary batched tensor ops with no
-  device-specific logic.
-- **Reproducibility.** ``AbstractNeuralModel`` records the current git commit hash of the
-  installed package at construction time, so a saved/pickled fit can be traced back to the
-  exact version of the equations that produced it.
-- **Verifying fitted parameters.** Because the PyTorch implementation of a model may include
-  optional numerical modifications relative to the original published equations (see the
-  model-specific ``README`` files, e.g. ``whobpyt/models/jansen_rit/README.md``), it is good
-  practice to re-simulate with the fitted parameters in an independent implementation of the
-  model before drawing scientific conclusions from them.
-- **Saving/loading.** A ``ModelFitting`` instance — model, objective function, and training
-  history together — can be serialized as a single object with ``ModelFitting.save()``
-  (pickle-based), so a fit can be resumed or inspected later without re-running training.
+``tests/`` checks numerics against the legacy and published code
+(``JansenRitModel``, ``RNNWWD``), batch independence, gradients, and
+posteriors against analytic answers. ``benchmarks/`` measures parameter
+recovery and calibration on synthetic data from 6 to 200 regions, comparing
+methods and the legacy fitter. ``benchmarks/README.md`` has the results.

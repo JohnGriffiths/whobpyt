@@ -22,7 +22,7 @@ eLife, `doi: 10.7554/eLife.83232 <https://elifesciences.org/articles/83232>`_.
 .. note::
 
    To reproduce the published results exactly, this example uses the
-   original model code from the paper, kept in ``whobpyt.depr.momi2023``,
+   original model code from the paper, kept in ``whobpyt.archive.momi2023``,
    and loads model fits computed with it. That code differs from the current
    WhoBPyT API. To learn the current API, start with
    :ref:`ex-getting-started` and :ref:`ex-tmseeg`.
@@ -300,14 +300,14 @@ eLife, `doi: 10.7554/eLife.83232 <https://elifesciences.org/articles/83232>`_.
 # os stuff
 import os
 import sys
-from whobpyt.depr.momi2023.jansen_rit import ParamsJR, Model_fitting, RNNJANSEN, Costs, OutputNM
+from whobpyt.archive.momi2023.jansen_rit import ParamsJR, Model_fitting, RNNJANSEN, Costs, OutputNM
 
-from whobpyt.depr.momi2023.pci import calc_PCIst, dimensionality_reduction, calc_snr, get_svd, apply_svd, state_transition_quantification,\
+from whobpyt.archive.momi2023.pci import calc_PCIst, dimensionality_reduction, calc_snr, get_svd, apply_svd, state_transition_quantification,\
     recurrence_matrix, distance2transition, distance2recurrence, diff_matrix, calc_maxdim, dimension_embedding,\
     preprocess_signal, avgreference, undersample_signal, baseline_correct, get_time_index, bar_plot, \
     spider_plot
 
-from whobpyt.depr.momi2023.pci import bar_plot as bp_1
+from whobpyt.archive.momi2023.pci import bar_plot as bp_1
 
 # viz stuff
 import matplotlib.pyplot as plt
