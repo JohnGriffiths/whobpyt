@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Visualization &#8212; WhoBPyT</title>
+    <title>Plotting (whobpyt.visualization, legacy) &#8212; WhoBPyT</title>
   
   
   
@@ -32,12 +32,13 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=b3df3ca5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=d2933bc1" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/fix-sidebar.css?v=52f27943" />
   
   <!-- So that users can add custom icons -->
@@ -46,7 +47,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../_static/documentation_options.js?v=afeeb49e"></script>
+    <script src="../../_static/documentation_options.js?v=286342b3"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -56,21 +57,21 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'documentation/api/visualization';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://griffithslab.github.io/whobpyt/_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://johngriffiths.github.io/whobpyt/_static/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <link rel="canonical" href="https://griffithslab.github.io/whobpyt/documentation/api/visualization.html" />
+    <link rel="canonical" href="https://johngriffiths.github.io/whobpyt/documentation/api/visualization.html" />
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Base classes" href="base_classes.html" />
-    <link rel="prev" title="Datasets" href="datasets.html" />
+    <link rel="next" title="Legacy fitting loop: implementation details" href="legacy_implementation.html" />
+    <link rel="prev" title="Base classes (legacy)" href="base_classes.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0.dev0" />
+  <meta name="docsearch:version" content="0.2.0.dev0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -170,6 +171,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -207,26 +215,6 @@
       
       
         <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-2"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-2"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-      
-        <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -252,7 +240,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -315,6 +303,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -345,26 +340,6 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-3"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-3"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-3"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-3">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-        
-          <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -390,7 +365,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -422,8 +397,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../about/glossary.html">Glossary</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../whats_new.html">What's new</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../usage/index.html">Installation and Usage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../usage/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/cookbook.html">Cookbook</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/running_in_codespaces.html">GitHub Codespaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/running_in_colab.html">Run in your browser</a></li>
@@ -443,13 +420,24 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="core.html">Parameters and priors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html">Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="datatypes.html">Data types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html">Objective functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="run.html">Model fitting &amp; simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="simulate.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html">Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html">Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="io.html">Configs and command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="datasets.html">Datasets</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Visualization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="base_classes.html">Base classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compat.html">Converting legacy code</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="legacy.html">Legacy API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="legacy_models.html">Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html">Data types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="optimization.html">Objective functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="run.html">Model fitting &amp; simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="base_classes.html">Base classes</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="legacy_implementation.html">Implementation details</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 </ul>
@@ -482,33 +470,44 @@
               
 <div>
   
-  <section id="visualization">
-<h1>Visualization<a class="headerlink" href="#visualization" title="Link to this heading">#</a></h1>
-<dl class="py function">
-<dt class="sig sig-object py" id="whobpyt.visualization.plot_fc">
-<span class="sig-prename descclassname"><span class="pre">whobpyt.visualization.</span></span><span class="sig-name descname"><span class="pre">plot_fc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recording</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_dur</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.visualization.plot_fc" title="Link to this definition">#</a></dt>
-<dd><p>This function takes a Recording object and plots the functional connectivity based on its timeseries data.</p>
-<p>Parameters:
-recording: Recording object containing the activity data.
-skip_dur: Initial transient duration to skip (in seconds).</p>
-</dd></dl>
-
+  <section id="plotting-whobpyt-visualization-legacy">
+<h1>Plotting (<code class="docutils literal notranslate"><span class="pre">whobpyt.visualization</span></code>, legacy)<a class="headerlink" href="#plotting-whobpyt-visualization-legacy" title="Link to this heading">#</a></h1>
+<p>Quick plots of a legacy <a class="reference internal" href="datatypes.html#whobpyt.datatypes.Timeseries" title="whobpyt.datatypes.Timeseries"><code class="xref py py-class docutils literal notranslate"><span class="pre">whobpyt.datatypes.Timeseries</span></code></a> (any object
+with <code class="docutils literal notranslate"><span class="pre">data</span></code>, <code class="docutils literal notranslate"><span class="pre">step_size</span></code> and <code class="docutils literal notranslate"><span class="pre">npTS()</span></code>): its time courses, functional
+connectivity or power spectrum. To use them with the current API, convert a
+simulation first with <a class="reference internal" href="simulate.html#whobpyt.simulate.SimulationResult.to_timeseries" title="whobpyt.simulate.SimulationResult.to_timeseries"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SimulationResult.to_timeseries</span></code></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">whobpyt.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_timeseries</span>
+<span class="n">plot_timeseries</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">to_timeseries</span><span class="p">(</span><span class="s2">"eeg"</span><span class="p">),</span> <span class="s2">"EEG"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For anything more, plot the NumPy arrays of a
+<a class="reference internal" href="simulate.html#whobpyt.simulate.SimulationResult" title="whobpyt.simulate.SimulationResult"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimulationResult</span></code></a> directly, or use MNE (see the
+<a class="reference internal" href="../usage/cookbook.html#cookbook"><span class="std std-ref">cookbook</span></a>).</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="whobpyt.visualization.plot_timeseries">
 <span class="sig-prename descclassname"><span class="pre">whobpyt.visualization.</span></span><span class="sig-name descname"><span class="pre">plot_timeseries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recording</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pop_label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.visualization.plot_timeseries" title="Link to this definition">#</a></dt>
-<dd><p>Takes a Recording object and plots the timeseries 
+<dd><p>Takes a legacy <code class="docutils literal notranslate"><span class="pre">whobpyt.datatypes.Timeseries</span></code> and plots the timeseries 
 activity of a specific population.</p>
 <p>Parameters:
-recording: Recording object containing the activity data.
+recording: whobpyt.datatypes.Timeseries containing the activity data.
 pop_label: String representing the population label.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="whobpyt.visualization.plot_fc">
+<span class="sig-prename descclassname"><span class="pre">whobpyt.visualization.</span></span><span class="sig-name descname"><span class="pre">plot_fc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recording</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_dur</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.visualization.plot_fc" title="Link to this definition">#</a></dt>
+<dd><p>This function takes a legacy <code class="docutils literal notranslate"><span class="pre">whobpyt.datatypes.Timeseries</span></code> and plots the functional connectivity based on its timeseries data.</p>
+<p>Parameters:
+recording: whobpyt.datatypes.Timeseries containing the activity data.
+skip_dur: Initial transient duration to skip (in seconds).</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="whobpyt.visualization.plot_psd">
 <span class="sig-prename descclassname"><span class="pre">whobpyt.visualization.</span></span><span class="sig-name descname"><span class="pre">plot_psd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">recording</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minFreq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maxFreq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.visualization.plot_psd" title="Link to this definition">#</a></dt>
-<dd><p>This function takes a Recording object and plots the power spectral density (PSD) based on its timeseries data.</p>
+<dd><p>This function takes a legacy <code class="docutils literal notranslate"><span class="pre">whobpyt.datatypes.Timeseries</span></code> and plots the power spectral density (PSD) based on its timeseries data.</p>
 <p>Parameters:
-recording: Recording object containing the activity data.
+recording: whobpyt.datatypes.Timeseries containing the activity data.
 minFreq: Minimum frequency to plot (in Hz).
 maxFreq: Maximum frequency to plot (in Hz).</p>
 </dd></dl>
@@ -527,20 +526,20 @@ maxFreq: Maximum frequency to plot (in Hz).</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="datasets.html"
+       href="base_classes.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Datasets</p>
+        <p class="prev-next-title">Base classes (legacy)</p>
       </div>
     </a>
     <a class="right-next"
-       href="base_classes.html"
+       href="legacy_implementation.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Base classes</p>
+        <p class="prev-next-title">Legacy fitting loop: implementation details</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -563,8 +562,8 @@ maxFreq: Maximum frequency to plot (in Hz).</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.visualization.plot_fc"><code class="docutils literal notranslate"><span class="pre">plot_fc()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.visualization.plot_timeseries"><code class="docutils literal notranslate"><span class="pre">plot_timeseries()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.visualization.plot_fc"><code class="docutils literal notranslate"><span class="pre">plot_fc()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.visualization.plot_psd"><code class="docutils literal notranslate"><span class="pre">plot_psd()</span></code></a></li>
 </ul>
   </nav></div>

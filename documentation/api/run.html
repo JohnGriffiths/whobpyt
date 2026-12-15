@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Model fitting and simulation &#8212; WhoBPyT</title>
+    <title>Model fitting and simulation (legacy) &#8212; WhoBPyT</title>
   
   
   
@@ -32,12 +32,13 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=b3df3ca5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=d2933bc1" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/fix-sidebar.css?v=52f27943" />
   
   <!-- So that users can add custom icons -->
@@ -46,7 +47,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../_static/documentation_options.js?v=afeeb49e"></script>
+    <script src="../../_static/documentation_options.js?v=286342b3"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -56,21 +57,21 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'documentation/api/run';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://griffithslab.github.io/whobpyt/_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://johngriffiths.github.io/whobpyt/_static/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <link rel="canonical" href="https://griffithslab.github.io/whobpyt/documentation/api/run.html" />
+    <link rel="canonical" href="https://johngriffiths.github.io/whobpyt/documentation/api/run.html" />
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Datasets" href="datasets.html" />
-    <link rel="prev" title="Objective functions" href="optimization.html" />
+    <link rel="next" title="Base classes (legacy)" href="base_classes.html" />
+    <link rel="prev" title="Objective functions (legacy)" href="optimization.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0.dev0" />
+  <meta name="docsearch:version" content="0.2.0.dev0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -170,6 +171,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -207,26 +215,6 @@
       
       
         <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-2"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-2"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-      
-        <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -252,7 +240,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -315,6 +303,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -345,26 +340,6 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-3"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-3"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-3"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-3">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-        
-          <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -390,7 +365,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -422,8 +397,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../about/glossary.html">Glossary</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../whats_new.html">What's new</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../usage/index.html">Installation and Usage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../usage/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/cookbook.html">Cookbook</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/running_in_codespaces.html">GitHub Codespaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/running_in_colab.html">Run in your browser</a></li>
@@ -443,13 +420,24 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="core.html">Parameters and priors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html">Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="datatypes.html">Data types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html">Objective functions</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Model fitting &amp; simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="simulate.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html">Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html">Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="io.html">Configs and command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="datasets.html">Datasets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="visualization.html">Visualization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="base_classes.html">Base classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compat.html">Converting legacy code</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="legacy.html">Legacy API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="legacy_models.html">Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html">Data types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="optimization.html">Objective functions</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Model fitting &amp; simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="base_classes.html">Base classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="visualization.html">Plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="legacy_implementation.html">Implementation details</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 </ul>
@@ -482,8 +470,13 @@
               
 <div>
   
-  <section id="model-fitting-and-simulation">
-<h1>Model fitting and simulation<a class="headerlink" href="#model-fitting-and-simulation" title="Link to this heading">#</a></h1>
+  <section id="model-fitting-and-simulation-legacy">
+<h1>Model fitting and simulation (legacy)<a class="headerlink" href="#model-fitting-and-simulation-legacy" title="Link to this heading">#</a></h1>
+<p>The legacy fitting loops. <code class="docutils literal notranslate"><span class="pre">ModelFitting</span></code> fits a legacy model by windowed
+back-propagation and also simulates it; how it works is described in
+<a class="reference internal" href="legacy_implementation.html"><span class="doc">Legacy fitting loop: implementation details</span></a>. In the current API, fitting is done by
+<a class="reference internal" href="inference.html#whobpyt.inference.Fitter" title="whobpyt.inference.Fitter"><code class="xref py py-class docutils literal notranslate"><span class="pre">whobpyt.inference.Fitter</span></code></a> and simulation by
+<a class="reference internal" href="simulate.html#whobpyt.simulate.Simulator" title="whobpyt.simulate.Simulator"><code class="xref py py-class docutils literal notranslate"><span class="pre">whobpyt.simulate.Simulator</span></code></a>.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="whobpyt.run.ModelFitting">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">whobpyt.run.</span></span><span class="sig-name descname"><span class="pre">ModelFitting</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="base_classes.html#whobpyt.datatypes.AbstractNeuralModel" title="whobpyt.datatypes.abstract_neural_model.AbstractNeuralModel"><span class="pre">AbstractNeuralModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="base_classes.html#whobpyt.datatypes.AbstractLoss" title="whobpyt.datatypes.abstract_loss.AbstractLoss"><span class="pre">AbstractLoss</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">torch.device('cpu')</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.run.ModelFitting" title="Link to this definition">#</a></dt>
@@ -789,15 +782,15 @@ is associated with an empirical recording, must use a different fitting class.</
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Objective functions</p>
+        <p class="prev-next-title">Objective functions (legacy)</p>
       </div>
     </a>
     <a class="right-next"
-       href="datasets.html"
+       href="base_classes.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Datasets</p>
+        <p class="prev-next-title">Base classes (legacy)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Models &#8212; WhoBPyT</title>
+    <title>Models (whobpyt.models) &#8212; WhoBPyT</title>
   
   
   
@@ -32,12 +32,13 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=b3df3ca5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=d2933bc1" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/fix-sidebar.css?v=52f27943" />
   
   <!-- So that users can add custom icons -->
@@ -46,7 +47,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../_static/documentation_options.js?v=afeeb49e"></script>
+    <script src="../../_static/documentation_options.js?v=286342b3"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -56,21 +57,21 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'documentation/api/models';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://griffithslab.github.io/whobpyt/_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://johngriffiths.github.io/whobpyt/_static/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <link rel="canonical" href="https://griffithslab.github.io/whobpyt/documentation/api/models.html" />
+    <link rel="canonical" href="https://johngriffiths.github.io/whobpyt/documentation/api/models.html" />
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Data types" href="datatypes.html" />
-    <link rel="prev" title="Python API Reference" href="index.html" />
+    <link rel="next" title="Simulation (whobpyt.simulate)" href="simulate.html" />
+    <link rel="prev" title="Parameters and priors (whobpyt.core)" href="core.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0.dev0" />
+  <meta name="docsearch:version" content="0.2.0.dev0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -170,6 +171,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -207,26 +215,6 @@
       
       
         <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-2"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-2"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-      
-        <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -252,7 +240,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -315,6 +303,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -345,26 +340,6 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-3"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-3"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-3"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-3">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-        
-          <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -390,7 +365,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -422,8 +397,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../about/glossary.html">Glossary</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../whats_new.html">What's new</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../usage/index.html">Installation and Usage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../usage/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/cookbook.html">Cookbook</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/running_in_codespaces.html">GitHub Codespaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/running_in_colab.html">Run in your browser</a></li>
@@ -443,13 +420,24 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="core.html">Parameters and priors</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="datatypes.html">Data types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html">Objective functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="run.html">Model fitting &amp; simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="simulate.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html">Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html">Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="io.html">Configs and command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="datasets.html">Datasets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="visualization.html">Visualization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="base_classes.html">Base classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compat.html">Converting legacy code</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="legacy.html">Legacy API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="legacy_models.html">Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html">Data types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="optimization.html">Objective functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="run.html">Model fitting &amp; simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="base_classes.html">Base classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="visualization.html">Plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="legacy_implementation.html">Implementation details</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 </ul>
@@ -482,63 +470,80 @@
               
 <div>
   
-  <section id="models">
-<h1>Models<a class="headerlink" href="#models" title="Link to this heading">#</a></h1>
-<section id="jansen-rit">
-<h2>Jansen-Rit<a class="headerlink" href="#jansen-rit" title="Link to this heading">#</a></h2>
+  <section id="models-whobpyt-models">
+<h1>Models (<code class="docutils literal notranslate"><span class="pre">whobpyt.models</span></code>)<a class="headerlink" href="#models-whobpyt-models" title="Link to this heading">#</a></h1>
+<p>Use this module to build the brain model you want to simulate or fit:
+<a class="reference internal" href="#whobpyt.models.JansenRit" title="whobpyt.models.JansenRit"><code class="xref py py-class docutils literal notranslate"><span class="pre">JansenRit</span></code></a> for M/EEG and TMS-EEG, <a class="reference internal" href="#whobpyt.models.WongWang" title="whobpyt.models.WongWang"><code class="xref py py-class docutils literal notranslate"><span class="pre">WongWang</span></code></a> for BOLD fMRI,
+and <a class="reference internal" href="#whobpyt.models.LinearNetwork" title="whobpyt.models.LinearNetwork"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearNetwork</span></code></a> as a fast, well-understood baseline. Every model
+subclasses <a class="reference internal" href="#whobpyt.models.NeuralMassModel" title="whobpyt.models.NeuralMassModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">NeuralMassModel</span></code></a> and is listed by name in <a class="reference internal" href="#whobpyt.models.MODELS" title="whobpyt.models.MODELS"><code class="xref py py-data docutils literal notranslate"><span class="pre">MODELS</span></code></a>,
+which is how configs and the <code class="docutils literal notranslate"><span class="pre">whobpyt</span></code> command line find it. A model holds
+its parameters in a <a class="reference internal" href="core.html#whobpyt.core.ParameterSet" title="whobpyt.core.ParameterSet"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterSet</span></code></a>; pass a <code class="docutils literal notranslate"><span class="pre">dict</span></code> of
+overrides to change only some of them. To add a model of your own, see
+<a class="reference internal" href="../about/architecture.html"><span class="doc">Code architecture</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 30.0%" />
+<col style="width: 12.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Registry name</p></th>
+<th class="head"><p>Class</p></th>
+<th class="head"><p>Output</p></th>
+<th class="head"><p>Data</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jansen_rit</span></code></p></td>
+<td><p><a class="reference internal" href="#whobpyt.models.JansenRit" title="whobpyt.models.JansenRit"><code class="xref py py-class docutils literal notranslate"><span class="pre">JansenRit</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eeg</span></code></p></td>
+<td><p>M/EEG, TMS-EEG (evoked responses)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wong_wang</span></code></p></td>
+<td><p><a class="reference internal" href="#whobpyt.models.WongWang" title="whobpyt.models.WongWang"><code class="xref py py-class docutils literal notranslate"><span class="pre">WongWang</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bold</span></code></p></td>
+<td><p>fMRI (resting state)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">linear</span></code></p></td>
+<td><p><a class="reference internal" href="#whobpyt.models.LinearNetwork" title="whobpyt.models.LinearNetwork"><code class="xref py py-class docutils literal notranslate"><span class="pre">LinearNetwork</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">y</span></code></p></td>
+<td><p>tests, teaching, method checks</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="registry">
+<h2>Registry<a class="headerlink" href="#registry" title="Link to this heading">#</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="whobpyt.models.MODELS">
+<span class="sig-prename descclassname"><span class="pre">whobpyt.models.</span></span><span class="sig-name descname"><span class="pre">MODELS</span></span><a class="headerlink" href="#whobpyt.models.MODELS" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">dict</span></code> mapping a registry name (<code class="docutils literal notranslate"><span class="pre">'jansen_rit'</span></code>, <code class="docutils literal notranslate"><span class="pre">'wong_wang'</span></code>,
+<code class="docutils literal notranslate"><span class="pre">'linear'</span></code>) to the model class.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="whobpyt.models.get_model">
+<span class="sig-prename descclassname"><span class="pre">whobpyt.models.</span></span><span class="sig-name descname"><span class="pre">get_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.get_model" title="Link to this definition">#</a></dt>
+<dd><p>Model class by registry name.</p>
+</dd></dl>
+
+</section>
+<section id="base-class">
+<h2>Base class<a class="headerlink" href="#base-class" title="Link to this heading">#</a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="whobpyt.models.jansen_rit.JansenRitModel">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">whobpyt.models.jansen_rit.</span></span><span class="sig-name descname"><span class="pre">JansenRitModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#whobpyt.models.jansen_rit.JansenRitParams" title="whobpyt.models.jansen_rit.jansen_rit.JansenRitParams"><span class="pre">JansenRitParams</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">TRs_per_window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">64</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ones((200,</span> <span class="pre">200))</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ones((64,</span> <span class="pre">200))</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ones((200,</span> <span class="pre">200))</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_fit_gains</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_laplacian</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_fit_lfm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.jansen_rit.JansenRitModel" title="Link to this definition">#</a></dt>
-<dd><p>Connectome-based Jansen-Rit neural mass model of M/EEG.</p>
-<p>Each brain region is a Jansen-Rit neural mass with pyramidal,
-excitatory and inhibitory populations. Regions are coupled through the
-structural connectivity, with conduction delays computed from the
-distance matrix. A lead field maps the activity of every region onto the
-M/EEG sensors. The equations are integrated with the forward Euler
-method in PyTorch, so the simulation is differentiable and its
-parameters can be fitted by gradient descent.</p>
+<dt class="sig sig-object py" id="whobpyt.models.NeuralMassModel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">whobpyt.models.</span></span><span class="sig-name descname"><span class="pre">NeuralMassModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#whobpyt.core.ParameterSet" title="whobpyt.core.parameters.ParameterSet"><span class="pre">ParameterSet</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_period</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.NeuralMassModel" title="Link to this definition">#</a></dt>
+<dd><p>Base class. See the module docstring for the interface.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>params</strong><span class="classifier"><a class="reference internal" href="#whobpyt.models.jansen_rit.JansenRitParams" title="whobpyt.models.jansen_rit.JansenRitParams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">JansenRitParams</span></code></a></span></dt><dd><p>The model parameters.</p>
+<dt><strong>params</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ParameterSet</span></code></span></dt><dd><p>All model parameters (neural mass, coupling and observation model).</p>
 </dd>
-<dt><strong>node_size</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Number of brain regions.</p>
+<dt><strong>dt</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Integration step, in seconds.</p>
 </dd>
-<dt><strong>TRs_per_window</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Number of output samples simulated per call to <a class="reference internal" href="#whobpyt.models.jansen_rit.JansenRitModel.forward" title="whobpyt.models.jansen_rit.JansenRitModel.forward"><code class="xref py py-meth docutils literal notranslate"><span class="pre">forward()</span></code></a>.
-Training back-propagates through one window at a time.</p>
-</dd>
-<dt><strong>step_size</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Integration step, in seconds.</p>
-</dd>
-<dt><strong>output_size</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Number of M/EEG channels. Overridden by <code class="docutils literal notranslate"><span class="pre">lm.shape[0]</span></code>.</p>
-</dd>
-<dt><strong>tr</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Interval between output samples, in seconds (for example 0.001 for
-1000 Hz). Must be a multiple of <code class="docutils literal notranslate"><span class="pre">step_size</span></code>.</p>
-</dd>
-<dt><strong>sc</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ndarray</span></code></a>, shape (node_size, node_size)</span></dt><dd><p>Structural connectivity.</p>
-</dd>
-<dt><strong>lm</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ndarray</span></code></a>, shape (output_size, node_size)</span></dt><dd><p>Lead field matrix.</p>
-</dd>
-<dt><strong>dist</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ndarray</span></code></a>, shape (node_size, node_size)</span></dt><dd><p>Distances between regions, used for the conduction delays.</p>
-</dd>
-<dt><strong>use_fit_gains</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bltin-boolean-values" title="(in Python v3.15)"><span class="xref std std-ref">bool</span></a></span></dt><dd><p>If True, learn a separate gain for every connection of the
-pyramidal-to-pyramidal, -excitatory and -inhibitory connectivity
-matrices. If False, the gains are fixed.</p>
-</dd>
-<dt><strong>use_laplacian</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bltin-boolean-values" title="(in Python v3.15)"><span class="xref std std-ref">bool</span></a></span></dt><dd><p>If True, add a Laplacian (diagonal) term to the long-range coupling.</p>
-</dd>
-<dt><strong>use_fit_lfm</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bltin-boolean-values" title="(in Python v3.15)"><span class="xref std std-ref">bool</span></a></span></dt><dd><p>Whether to fit the lead field matrix. To make the lead field
-learnable, pass <code class="docutils literal notranslate"><span class="pre">lm</span></code> in <code class="docutils literal notranslate"><span class="pre">params</span></code> as a learnable Parameter.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Attributes<span class="colon">:</span></dt>
-<dd class="field-even"><dl>
-<dt><strong>state_names</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>The model’s state variables: <code class="docutils literal notranslate"><span class="pre">'E',</span> <span class="pre">'Ev',</span> <span class="pre">'I',</span> <span class="pre">'Iv',</span> <span class="pre">'P',</span> <span class="pre">'Pv'</span></code>
-(each population’s current and its derivative).</p>
-</dd>
-<dt><strong>output_names</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">['eeg']</span></code>.</p>
-</dd>
-<dt><strong>steps_per_TR</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Integration steps per output sample, <code class="docutils literal notranslate"><span class="pre">int(tr</span> <span class="pre">/</span> <span class="pre">step_size)</span></code>.</p>
+<dt><strong>sample_period</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Time between output samples, in seconds (e.g. 0.001 for 1 kHz EEG).
+Must be an integer multiple of <code class="docutils literal notranslate"><span class="pre">dt</span></code>.</p>
 </dd>
 </dl>
 </dd>
@@ -546,209 +551,392 @@ learnable, pass <code class="docutils literal notranslate"><span class="pre">lm<
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#whobpyt.models.jansen_rit.JansenRitModel.createDelayIC" title="whobpyt.models.jansen_rit.JansenRitModel.createDelayIC"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createDelayIC</span></code></a>(ver[, delays_max, state_lb, ...])</p></td>
-<td><p>Create random initial history for the delayed long-range input.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#whobpyt.models.NeuralMassModel.describe" title="whobpyt.models.NeuralMassModel.describe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">describe</span></code></a>()</p></td>
+<td><p>JSON-friendly description (for logs, configs and agents).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#whobpyt.models.jansen_rit.JansenRitModel.createIC" title="whobpyt.models.jansen_rit.JansenRitModel.createIC"><code class="xref py py-obj docutils literal notranslate"><span class="pre">createIC</span></code></a>(ver[, state_lb, state_ub])</p></td>
-<td><p>Create random initial conditions for the model's states.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#whobpyt.models.NeuralMassModel.extra_value_shapes" title="whobpyt.models.NeuralMassModel.extra_value_shapes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extra_value_shapes</span></code></a>()</p></td>
+<td><p>Non-parameter entries <code class="docutils literal notranslate"><span class="pre">forward</span></code> accepts in <code class="docutils literal notranslate"><span class="pre">values</span></code>, <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">shape}</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#whobpyt.models.jansen_rit.JansenRitModel.forward" title="whobpyt.models.jansen_rit.JansenRitModel.forward"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forward</span></code></a>(external, hx, hE)</p></td>
-<td><p>This function carries out the forward Euler integration method for the JR neural mass model, with time delays, connection gains, and external inputs considered.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#whobpyt.models.NeuralMassModel.forward" title="whobpyt.models.NeuralMassModel.forward"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forward</span></code></a>(state, n_samples[, stimulus, ...])</p></td>
+<td><p>Define the computation performed at every call.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#whobpyt.models.jansen_rit.JansenRitModel.setModelSCParameters" title="whobpyt.models.jansen_rit.JansenRitModel.setModelSCParameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setModelSCParameters</span></code></a>([small_constant])</p></td>
-<td><p>Create the connection gains for the long-range coupling.</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_state</span></code>([batch, generator])</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#whobpyt.models.NeuralMassModel.resolve_values" title="whobpyt.models.NeuralMassModel.resolve_values"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_values</span></code></a>(values)</p></td>
+<td><p>Fill in any parameter not given in <code class="docutils literal notranslate"><span class="pre">values</span></code> from <code class="docutils literal notranslate"><span class="pre">self.params</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <dl class="py method">
-<dt class="sig sig-object py" id="whobpyt.models.jansen_rit.JansenRitModel.createDelayIC">
-<span class="sig-name descname"><span class="pre">createDelayIC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ver</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delays_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_lb</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_ub</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.jansen_rit.JansenRitModel.createDelayIC" title="Link to this definition">#</a></dt>
-<dd><p>Create random initial history for the delayed long-range input.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl>
-<dt><strong>ver</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Initial condition version. Not used by this model; kept for
-consistency with other models.</p>
-</dd>
-<dt><strong>delays_max</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Length of the history buffer, in output samples. Must be longer
-than the longest conduction delay.</p>
-</dd>
-<dt><strong>state_lb, state_ub</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Lower and upper bound of the uniform random initial values.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.Tensor</span></code></a></dt><dd><p>Tensor of shape (node_size, delays_max) with random values between <code class="docutils literal notranslate"><span class="pre">state_lb</span></code> and <code class="docutils literal notranslate"><span class="pre">state_ub</span></code>.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="whobpyt.models.NeuralMassModel.describe">
+<span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a></span></span><a class="headerlink" href="#whobpyt.models.NeuralMassModel.describe" title="Link to this definition">#</a></dt>
+<dd><p>JSON-friendly description (for logs, configs and agents).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="whobpyt.models.jansen_rit.JansenRitModel.createIC">
-<span class="sig-name descname"><span class="pre">createIC</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ver</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_lb</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_ub</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.jansen_rit.JansenRitModel.createIC" title="Link to this definition">#</a></dt>
-<dd><p>Create random initial conditions for the model’s states.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl>
-<dt><strong>ver</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Initial condition version. Not used by this model; kept for
-consistency with other models.</p>
-</dd>
-<dt><strong>state_lb, state_ub</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Lower and upper bound of the uniform random initial values.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.Tensor</span></code></a></dt><dd><p>Tensor of shape (node_size, state_size) with random values between <code class="docutils literal notranslate"><span class="pre">state_lb</span></code> and <code class="docutils literal notranslate"><span class="pre">state_ub</span></code>.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="whobpyt.models.NeuralMassModel.extra_value_shapes">
+<span class="sig-name descname"><span class="pre">extra_value_shapes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#whobpyt.models.NeuralMassModel.extra_value_shapes" title="Link to this definition">#</a></dt>
+<dd><p>Non-parameter entries <code class="docutils literal notranslate"><span class="pre">forward</span></code> accepts in <code class="docutils literal notranslate"><span class="pre">values</span></code>, <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">shape}</span></code>.</p>
+<p>Each is passed batched, <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">*shape)</span></code>. Default: none.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="whobpyt.models.jansen_rit.JansenRitModel.forward">
-<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">external</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hE</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.jansen_rit.JansenRitModel.forward" title="Link to this definition">#</a></dt>
-<dd><p>This function carries out the forward Euler integration method for the JR neural mass model,
-with time delays, connection gains, and external inputs considered. Each population (pyramidal,
-excitatory, inhibitory) in the network is modeled as a nonlinear second order system. The function
-updates the state of each neural population and computes the EEG signals at each time step.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl>
-<dt><strong>external</strong><span class="classifier"><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.Tensor</span></code></a>, shape (node_size, steps_per_TR, TRs_per_window)</span></dt><dd><p>External input (stimulus) for this window.</p>
-</dd>
-<dt><strong>hx</strong><span class="classifier"><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.Tensor</span></code></a>, shape (node_size, 6)</span></dt><dd><p>Current state of every region.</p>
-</dd>
-<dt><strong>hE</strong><span class="classifier"><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.Tensor</span></code></a>, shape (node_size, delays_max)</span></dt><dd><p>History of the pyramidal population, used for the delayed
-long-range input.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl>
-<dt><strong>next_state</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a></span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">'current_state'</span></code> (the state at the end of the window),
-<code class="docutils literal notranslate"><span class="pre">'eeg'</span></code> (shape <code class="docutils literal notranslate"><span class="pre">(output_size,</span> <span class="pre">TRs_per_window)</span></code>) and each
-state variable (shape <code class="docutils literal notranslate"><span class="pre">(node_size,</span> <span class="pre">TRs_per_window)</span></code>).</p>
-</dd>
-<dt><strong>hE</strong><span class="classifier"><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.Tensor</span></code></a></span></dt><dd><p>The updated history of the pyramidal population.</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="whobpyt.models.NeuralMassModel.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">stimulus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.Generator.html#torch.Generator" title="(in PyTorch v2.15)"><span class="pre">Generator</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#whobpyt.models.NeuralMassModel.forward" title="Link to this definition">#</a></dt>
+<dd><p>Define the computation performed at every call.</p>
+<p>Should be overridden by all subclasses.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Although the recipe for forward pass needs to be defined within
+this function, one should call the <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code> instance afterwards
+instead of this since the former takes care of running the
+registered hooks while the latter silently ignores them.</p>
+</div>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="whobpyt.models.jansen_rit.JansenRitModel.info">
-<span class="sig-name descname"><span class="pre">info</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.jansen_rit.JansenRitModel.info" title="Link to this definition">#</a></dt>
-<dd><p>Return the model’s state names, output names, tracked parameters and commit.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="whobpyt.models.jansen_rit.JansenRitModel.setModelSCParameters">
-<span class="sig-name descname"><span class="pre">setModelSCParameters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">small_constant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.jansen_rit.JansenRitModel.setModelSCParameters" title="Link to this definition">#</a></dt>
-<dd><p>Create the connection gains for the long-range coupling.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl>
-<dt><strong>small_constant</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Initial value of every gain (they enter the model as
-<code class="docutils literal notranslate"><span class="pre">exp(gain)</span></code>).</p>
-</dd>
-</dl>
-</dd>
-</dl>
+<dt class="sig sig-object py" id="whobpyt.models.NeuralMassModel.resolve_values">
+<span class="sig-name descname"><span class="pre">resolve_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#whobpyt.models.NeuralMassModel.resolve_values" title="Link to this definition">#</a></dt>
+<dd><p>Fill in any parameter not given in <code class="docutils literal notranslate"><span class="pre">values</span></code> from <code class="docutils literal notranslate"><span class="pre">self.params</span></code>.</p>
 </dd></dl>
 
 </dd></dl>
 
+</section>
+<section id="jansen-rit-m-eeg">
+<h2>Jansen-Rit (M/EEG)<a class="headerlink" href="#jansen-rit-m-eeg" title="Link to this heading">#</a></h2>
 <dl class="py class">
-<dt class="sig sig-object py" id="whobpyt.models.jansen_rit.JansenRitParams">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">whobpyt.models.jansen_rit.</span></span><span class="sig-name descname"><span class="pre">JansenRitParams</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.jansen_rit.JansenRitParams" title="Link to this definition">#</a></dt>
-<dd><p>Parameters of the <a class="reference internal" href="#whobpyt.models.jansen_rit.JansenRitModel" title="whobpyt.models.jansen_rit.JansenRitModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">JansenRitModel</span></code></a>.</p>
-<p>Every parameter is a <a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-class docutils literal notranslate"><span class="pre">Parameter</span></code></a>,
-so it can be fixed or learnable and can carry a prior. Pass any
-parameter as a keyword argument to override its default, for example
-<code class="docutils literal notranslate"><span class="pre">JansenRitParams(a=par(100,</span> <span class="pre">100,</span> <span class="pre">2,</span> <span class="pre">True))</span></code>.</p>
-<p>The symbols follow Jansen &amp; Rit (1995). In the equations below, <code class="docutils literal notranslate"><span class="pre">P</span></code>,
-<code class="docutils literal notranslate"><span class="pre">E</span></code> and <code class="docutils literal notranslate"><span class="pre">I</span></code> are the pyramidal, excitatory interneuron and inhibitory
-interneuron populations of each brain region.</p>
+<dt class="sig sig-object py" id="whobpyt.models.JansenRit">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">whobpyt.models.</span></span><span class="sig-name descname"><span class="pre">JansenRit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lead_field</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#whobpyt.core.ParameterSet" title="whobpyt.core.parameters.ParameterSet"><span class="pre">ParameterSet</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_period</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit_gains</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain_init</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ki</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_laplacian</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'legacy'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise_scaling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'legacy'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_bound</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">500.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_bound</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">history_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.JansenRit" title="Link to this definition">#</a></dt>
+<dd><p>Connectome-based Jansen-Rit model with an M/EEG lead-field observer.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>A</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 3.25</span></dt><dd><p>Maximum amplitude of the excitatory postsynaptic potential (mV).</p>
+<dt><strong>sc</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">array</span></code></a>, shape (<code class="xref py py-obj docutils literal notranslate"><span class="pre">N</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">N</span></code>)</span></dt><dd><p>Structural connectivity.</p>
 </dd>
-<dt><strong>a</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 100</span></dt><dd><p>Excitatory synaptic rate constant (1/s), the inverse of the
-excitatory time constant.</p>
+<dt><strong>dist</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">array</span></code></a>, shape (<code class="xref py py-obj docutils literal notranslate"><span class="pre">N</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">N</span></code>)</span></dt><dd><p>Inter-regional distances (delay in samples = dist / mu).</p>
 </dd>
-<dt><strong>B</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 22</span></dt><dd><p>Maximum amplitude of the inhibitory postsynaptic potential (mV).</p>
+<dt><strong>lead_field</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">array</span></code></a>, shape (<code class="xref py py-obj docutils literal notranslate"><span class="pre">C</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">N</span></code>), optional</span></dt><dd><p>Lead field. Required unless <code class="docutils literal notranslate"><span class="pre">params</span></code> already contains <code class="docutils literal notranslate"><span class="pre">lm</span></code>.</p>
 </dd>
-<dt><strong>b</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 50</span></dt><dd><p>Inhibitory synaptic rate constant (1/s), the inverse of the
-inhibitory time constant.</p>
+<dt><strong>params</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ParameterSet</span></code> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a>, optional</span></dt><dd><p>Parameters. A dict is passed as overrides to <code class="xref py py-func docutils literal notranslate"><span class="pre">default_params()</span></code>.</p>
 </dd>
-<dt><strong>c1, c2</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 135 and 108</span></dt><dd><p>Average number of synaptic contacts between the pyramidal cells and
-the excitatory interneurons. <code class="docutils literal notranslate"><span class="pre">c1</span></code> scales the pyramidal input to the
-excitatory sigmoid and <code class="docutils literal notranslate"><span class="pre">c2</span></code> scales the excitatory interneurons’
-output.</p>
+<dt><strong>dt</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Integration step (s). Legacy <code class="docutils literal notranslate"><span class="pre">step_size</span></code>.</p>
 </dd>
-<dt><strong>c3, c4</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 33.75 and 33.75</span></dt><dd><p>Average number of synaptic contacts between the pyramidal cells and
-the inhibitory interneurons, used in the same way as <code class="docutils literal notranslate"><span class="pre">c1</span></code> and
-<code class="docutils literal notranslate"><span class="pre">c2</span></code>.</p>
+<dt><strong>sample_period</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Output sampling period (s). Legacy <code class="docutils literal notranslate"><span class="pre">tr</span></code>.</p>
 </dd>
-<dt><strong>vmax</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 5</span></dt><dd><p>Maximum firing rate of the sigmoid (1/s).</p>
+<dt><strong>fit_gains, gain_init, ki</strong></dt><dd><p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">default_params()</span></code> (ignored if <code class="docutils literal notranslate"><span class="pre">params</span></code> is a ParameterSet).</p>
 </dd>
-<dt><strong>v0</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 6</span></dt><dd><p>Membrane potential at which the sigmoid reaches half its maximum
-firing rate (mV).</p>
+<dt><strong>use_laplacian</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bltin-boolean-values" title="(in Python v3.15)"><span class="xref std std-ref">bool</span></a></span></dt><dd><p>Add the Laplacian (row-sum) term to the long-range coupling.</p>
 </dd>
-<dt><strong>r</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 0.56</span></dt><dd><p>Steepness of the sigmoid (1/mV).</p>
+<dt><strong>delay_mode</strong><span class="classifier">{‘legacy’, ‘linear’}</span></dt><dd><p>Integer delays with the legacy buffer, or fractional (differentiable
+in <code class="docutils literal notranslate"><span class="pre">mu</span></code>) delays with a correctly shifted buffer.</p>
 </dd>
-<dt><strong>g</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 1000</span></dt><dd><p>Global coupling gain of the long-range, delayed input from other
-regions to the pyramidal population.</p>
+<dt><strong>noise_scaling</strong><span class="classifier">{‘legacy’, ‘sde’}</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">std_in</span> <span class="pre">*</span> <span class="pre">xi</span></code> per step (legacy) or <code class="docutils literal notranslate"><span class="pre">std_in</span> <span class="pre">*</span> <span class="pre">xi</span> <span class="pre">/</span> <span class="pre">sqrt(dt)</span></code>.</p>
 </dd>
-<dt><strong>g_f</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 10</span></dt><dd><p>Gain of the long-range input to the excitatory interneurons
-(“feedforward”).</p>
+<dt><strong>input_bound, state_bound</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>tanh saturation bounds (legacy 500 and 1000). <code class="docutils literal notranslate"><span class="pre">None</span></code> disables.</p>
 </dd>
-<dt><strong>g_b</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 10</span></dt><dd><p>Gain of the long-range input to the inhibitory interneurons
-(“feedback”).</p>
-</dd>
-<dt><strong>std_in</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 100</span></dt><dd><p>Standard deviation of the Gaussian noise added to the input of each
-population at every integration step.</p>
-</dd>
-<dt><strong>mu</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 0.5</span></dt><dd><p>Conduction velocity used to compute the long-range delays,
-<code class="docutils literal notranslate"><span class="pre">delay</span> <span class="pre">=</span> <span class="pre">distance</span> <span class="pre">/</span> <span class="pre">mu</span></code>, in output samples.</p>
-</dd>
-<dt><strong>k</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 5</span></dt><dd><p>Gain of the external input (stimulus) to the pyramidal population.</p>
-</dd>
-<dt><strong>ki</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 1</span></dt><dd><p>Weight of the external input for each region, shape
-<code class="docutils literal notranslate"><span class="pre">(node_size,</span> <span class="pre">1)</span></code>. Set it to zero for regions that should not be
-stimulated.</p>
-</dd>
-<dt><strong>cy0</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 5</span></dt><dd><p>Scaling of the simulated M/EEG signal.</p>
-</dd>
-<dt><strong>y0</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, default 2</span></dt><dd><p>Constant offset subtracted from the simulated M/EEG signal.</p>
-</dd>
-<dt><strong>lm</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a></span></dt><dd><p>Lead field matrix, shape <code class="docutils literal notranslate"><span class="pre">(output_size,</span> <span class="pre">node_size)</span></code>, mapping region
-activity to sensors. It has no default and must be given. It can be
-made learnable.</p>
-</dd>
-<dt><strong>k0</strong><span class="classifier"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter" title="whobpyt.datatypes.Parameter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Parameter</span></code></a>, optional</span></dt><dd><p>Accepted for compatibility with older code but not used by the
-model.</p>
+<dt><strong>history_len</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, optional</span></dt><dd><p>Delay buffer length in samples. Default: enough for the current
+<code class="docutils literal notranslate"><span class="pre">mu</span></code> and at least 500 (legacy).</p>
 </dd>
 </dl>
 </dd>
 </dl>
-<p class="rubric">Notes</p>
-<p>The simulated M/EEG signal is <code class="docutils literal notranslate"><span class="pre">cy0</span> <span class="pre">*</span> <span class="pre">L</span> <span class="pre">&#64;</span> <span class="pre">(E</span> <span class="pre">-</span> <span class="pre">I)</span> <span class="pre">-</span> <span class="pre">y0</span></code>, where <code class="docutils literal notranslate"><span class="pre">L</span></code> is
-the lead field <code class="docutils literal notranslate"><span class="pre">lm</span></code> normalised per channel and average-referenced.</p>
-<p class="rubric">References</p>
-<p>Jansen BH, Rit VG. Electroencephalogram and visual evoked potential
-generation in a mathematical model of coupled cortical columns.
-Biological Cybernetics 73, 357-366 (1995).</p>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#whobpyt.models.JansenRit.connectivity" title="whobpyt.models.JansenRit.connectivity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">connectivity</span></code></a>(v)</p></td>
+<td><p>Normalised (B, N, N) coupling matrices <code class="docutils literal notranslate"><span class="pre">p2p</span></code>, <code class="docutils literal notranslate"><span class="pre">p2e</span></code>, <code class="docutils literal notranslate"><span class="pre">p2i</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#whobpyt.models.JansenRit.forward" title="whobpyt.models.JansenRit.forward"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forward</span></code></a>(state, n_samples[, stimulus, ...])</p></td>
+<td><p>Define the computation performed at every call.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#whobpyt.models.JansenRit.from_legacy" title="whobpyt.models.JansenRit.from_legacy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_legacy</span></code></a>(legacy, **kwargs)</p></td>
+<td><p>Build from a legacy <code class="docutils literal notranslate"><span class="pre">JansenRitModel</span></code> (parameters, gains, network).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#whobpyt.models.JansenRit.initial_state" title="whobpyt.models.JansenRit.initial_state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_state</span></code></a>([batch, generator, low, high])</p></td>
+<td><p>Uniform random states and delay history in <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="whobpyt.models.JansenRit.connectivity">
+<span class="sig-name descname"><span class="pre">connectivity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#whobpyt.models.JansenRit.connectivity" title="Link to this definition">#</a></dt>
+<dd><p>Normalised (B, N, N) coupling matrices <code class="docutils literal notranslate"><span class="pre">p2p</span></code>, <code class="docutils literal notranslate"><span class="pre">p2e</span></code>, <code class="docutils literal notranslate"><span class="pre">p2i</span></code>.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="whobpyt.models.JansenRit.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">stimulus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.Generator.html#torch.Generator" title="(in PyTorch v2.15)"><span class="pre">Generator</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.JansenRit.forward" title="Link to this definition">#</a></dt>
+<dd><p>Define the computation performed at every call.</p>
+<p>Should be overridden by all subclasses.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Although the recipe for forward pass needs to be defined within
+this function, one should call the <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code> instance afterwards
+instead of this since the former takes care of running the
+registered hooks while the latter silently ignores them.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="whobpyt.models.JansenRit.from_legacy">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_legacy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">legacy</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#whobpyt.models.JansenRit" title="whobpyt.models.jansen_rit.model.JansenRit"><span class="pre">JansenRit</span></a></span></span><a class="headerlink" href="#whobpyt.models.JansenRit.from_legacy" title="Link to this definition">#</a></dt>
+<dd><p>Build from a legacy <code class="docutils literal notranslate"><span class="pre">JansenRitModel</span></code> (parameters, gains, network).</p>
+<p>Legacy <code class="docutils literal notranslate"><span class="pre">Parameter</span></code> priors (defined on the raw, possibly log, value)
+are carried over with <code class="docutils literal notranslate"><span class="pre">prior_on='raw'</span></code>. The legacy prior penalty’s
+ReLU and learned prior precisions are not reproduced.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="whobpyt.models.JansenRit.initial_state">
+<span class="sig-name descname"><span class="pre">initial_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">batch</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.Generator.html#torch.Generator" title="(in PyTorch v2.15)"><span class="pre">Generator</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">low</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">high</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#whobpyt.models.JansenRit.initial_state" title="Link to this definition">#</a></dt>
+<dd><p>Uniform random states and delay history in <code class="docutils literal notranslate"><span class="pre">[low,</span> <span class="pre">high]</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">history[...,</span> <span class="pre">0]</span></code> is set to the current <code class="docutils literal notranslate"><span class="pre">P</span></code> so the first step is
+consistent with every later one.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="whobpyt.models.jansen_rit.default_params">
+<span class="sig-prename descclassname"><span class="pre">whobpyt.models.jansen_rit.</span></span><span class="sig-name descname"><span class="pre">default_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_nodes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">lead_field</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit_gains</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain_init</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">overrides</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="core.html#whobpyt.core.ParameterSet" title="whobpyt.core.parameters.ParameterSet"><span class="pre">ParameterSet</span></a></span></span><a class="headerlink" href="#whobpyt.models.jansen_rit.default_params" title="Link to this definition">#</a></dt>
+<dd><p>Build a Jansen-Rit <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterSet</span></code> with legacy defaults.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>n_nodes</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Number of regions.</p>
+</dd>
+<dt><strong>lead_field</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">array</span></code></a>, shape (<code class="xref py py-obj docutils literal notranslate"><span class="pre">n_channels</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">n_nodes</span></code>)</span></dt><dd><p>Lead field. Pass a <code class="xref py py-class docutils literal notranslate"><span class="pre">Param</span></code> via <code class="docutils literal notranslate"><span class="pre">lm=</span></code> instead to fit it.</p>
+</dd>
+<dt><strong>fit_gains</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bltin-boolean-values" title="(in Python v3.15)"><span class="xref std std-ref">bool</span></a></span></dt><dd><p>Fit the three <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">N)</span></code> connection-gain matrices <code class="docutils literal notranslate"><span class="pre">w_p2p</span></code>,
+<code class="docutils literal notranslate"><span class="pre">w_p2e</span></code>, <code class="docutils literal notranslate"><span class="pre">w_p2i</span></code> (they enter the model as <code class="docutils literal notranslate"><span class="pre">exp(w)</span></code>).</p>
+</dd>
+<dt><strong>gain_init</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Initial value of every gain.</p>
+</dd>
+<dt><strong>**overrides</strong></dt><dd><p>Any parameter, as a <code class="xref py py-class docutils literal notranslate"><span class="pre">Param</span></code>, a number/array, or a spec dict.
+E.g. <code class="docutils literal notranslate"><span class="pre">ki=weights</span></code> sets the per-region weight of the external
+input (default all ones).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="whobpyt.models.jansen_rit.DEFAULTS">
+<span class="sig-prename descclassname"><span class="pre">whobpyt.models.jansen_rit.</span></span><span class="sig-name descname"><span class="pre">DEFAULTS</span></span><a class="headerlink" href="#whobpyt.models.jansen_rit.DEFAULTS" title="Link to this definition">#</a></dt>
+<dd><p>Default value and a one-line description of every scalar Jansen-Rit
+parameter, as <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">(value,</span> <span class="pre">description)}</span></code>. The values are those of
+the legacy <code class="docutils literal notranslate"><span class="pre">JansenRitParams</span></code>.</p>
+</dd></dl>
+
+</section>
+<section id="module-whobpyt.models.wong_wang">
+<span id="reduced-wong-wang-with-bold-fmri"></span><h2>Reduced Wong-Wang with BOLD (fMRI)<a class="headerlink" href="#module-whobpyt.models.wong_wang" title="Link to this heading">#</a></h2>
+<p>Reduced Wong-Wang (RWW) network with Balloon-Windkessel BOLD (fMRI).</p>
+<p>Each region has an excitatory (E) and an inhibitory (I) synaptic gating
+variable (Deco et al. 2014), coupled through the structural connectome by its
+graph Laplacian, followed by a Balloon-Windkessel haemodynamic model (x, f,
+v, q) that produces BOLD. Equations, constants, Euler scheme, noise and state
+saturation are those of the model in Griffiths et al. (2022),
+<code class="docutils literal notranslate"><span class="pre">whobpyt.archive.griffiths2022.rww.RNNWWD</span></code> without connection gains;
+<code class="docutils literal notranslate"><span class="pre">tests/test_wong_wang.py</span></code> checks the two agree.</p>
+<p>Time step: the paper’s code takes <code class="docutils literal notranslate"><span class="pre">tr</span> <span class="pre">//</span> <span class="pre">step_size</span></code> Euler steps per BOLD
+sample, and <code class="docutils literal notranslate"><span class="pre">0.75</span> <span class="pre">//</span> <span class="pre">0.05</span></code> is 14.0 in floating point, not 15. So it
+integrates 14 steps of 0.05 (0.7 model time units) per TR of 0.75 s. The
+defaults here (<code class="docutils literal notranslate"><span class="pre">dt=0.05</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_period=0.7</span></code>) reproduce that; pass
+<code class="docutils literal notranslate"><span class="pre">sample_period=0.75</span></code> for 15 steps. For HCP data (TR 0.72 s) use
+<code class="docutils literal notranslate"><span class="pre">dt=0.048,</span> <span class="pre">sample_period=0.72</span></code>: <code class="docutils literal notranslate"><span class="pre">0.72</span> <span class="pre">/</span> <span class="pre">0.048</span></code> is 15.000000000000002 in
+floating point and the base class rounds it to 15 steps (exactly 0.72 model
+time units per sample).</p>
+<p>Local parameters <code class="docutils literal notranslate"><span class="pre">g_EE</span></code>, <code class="docutils literal notranslate"><span class="pre">g_IE</span></code>, <code class="docutils literal notranslate"><span class="pre">g_EI</span></code>, <code class="docutils literal notranslate"><span class="pre">I_0</span></code> and <code class="docutils literal notranslate"><span class="pre">sigma_in</span></code> may be
+shared by all regions (a Param of shape <code class="docutils literal notranslate"><span class="pre">()</span></code>, values <code class="docutils literal notranslate"><span class="pre">(B,)</span></code>) or set per
+region (shape <code class="docutils literal notranslate"><span class="pre">(N,)</span></code>, values <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">N)</span></code>). Optional regional log-deviations
+<code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_dev</span></code> (<code class="docutils literal notranslate"><span class="pre">(N,)</span></code>; <code class="docutils literal notranslate"><span class="pre">default_params(n,</span> <span class="pre">regional=...)</span></code> adds them as
+fitted sum-zero parameters, see <a class="reference internal" href="core.html#whobpyt.core.Param.sum_zero" title="whobpyt.core.Param.sum_zero"><code class="xref py py-meth docutils literal notranslate"><span class="pre">whobpyt.core.Param.sum_zero()</span></code></a>) make
+the effective value <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">*</span> <span class="pre">exp(&lt;name&gt;_dev)</span></code>: a shared value times
+region-specific factors whose geometric mean is 1.</p>
+<p>Per integration step (<code class="docutils literal notranslate"><span class="pre">L</span></code> = Laplacian of the normalised connectome):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">I_E</span> <span class="o">=</span> <span class="n">tanh</span><span class="p">(</span><span class="n">relu</span><span class="p">(</span><span class="n">W_E</span> <span class="n">I_0</span> <span class="o">+</span> <span class="n">c_EE</span> <span class="n">E</span> <span class="o">+</span> <span class="n">g</span> <span class="p">(</span><span class="n">L</span> <span class="n">E</span><span class="p">)</span> <span class="o">-</span> <span class="n">c_IE</span> <span class="n">I</span> <span class="o">+</span> <span class="n">stimulus</span><span class="p">))</span>
+<span class="n">I_I</span> <span class="o">=</span> <span class="n">tanh</span><span class="p">(</span><span class="n">relu</span><span class="p">(</span><span class="n">W_I</span> <span class="n">I_0</span> <span class="o">+</span> <span class="n">c_EI</span> <span class="n">E</span> <span class="o">-</span> <span class="n">I</span><span class="p">))</span>
+<span class="n">E</span>  <span class="o">&lt;-</span> <span class="n">E</span> <span class="o">+</span> <span class="n">dt</span> <span class="p">(</span><span class="o">-</span><span class="n">E</span> <span class="o">/</span> <span class="n">tau_E</span> <span class="o">+</span> <span class="n">gamma_E</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">E</span><span class="p">)</span> <span class="n">H_E</span><span class="p">(</span><span class="n">I_E</span><span class="p">))</span> <span class="o">+</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span> <span class="n">sigma_in</span> <span class="n">n_E</span>
+<span class="n">I</span>  <span class="o">&lt;-</span> <span class="n">I</span> <span class="o">+</span> <span class="n">dt</span> <span class="p">(</span><span class="o">-</span><span class="n">I</span> <span class="o">/</span> <span class="n">tau_I</span> <span class="o">+</span> <span class="n">gamma_I</span> <span class="n">H_I</span><span class="p">(</span><span class="n">I_I</span><span class="p">))</span>         <span class="o">+</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span> <span class="n">sigma_in</span> <span class="n">n_I</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="n">Balloon</span><span class="o">-</span><span class="n">Windkessel</span> <span class="n">driven</span> <span class="n">by</span> <span class="n">E</span>
+<span class="n">E</span><span class="p">,</span> <span class="n">I</span> <span class="o">&lt;-</span> <span class="n">tanh</span><span class="p">(</span><span class="n">relu</span><span class="p">(</span><span class="o">.</span><span class="p">));</span> <span class="n">x</span> <span class="o">&lt;-</span> <span class="n">tanh</span><span class="p">(</span><span class="n">x</span><span class="p">);</span> <span class="n">f</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">q</span> <span class="o">&lt;-</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">tanh</span><span class="p">(</span><span class="o">.</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>   <span class="p">(</span><span class="n">saturation</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>with <code class="docutils literal notranslate"><span class="pre">c_XY</span> <span class="pre">=</span> <span class="pre">0.001</span> <span class="pre">+</span> <span class="pre">relu(g_XY)</span></code> (legacy form) and, once per TR,
+<code class="docutils literal notranslate"><span class="pre">bold</span> <span class="pre">=</span> <span class="pre">100</span> <span class="pre">V</span> <span class="pre">/</span> <span class="pre">E0</span> <span class="pre">(k1</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">q)</span> <span class="pre">+</span> <span class="pre">k2</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">q</span> <span class="pre">/</span> <span class="pre">v)</span> <span class="pre">+</span> <span class="pre">k3</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">v))</span> <span class="pre">+</span> <span class="pre">sigma_out</span> <span class="pre">n</span></code>.</p>
+<p>Connectome: <code class="docutils literal notranslate"><span class="pre">w_ij</span> <span class="pre">=</span> <span class="pre">sc_ij</span> <span class="pre">exp(node_gain_i</span> <span class="pre">+</span> <span class="pre">node_gain_j</span> <span class="pre">+</span> <span class="pre">edge_gain_ij)</span></code>,
+symmetrised and scaled to unit Frobenius norm (<code class="docutils literal notranslate"><span class="pre">node_gain</span></code> and
+<code class="docutils literal notranslate"><span class="pre">edge_gain</span></code> default to 0, i.e. the given connectome). Because of the
+normalisation the mean of <code class="docutils literal notranslate"><span class="pre">node_gain</span></code> has no effect; to infer node gains
+use the sum-zero parameterisation
+(<code class="docutils literal notranslate"><span class="pre">node_gain=Param.sum_zero(N,</span> <span class="pre">sd)</span></code>). <code class="docutils literal notranslate"><span class="pre">values['sc']</span></code> (B, N, N), a
+per-simulation connectome, replaces the stored <code class="docutils literal notranslate"><span class="pre">sc</span></code> (e.g. one connectome
+per simulation drawn from a connectome prior,
+<a class="reference internal" href="simulate.html#whobpyt.simulate.ConnectomePrior" title="whobpyt.simulate.ConnectomePrior"><code class="xref py py-class docutils literal notranslate"><span class="pre">whobpyt.simulate.ConnectomePrior</span></code></a>); the gains are still applied to
+it. Legacy <code class="docutils literal notranslate"><span class="pre">RNNWWD</span></code>’s
+<code class="docutils literal notranslate"><span class="pre">fit_gains</span></code> (<code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">tanh</span> <span class="pre">w_bb)</span> <span class="pre">*</span> <span class="pre">sc</span></code>) is not reproduced; use the log
+gains instead.</p>
+<p>Legacy parameter mapping: <code class="docutils literal notranslate"><span class="pre">sigma_in</span> <span class="pre">=</span> <span class="pre">0.02</span> <span class="pre">+</span> <span class="pre">relu(std_in)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sigma_out</span> <span class="pre">=</span> <span class="pre">0.001</span> <span class="pre">+</span> <span class="pre">relu(std_out)</span></code>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="whobpyt.models.WongWang">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">whobpyt.models.</span></span><span class="sig-name descname"><span class="pre">WongWang</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="core.html#whobpyt.core.ParameterSet" title="whobpyt.core.parameters.ParameterSet"><span class="pre">ParameterSet</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_period</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.7</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.WongWang" title="Link to this definition">#</a></dt>
+<dd><p>Reduced Wong-Wang network with BOLD output.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sc</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">array</span></code></a> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">N</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">N</span></code>)</span></dt><dd><p>Structural connectome (symmetrised and normalised internally).</p>
+</dd>
+<dt><strong>params</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ParameterSet</span></code> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a> of <code class="xref py py-obj docutils literal notranslate"><span class="pre">overrides</span></code></span></dt><dd><p>See <code class="xref py py-func docutils literal notranslate"><span class="pre">default_params()</span></code>.</p>
+</dd>
+<dt><strong>dt, sample_period</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd><p>Integration step and model time per BOLD sample (defaults 0.05 and
+0.7: the paper’s 14 steps per TR; <code class="docutils literal notranslate"><span class="pre">dt=0.048,</span> <span class="pre">sample_period=0.72</span></code>
+gives 15 steps for HCP’s TR, see the module docstring).</p>
+</dd>
+<dt><strong>regional</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.15)"><span>sequence</span></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a>, optional</span></dt><dd><p>Passed to <code class="xref py py-func docutils literal notranslate"><span class="pre">default_params()</span></code> (only when <code class="docutils literal notranslate"><span class="pre">params</span></code> is not a
+ParameterSet).</p>
+</dd>
+<dt><strong>``values`` given to ``forward`` may also contain ``’sc’`` (B, N, N), a</strong></dt><dd></dd>
+<dt><strong>connectome per batch member replacing the stored one (gains still</strong></dt><dd></dd>
+<dt><strong>apply).</strong></dt><dd></dd>
+<dt><strong>Outputs ``’bold’`` (B, N, T) and states ``E, I, x, f, v, q`` (B, N, T),</strong></dt><dd></dd>
+<dt><strong>one sample per TR. Stimulus (optional) adds to the excitatory input</strong></dt><dd></dd>
+<dt><strong>current, shape (B or 1, N, T, steps_per_sample).</strong></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#whobpyt.models.WongWang.extra_value_shapes" title="whobpyt.models.WongWang.extra_value_shapes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">extra_value_shapes</span></code></a>()</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">values['sc']</span></code> (B, N, N): per-simulation connectome.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#whobpyt.models.WongWang.forward" title="whobpyt.models.WongWang.forward"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forward</span></code></a>(state, n_samples[, stimulus, ...])</p></td>
+<td><p>Define the computation performed at every call.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#whobpyt.models.WongWang.initial_state" title="whobpyt.models.WongWang.initial_state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_state</span></code></a>([batch, generator])</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.45</span> <span class="pre">U(0,</span> <span class="pre">1)</span></code> for every variable, plus 1 for f, v, q (as in the paper's code).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#whobpyt.models.WongWang.laplacian" title="whobpyt.models.WongWang.laplacian"><code class="xref py py-obj docutils literal notranslate"><span class="pre">laplacian</span></code></a>(v)</p></td>
+<td><p>Graph Laplacian of the normalised, gain-weighted connectome, (B, N, N).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="whobpyt.models.WongWang.extra_value_shapes">
+<span class="sig-name descname"><span class="pre">extra_value_shapes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#whobpyt.models.WongWang.extra_value_shapes" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">values['sc']</span></code> (B, N, N): per-simulation connectome.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="whobpyt.models.WongWang.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_samples</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">stimulus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.Generator.html#torch.Generator" title="(in PyTorch v2.15)"><span class="pre">Generator</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.WongWang.forward" title="Link to this definition">#</a></dt>
+<dd><p>Define the computation performed at every call.</p>
+<p>Should be overridden by all subclasses.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Although the recipe for forward pass needs to be defined within
+this function, one should call the <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code> instance afterwards
+instead of this since the former takes care of running the
+registered hooks while the latter silently ignores them.</p>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="whobpyt.models.WongWang.initial_state">
+<span class="sig-name descname"><span class="pre">initial_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">batch</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">generator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.Generator.html#torch.Generator" title="(in PyTorch v2.15)"><span class="pre">Generator</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#whobpyt.models.WongWang.initial_state" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">0.45</span> <span class="pre">U(0,</span> <span class="pre">1)</span></code> for every variable, plus 1 for f, v, q (as in the paper’s code).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="whobpyt.models.WongWang.laplacian">
+<span class="sig-name descname"><span class="pre">laplacian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="(in PyTorch v2.15)"><span class="pre">Tensor</span></a></span></span><a class="headerlink" href="#whobpyt.models.WongWang.laplacian" title="Link to this definition">#</a></dt>
+<dd><p>Graph Laplacian of the normalised, gain-weighted connectome, (B, N, N).</p>
+<p>Uses <code class="docutils literal notranslate"><span class="pre">v['sc']</span></code> (B, N, N) instead of the stored connectome if present.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="whobpyt.models.wong_wang.default_params">
+<span class="sig-prename descclassname"><span class="pre">whobpyt.models.wong_wang.</span></span><span class="sig-name descname"><span class="pre">default_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_nodes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">regional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">overrides</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="core.html#whobpyt.core.ParameterSet" title="whobpyt.core.parameters.ParameterSet"><span class="pre">ParameterSet</span></a></span></span><a class="headerlink" href="#whobpyt.models.wong_wang.default_params" title="Link to this definition">#</a></dt>
+<dd><p>Default parameters (nominal values of Griffiths et al. 2022).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>n_nodes</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Number of regions N.</p>
+</dd>
+<dt><strong>regional</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/glossary.html#term-sequence" title="(in Python v3.15)"><span>sequence</span></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a>, optional</span></dt><dd><p>Local parameters (from <code class="docutils literal notranslate"><span class="pre">REGIONAL</span></code>) that get a regional
+log-deviation <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_dev</span></code> (N,): a fitted
+<a class="reference internal" href="core.html#whobpyt.core.Param.sum_zero" title="whobpyt.core.Param.sum_zero"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sum_zero()</span></code></a> parameter with prior s.d.
+<code class="docutils literal notranslate"><span class="pre">REGIONAL_SD[name]</span></code> (or the dict’s value), so the effective value
+is <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span> <span class="pre">*</span> <span class="pre">exp(&lt;name&gt;_dev)</span></code>.</p>
+</dd>
+<dt><strong>**overrides</strong></dt><dd><p>Param objects or values replacing the defaults (or adding entries).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-whobpyt.models.linear">
+<span id="linear-network"></span><h2>Linear network<a class="headerlink" href="#module-whobpyt.models.linear" title="Link to this heading">#</a></h2>
+<p>Stochastic linear network (Ornstein-Uhlenbeck process on a connectome).</p>
+<blockquote>
+<div><p>tau dx/dt = -x + g * (W &#64; x) + k * u + noise
+y = obs_gain * x + obs_offset</p>
+</div></blockquote>
+<p>Integrated with Euler-Maruyama (noise s.d. <code class="docutils literal notranslate"><span class="pre">sigma</span></code> per sqrt(second)).
+Useful as a fast baseline, for teaching, and for testing inference methods
+where exact answers are known.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="whobpyt.models.LinearNetwork">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">whobpyt.models.</span></span><span class="sig-name descname"><span class="pre">LinearNetwork</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_period</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-3</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.models.LinearNetwork" title="Link to this definition">#</a></dt>
+<dd><p>Linear stochastic network. Output <code class="docutils literal notranslate"><span class="pre">'y'</span></code> (B, N, T); state <code class="docutils literal notranslate"><span class="pre">'x'</span></code>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sc</strong><span class="classifier"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">array</span></code></a> (<code class="xref py py-obj docutils literal notranslate"><span class="pre">N</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">N</span></code>)</span></dt><dd><p>Coupling matrix <code class="docutils literal notranslate"><span class="pre">W</span></code> (used as given).</p>
+</dd>
+<dt><strong>params</strong><span class="classifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ParameterSet</span></code> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a> of <code class="xref py py-obj docutils literal notranslate"><span class="pre">overrides</span></code></span></dt><dd></dd>
+<dt><strong>dt, sample_period</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a></span></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">forward</span></code>(state, n_samples[, stimulus, ...])</p></td>
+<td><p>Define the computation performed at every call.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p><strong>initial_state</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="whobpyt.models.linear.default_params">
+<span class="sig-prename descclassname"><span class="pre">whobpyt.models.linear.</span></span><span class="sig-name descname"><span class="pre">default_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">overrides</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="core.html#whobpyt.core.ParameterSet" title="whobpyt.core.parameters.ParameterSet"><span class="pre">ParameterSet</span></a></span></span><a class="headerlink" href="#whobpyt.models.linear.default_params" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<p>The legacy Jansen-Rit classes (<code class="docutils literal notranslate"><span class="pre">JansenRitModel</span></code>, <code class="docutils literal notranslate"><span class="pre">JansenRitParams</span></code>) are
+documented under <a class="reference internal" href="legacy_models.html"><span class="doc">Legacy models</span></a>.</p>
 </section>
 </section>
 
@@ -764,20 +952,20 @@ Biological Cybernetics 73, 357-366 (1995).</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="core.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Python API Reference</p>
+        <p class="prev-next-title">Parameters and priors (<code class="docutils literal notranslate"><span class="pre">whobpyt.core</span></code>)</p>
       </div>
     </a>
     <a class="right-next"
-       href="datatypes.html"
+       href="simulate.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Data types</p>
+        <p class="prev-next-title">Simulation (<code class="docutils literal notranslate"><span class="pre">whobpyt.simulate</span></code>)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -800,16 +988,47 @@ Biological Cybernetics 73, 357-366 (1995).</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jansen-rit">Jansen-Rit</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.jansen_rit.JansenRitModel"><code class="docutils literal notranslate"><span class="pre">JansenRitModel</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.jansen_rit.JansenRitModel.createDelayIC"><code class="docutils literal notranslate"><span class="pre">JansenRitModel.createDelayIC()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.jansen_rit.JansenRitModel.createIC"><code class="docutils literal notranslate"><span class="pre">JansenRitModel.createIC()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.jansen_rit.JansenRitModel.forward"><code class="docutils literal notranslate"><span class="pre">JansenRitModel.forward()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.jansen_rit.JansenRitModel.info"><code class="docutils literal notranslate"><span class="pre">JansenRitModel.info()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.jansen_rit.JansenRitModel.setModelSCParameters"><code class="docutils literal notranslate"><span class="pre">JansenRitModel.setModelSCParameters()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#registry">Registry</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.MODELS"><code class="docutils literal notranslate"><span class="pre">MODELS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.get_model"><code class="docutils literal notranslate"><span class="pre">get_model()</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.jansen_rit.JansenRitParams"><code class="docutils literal notranslate"><span class="pre">JansenRitParams</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#base-class">Base class</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.NeuralMassModel"><code class="docutils literal notranslate"><span class="pre">NeuralMassModel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.NeuralMassModel.describe"><code class="docutils literal notranslate"><span class="pre">NeuralMassModel.describe()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.NeuralMassModel.extra_value_shapes"><code class="docutils literal notranslate"><span class="pre">NeuralMassModel.extra_value_shapes()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.NeuralMassModel.forward"><code class="docutils literal notranslate"><span class="pre">NeuralMassModel.forward()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.NeuralMassModel.resolve_values"><code class="docutils literal notranslate"><span class="pre">NeuralMassModel.resolve_values()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jansen-rit-m-eeg">Jansen-Rit (M/EEG)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.JansenRit"><code class="docutils literal notranslate"><span class="pre">JansenRit</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.JansenRit.connectivity"><code class="docutils literal notranslate"><span class="pre">JansenRit.connectivity()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.JansenRit.forward"><code class="docutils literal notranslate"><span class="pre">JansenRit.forward()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.JansenRit.from_legacy"><code class="docutils literal notranslate"><span class="pre">JansenRit.from_legacy()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.JansenRit.initial_state"><code class="docutils literal notranslate"><span class="pre">JansenRit.initial_state()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.jansen_rit.default_params"><code class="docutils literal notranslate"><span class="pre">default_params()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.jansen_rit.DEFAULTS"><code class="docutils literal notranslate"><span class="pre">DEFAULTS</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-whobpyt.models.wong_wang">Reduced Wong-Wang with BOLD (fMRI)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.WongWang"><code class="docutils literal notranslate"><span class="pre">WongWang</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.WongWang.extra_value_shapes"><code class="docutils literal notranslate"><span class="pre">WongWang.extra_value_shapes()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.WongWang.forward"><code class="docutils literal notranslate"><span class="pre">WongWang.forward()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.WongWang.initial_state"><code class="docutils literal notranslate"><span class="pre">WongWang.initial_state()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.WongWang.laplacian"><code class="docutils literal notranslate"><span class="pre">WongWang.laplacian()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.wong_wang.default_params"><code class="docutils literal notranslate"><span class="pre">default_params()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-whobpyt.models.linear">Linear network</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.LinearNetwork"><code class="docutils literal notranslate"><span class="pre">LinearNetwork</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.models.linear.default_params"><code class="docutils literal notranslate"><span class="pre">default_params()</span></code></a></li>
 </ul>
 </li>
 </ul>

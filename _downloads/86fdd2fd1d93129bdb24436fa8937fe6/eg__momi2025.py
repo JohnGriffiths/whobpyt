@@ -23,7 +23,7 @@ Nature Communications 16, 3222, `doi: 10.1038/s41467-025-58187-6 <https://doi.or
 .. note::
 
    To reproduce the published results exactly, this example uses the
-   original model code from the paper, kept in ``whobpyt.depr.momi2025``,
+   original model code from the paper, kept in ``whobpyt.archive.momi2025``,
    and loads model fits computed with it. That code differs from the current
    WhoBPyT API. To learn the current API, start with
    :ref:`ex-getting-started` and :ref:`ex-tmseeg`.
@@ -183,8 +183,8 @@ from nilearn.image import load_img
 import torch
 import whobpyt
 from whobpyt.datasets.fetchers import fetch_egmomi2025
-from whobpyt.depr.momi2025.jansen_rit import par, Recording, method_arg_type_check, dataloader
-from whobpyt.depr.momi2025.jansen_rit import RNNJANSEN, ParamsJR, CostsJR, Model_fitting
+from whobpyt.archive.momi2025.jansen_rit import par, Recording, method_arg_type_check, dataloader
+from whobpyt.archive.momi2025.jansen_rit import RNNJANSEN, ParamsJR, CostsJR, Model_fitting
 
 
 # %%

@@ -32,12 +32,13 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=b3df3ca5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=d2933bc1" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/fix-sidebar.css?v=52f27943" />
   
   <!-- So that users can add custom icons -->
@@ -46,31 +47,32 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../_static/documentation_options.js?v=afeeb49e"></script>
+    <script src="../../_static/documentation_options.js?v=286342b3"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=fd10adb8"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'documentation/api/index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://griffithslab.github.io/whobpyt/_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://johngriffiths.github.io/whobpyt/_static/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <link rel="canonical" href="https://griffithslab.github.io/whobpyt/documentation/api/index.html" />
+    <link rel="canonical" href="https://johngriffiths.github.io/whobpyt/documentation/api/index.html" />
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Models" href="models.html" />
-    <link rel="prev" title="Brain Cognition" href="../science/brain_cognition/index.html" />
+    <link rel="next" title="Parameters and priors (whobpyt.core)" href="core.html" />
+    <link rel="prev" title="Brain and Cognition" href="../science/brain_cognition/index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0.dev0" />
+  <meta name="docsearch:version" content="0.2.0.dev0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -170,6 +172,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -207,26 +216,6 @@
       
       
         <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-2"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-2"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-      
-        <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -252,7 +241,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -311,6 +300,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -341,26 +337,6 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-3"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-3"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-3"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-3">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-        
-          <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -386,7 +362,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -418,8 +394,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../about/glossary.html">Glossary</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../whats_new.html">What's new</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../usage/index.html">Installation and Usage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../usage/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/cookbook.html">Cookbook</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/running_in_codespaces.html">GitHub Codespaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/running_in_colab.html">Run in your browser</a></li>
@@ -439,13 +417,24 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="core.html">Parameters and priors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html">Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="datatypes.html">Data types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html">Objective functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="run.html">Model fitting &amp; simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="simulate.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html">Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html">Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="io.html">Configs and command line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="datasets.html">Datasets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="visualization.html">Visualization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="base_classes.html">Base classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compat.html">Converting legacy code</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="legacy.html">Legacy API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="legacy_models.html">Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html">Data types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="optimization.html">Objective functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="run.html">Model fitting &amp; simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="base_classes.html">Base classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="visualization.html">Plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="legacy_implementation.html">Implementation details</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 </ul>
@@ -480,57 +469,77 @@
   
   <section id="python-api-reference">
 <span id="api-reference"></span><h1>Python API Reference<a class="headerlink" href="#python-api-reference" title="Link to this heading">#</a></h1>
-<p>This section documents the public classes and functions of the <code class="docutils literal notranslate"><span class="pre">whobpyt</span></code>
-package, organised by sub-module.</p>
+<p>The public classes and functions of the <code class="docutils literal notranslate"><span class="pre">whobpyt</span></code> package, one page per
+sub-package. Each page starts with a short note on when to use it.</p>
+<p>A typical script uses <a class="reference internal" href="core.html"><span class="doc">Parameters and priors (whobpyt.core)</span></a> to declare parameters, <a class="reference internal" href="models.html"><span class="doc">Models (whobpyt.models)</span></a> to
+build a model, <a class="reference internal" href="simulate.html"><span class="doc">Simulation (whobpyt.simulate)</span></a> to run it and <a class="reference internal" href="inference.html"><span class="doc">Inference (whobpyt.inference)</span></a> to fit it.
+<a class="reference internal" href="analysis.html"><span class="doc">Analysis (whobpyt.analysis)</span></a> provides the measures in between; <a class="reference internal" href="io.html"><span class="doc">Configs and command line (whobpyt.io)</span></a> runs the same
+steps from a config file or the <code class="docutils literal notranslate"><span class="pre">whobpyt</span></code> command.</p>
 <div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Current API</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="core.html">Parameters and priors</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="core.html#parameters">Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="core.html#constraints">Constraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="core.html#priors">Priors</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="models.html">Models</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="models.html#jansen-rit">Jansen-Rit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#registry">Registry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#base-class">Base class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#jansen-rit-m-eeg">Jansen-Rit (M/EEG)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#module-whobpyt.models.wong_wang">Reduced Wong-Wang with BOLD (fMRI)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models.html#module-whobpyt.models.linear">Linear network</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="datatypes.html">Data types</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Parameter"><code class="docutils literal notranslate"><span class="pre">Parameter</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.Timeseries"><code class="docutils literal notranslate"><span class="pre">Timeseries</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="datatypes.html#whobpyt.datatypes.TrainingStats"><code class="docutils literal notranslate"><span class="pre">TrainingStats</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulate.html">Simulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="simulate.html#simulator-and-results">Simulator and results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="simulate.html#module-whobpyt.simulate.stimuli">Stimuli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="simulate.html#module-whobpyt.simulate.connectomes">Connectome priors</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="optimization.html">Objective functions</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html#whobpyt.optimization.custom_cost_JR.CostsJR"><code class="docutils literal notranslate"><span class="pre">CostsJR</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html#whobpyt.optimization.CostsTS"><code class="docutils literal notranslate"><span class="pre">CostsTS</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html#whobpyt.optimization.CostsFC"><code class="docutils literal notranslate"><span class="pre">CostsFC</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html#whobpyt.optimization.CostsFixedFC"><code class="docutils literal notranslate"><span class="pre">CostsFixedFC</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html#whobpyt.optimization.CostsFixedPSD"><code class="docutils literal notranslate"><span class="pre">CostsFixedPSD</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html#whobpyt.optimization.CostsMean"><code class="docutils literal notranslate"><span class="pre">CostsMean</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html#whobpyt.optimization.CostsPSD"><code class="docutils literal notranslate"><span class="pre">CostsPSD</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="inference.html">Inference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#point-estimates">Point estimates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#posteriors">Posteriors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#module-whobpyt.inference.objectives">Objectives (<code class="docutils literal notranslate"><span class="pre">whobpyt.inference.objectives</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#module-whobpyt.inference.noise">Noise model (<code class="docutils literal notranslate"><span class="pre">whobpyt.inference.noise</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#module-whobpyt.inference.npe">Neural posterior estimation (<code class="docutils literal notranslate"><span class="pre">whobpyt.inference.npe</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#module-whobpyt.inference.synthetic_likelihood">Synthetic-likelihood ADVI (<code class="docutils literal notranslate"><span class="pre">whobpyt.inference.synthetic_likelihood</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html#external-sbi-package-whobpyt-inference-sbi">External <code class="docutils literal notranslate"><span class="pre">sbi</span></code> package (<code class="docutils literal notranslate"><span class="pre">whobpyt.inference.sbi</span></code>)</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="run.html">Model fitting &amp; simulation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="run.html#whobpyt.run.ModelFitting"><code class="docutils literal notranslate"><span class="pre">ModelFitting</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="run.html#specialised-fitting-paradigms">Specialised fitting paradigms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysis.html">Analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html#connectivity-and-spectra">Connectivity and spectra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html#bold-summary-statistics">BOLD summary statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html#goodness-of-fit">Goodness of fit</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Configs and command line</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="io.html#command-line">Command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="io.html#module-whobpyt.io.config">Config format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="io.html#functions">Functions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="datasets.html">Datasets</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="datasets.html#whobpyt.datasets.fetchers.fetch_egtmseeg"><code class="docutils literal notranslate"><span class="pre">fetch_egtmseeg()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="datasets.html#whobpyt.datasets.fetchers.fetch_egmomi2023"><code class="docutils literal notranslate"><span class="pre">fetch_egmomi2023()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="datasets.html#whobpyt.datasets.fetchers.fetch_egmomi2025"><code class="docutils literal notranslate"><span class="pre">fetch_egmomi2025()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="datasets.html#whobpyt.datasets.fetchers.fetch_egismail2026"><code class="docutils literal notranslate"><span class="pre">fetch_egismail2026()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="datasets.html#whobpyt.datasets.fetchers.fetch_eggriffiths2022"><code class="docutils literal notranslate"><span class="pre">fetch_eggriffiths2022()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="datasets.html#whobpyt.datasets.fetchers.get_localdefaultdatapath"><code class="docutils literal notranslate"><span class="pre">get_localdefaultdatapath()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#example-datasets">Example datasets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="datasets.html#older-datasets">Older datasets</a></li>
 <li class="toctree-l2"><a class="reference internal" href="datasets.html#download-helpers">Download helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datasets.html#synthetic-data-legacy">Synthetic data (legacy)</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="visualization.html">Visualization</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="visualization.html#whobpyt.visualization.plot_fc"><code class="docutils literal notranslate"><span class="pre">plot_fc()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="visualization.html#whobpyt.visualization.plot_timeseries"><code class="docutils literal notranslate"><span class="pre">plot_timeseries()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="visualization.html#whobpyt.visualization.plot_psd"><code class="docutils literal notranslate"><span class="pre">plot_psd()</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="compat.html">Converting legacy code</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="compat.html#whobpyt.compat.param_from_legacy"><code class="docutils literal notranslate"><span class="pre">param_from_legacy()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="compat.html#whobpyt.compat.stimulus_from_legacy"><code class="docutils literal notranslate"><span class="pre">stimulus_from_legacy()</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="base_classes.html">Base classes</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="base_classes.html#whobpyt.datatypes.AbstractParams"><code class="docutils literal notranslate"><span class="pre">AbstractParams</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="base_classes.html#whobpyt.datatypes.AbstractNeuralModel"><code class="docutils literal notranslate"><span class="pre">AbstractNeuralModel</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="base_classes.html#whobpyt.datatypes.AbstractLoss"><code class="docutils literal notranslate"><span class="pre">AbstractLoss</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="base_classes.html#whobpyt.datatypes.AbstractFitting"><code class="docutils literal notranslate"><span class="pre">AbstractFitting</span></code></a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Legacy API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="legacy.html">Legacy API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="legacy.html#module-whobpyt.archive">Archived paper code (<code class="docutils literal notranslate"><span class="pre">whobpyt.archive</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="legacy.html#legacy-api-pages">Legacy API pages</a></li>
 </ul>
 </li>
 </ul>
@@ -554,15 +563,15 @@ package, organised by sub-module.</p>
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Brain Cognition</p>
+        <p class="prev-next-title">Brain and Cognition</p>
       </div>
     </a>
     <a class="right-next"
-       href="models.html"
+       href="core.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Models</p>
+        <p class="prev-next-title">Parameters and priors (<code class="docutils literal notranslate"><span class="pre">whobpyt.core</span></code>)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Datasets &#8212; WhoBPyT</title>
+    <title>Datasets (whobpyt.datasets) &#8212; WhoBPyT</title>
   
   
   
@@ -32,12 +32,13 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=b3df3ca5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=d2933bc1" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/fix-sidebar.css?v=52f27943" />
   
   <!-- So that users can add custom icons -->
@@ -46,7 +47,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../_static/documentation_options.js?v=afeeb49e"></script>
+    <script src="../../_static/documentation_options.js?v=286342b3"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -56,21 +57,21 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'documentation/api/datasets';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://griffithslab.github.io/whobpyt/_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://johngriffiths.github.io/whobpyt/_static/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <link rel="canonical" href="https://griffithslab.github.io/whobpyt/documentation/api/datasets.html" />
+    <link rel="canonical" href="https://johngriffiths.github.io/whobpyt/documentation/api/datasets.html" />
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Visualization" href="visualization.html" />
-    <link rel="prev" title="Model fitting and simulation" href="run.html" />
+    <link rel="next" title="Converting legacy code (whobpyt.compat)" href="compat.html" />
+    <link rel="prev" title="Configs and command line (whobpyt.io)" href="io.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0.dev0" />
+  <meta name="docsearch:version" content="0.2.0.dev0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -170,6 +171,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -207,26 +215,6 @@
       
       
         <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-2"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-2"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-      
-        <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -252,7 +240,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -315,6 +303,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -345,26 +340,6 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-3"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-3"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-3"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-3">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-        
-          <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -390,7 +365,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -422,8 +397,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../about/glossary.html">Glossary</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1"><a class="reference internal" href="../whats_new.html">What's new</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../usage/index.html">Installation and Usage</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../usage/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage/quickstart.html">Quickstart</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/cookbook.html">Cookbook</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/running_in_codespaces.html">GitHub Codespaces</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../usage/running_in_colab.html">Run in your browser</a></li>
@@ -443,13 +420,24 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Python API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="core.html">Parameters and priors</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models.html">Models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="datatypes.html">Data types</a></li>
-<li class="toctree-l2"><a class="reference internal" href="optimization.html">Objective functions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="run.html">Model fitting &amp; simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="simulate.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html">Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html">Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="io.html">Configs and command line</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">Datasets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="visualization.html">Visualization</a></li>
-<li class="toctree-l2"><a class="reference internal" href="base_classes.html">Base classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compat.html">Converting legacy code</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="legacy.html">Legacy API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="legacy_models.html">Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datatypes.html">Data types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="optimization.html">Objective functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="run.html">Model fitting &amp; simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="base_classes.html">Base classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="visualization.html">Plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="legacy_implementation.html">Implementation details</a></li>
+</ul>
+</details></li>
 </ul>
 </details></li>
 </ul>
@@ -482,11 +470,17 @@
               
 <div>
   
-  <section id="datasets">
-<h1>Datasets<a class="headerlink" href="#datasets" title="Link to this heading">#</a></h1>
-<p>Fetchers for the example datasets. Each downloads its dataset the first time
-it is called and returns the folder it was saved to. See
-<a class="reference internal" href="../about/datasets.html"><span class="doc">Datasets</span></a> for what each one contains.</p>
+  <section id="datasets-whobpyt-datasets">
+<h1>Datasets (<code class="docutils literal notranslate"><span class="pre">whobpyt.datasets</span></code>)<a class="headerlink" href="#datasets-whobpyt-datasets" title="Link to this heading">#</a></h1>
+<p>Use these functions to download the example datasets used in the
+<a class="reference internal" href="../../auto_examples/index.html#examples-gallery"><span class="std std-ref">examples gallery</span></a> and the benchmarks. Each fetcher
+downloads its dataset the first time it is called (later calls reuse the
+copy on disk) and returns the folder it was saved to. Data go under
+<code class="docutils literal notranslate"><span class="pre">~/.whobpyt/data</span></code>, or under the folder named by the <code class="docutils literal notranslate"><span class="pre">WHOBPYT_DATA</span></code>
+environment variable if it is set. <a class="reference internal" href="../about/datasets.html"><span class="doc">Datasets</span></a>
+describes what each dataset contains.</p>
+<section id="example-datasets">
+<h2>Example datasets<a class="headerlink" href="#example-datasets" title="Link to this heading">#</a></h2>
 <dl class="py function">
 <dt class="sig sig-object py" id="whobpyt.datasets.fetchers.fetch_egtmseeg">
 <span class="sig-prename descclassname"><span class="pre">whobpyt.datasets.fetchers.</span></span><span class="sig-name descname"><span class="pre">fetch_egtmseeg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dest_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redownload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.datasets.fetchers.fetch_egtmseeg" title="Link to this definition">#</a></dt>
@@ -605,13 +599,46 @@ sub-folder. Defaults to <code class="docutils literal notranslate"><span class="
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="whobpyt.datasets.fetchers.get_localdefaultdatapath">
-<span class="sig-prename descclassname"><span class="pre">whobpyt.datasets.fetchers.</span></span><span class="sig-name descname"><span class="pre">get_localdefaultdatapath</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.datasets.fetchers.get_localdefaultdatapath" title="Link to this definition">#</a></dt>
-<dd><p>Return the default data folder (<code class="docutils literal notranslate"><span class="pre">~/.whobpyt/data</span></code>, expanded).</p>
+<dt class="sig sig-object py" id="whobpyt.datasets.fetchers.fetch_egschaefer200sc">
+<span class="sig-prename descclassname"><span class="pre">whobpyt.datasets.fetchers.</span></span><span class="sig-name descname"><span class="pre">fetch_egschaefer200sc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dest_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redownload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.datasets.fetchers.fetch_egschaefer200sc" title="Link to this definition">#</a></dt>
+<dd><p>Fetch the Schaefer-200 structural connectomes (200 HCP subjects).</p>
+<p>Used by the 200-region fMRI benchmark (<code class="docutils literal notranslate"><span class="pre">benchmarks/rww200.py</span></code>). The
+folder <code class="docutils literal notranslate"><span class="pre">eg__schaefer200_sc</span></code> holds <code class="docutils literal notranslate"><span class="pre">sc.npz</span></code> with <code class="docutils literal notranslate"><span class="pre">sc</span></code> (200, 200, 200)
+subject connectomes, the group <code class="docutils literal notranslate"><span class="pre">template</span></code> (200, 200) and its <code class="docutils literal notranslate"><span class="pre">mask</span></code>,
+the <code class="docutils literal notranslate"><span class="pre">train</span></code> (180) / <code class="docutils literal notranslate"><span class="pre">test</span></code> (20) subject split and HCP subject <code class="docutils literal notranslate"><span class="pre">ids</span></code>;
+<code class="docutils literal notranslate"><span class="pre">README.txt</span></code> describes them. Downloaded from Google Drive as one zip
+(needs <code class="docutils literal notranslate"><span class="pre">gdown</span></code>).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>dest_folder</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Parent folder. Defaults to <a class="reference internal" href="#whobpyt.datasets.fetchers.get_localdefaultdatapath" title="whobpyt.datasets.fetchers.get_localdefaultdatapath"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_localdefaultdatapath()</span></code></a>.</p>
+</dd>
+<dt><strong>redownload</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bltin-boolean-values" title="(in Python v3.15)"><span class="xref std std-ref">bool</span></a></span></dt><dd><p>If True, delete any existing copy and download again.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>The folder containing the data.</p>
+</dd>
+</dl>
+</dd>
+</dl>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="whobpyt.datasets.fetchers.get_localdefaultdatapath">
+<span class="sig-prename descclassname"><span class="pre">whobpyt.datasets.fetchers.</span></span><span class="sig-name descname"><span class="pre">get_localdefaultdatapath</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.datasets.fetchers.get_localdefaultdatapath" title="Link to this definition">#</a></dt>
+<dd><p>Return the default data folder.</p>
+<p><code class="docutils literal notranslate"><span class="pre">$WHOBPYT_DATA</span></code> if set (use it to keep multi-GB example datasets off a
+small home quota), otherwise <code class="docutils literal notranslate"><span class="pre">~/.whobpyt/data</span></code>; <code class="docutils literal notranslate"><span class="pre">~</span></code> is expanded.</p>
+</dd></dl>
+
+</section>
 <section id="older-datasets">
 <h2>Older datasets<a class="headerlink" href="#older-datasets" title="Link to this heading">#</a></h2>
+<p>Kept so older scripts keep working. <code class="docutils literal notranslate"><span class="pre">fetch_egismail2025</span></code> is a deprecated
+alias of <a class="reference internal" href="#whobpyt.datasets.fetchers.fetch_egismail2026" title="whobpyt.datasets.fetchers.fetch_egismail2026"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetch_egismail2026()</span></code></a>.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="whobpyt.datasets.fetchers.fetch_hcpl2k8">
 <span class="sig-prename descclassname"><span class="pre">whobpyt.datasets.fetchers.</span></span><span class="sig-name descname"><span class="pre">fetch_hcpl2k8</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dest_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.datasets.fetchers.fetch_hcpl2k8" title="Link to this definition">#</a></dt>
@@ -676,19 +703,44 @@ program), or a Google Drive file ID (<code class="docutils literal notranslate">
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>dlcode</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>URL of a zip archive (<code class="docutils literal notranslate"><span class="pre">download_method='wget'</span></code>) or a Google Drive
-folder ID (<code class="docutils literal notranslate"><span class="pre">'gdown'</span></code>).</p>
+<dt><strong>dlcode</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>URL of a zip archive (<code class="docutils literal notranslate"><span class="pre">download_method='wget'</span></code>), a Google Drive
+folder ID (<code class="docutils literal notranslate"><span class="pre">'gdown'</span></code>) or the Google Drive file ID of a zip archive
+(<code class="docutils literal notranslate"><span class="pre">'gdown_zip'</span></code>). Zip archives are extracted into the new folder.</p>
 </dd>
 <dt><strong>newfolder_name</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>Name of the folder to create inside <code class="docutils literal notranslate"><span class="pre">dest_folder</span></code>.</p>
 </dd>
 <dt><strong>dest_folder</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></span></dt><dd><p>Parent folder. Defaults to <a class="reference internal" href="#whobpyt.datasets.fetchers.get_localdefaultdatapath" title="whobpyt.datasets.fetchers.get_localdefaultdatapath"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_localdefaultdatapath()</span></code></a>.</p>
 </dd>
-<dt><strong>download_method</strong><span class="classifier">{‘wget’, ‘gdown’}</span></dt><dd></dd>
+<dt><strong>download_method</strong><span class="classifier">{‘wget’, ‘gdown’, ‘gdown_zip’}</span></dt><dd></dd>
 </dl>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
 <dt><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>Path of the downloaded folder.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="synthetic-data-legacy">
+<h2>Synthetic data (legacy)<a class="headerlink" href="#synthetic-data-legacy" title="Link to this heading">#</a></h2>
+<p>For new code, <a class="reference internal" href="io.html#whobpyt.io.toy_network" title="whobpyt.io.toy_network"><code class="xref py py-func docutils literal notranslate"><span class="pre">whobpyt.io.toy_network()</span></code></a> gives a small random network
+in the format the current models take.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="whobpyt.datasets.gen_cube">
+<span class="sig-prename descclassname"><span class="pre">whobpyt.datasets.</span></span><span class="sig-name descname"><span class="pre">gen_cube</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">torch.device('cpu')</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#whobpyt.datasets.gen_cube" title="Link to this definition">#</a></dt>
+<dd><p>“Generates a synthetic dataset based on the structure of a cube. Not biologically realistic, but useful for demos and testing.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>device (torch.device, optional): Specify the PyTorch device to use, e.g., CPU, GPU, etc. Defaults to torch.device(“cpu”).</p>
+</dd>
+<dt>Returns:</dt><dd><dl class="simple">
+<dt>dict: A deictionary containing the following keys:</dt><dd><p>“SC” (torch.tensor): A synthetic structural connectivity matrix
+“dist” (torch.tensor): A matrix of distances between regions
+“LF” (torch.tensor): A normalized lead field matrix
+“Source FC” (torch.tensor): A synthetic Functional Connectivity Matrix
+“Channel FC” (torch.tensor): A synthetic Functional Connectivity Matrix for Channel Space</p>
 </dd>
 </dl>
 </dd>
@@ -710,20 +762,20 @@ folder ID (<code class="docutils literal notranslate"><span class="pre">'gdown'<
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="run.html"
+       href="io.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Model fitting and simulation</p>
+        <p class="prev-next-title">Configs and command line (<code class="docutils literal notranslate"><span class="pre">whobpyt.io</span></code>)</p>
       </div>
     </a>
     <a class="right-next"
-       href="visualization.html"
+       href="compat.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Visualization</p>
+        <p class="prev-next-title">Converting legacy code (<code class="docutils literal notranslate"><span class="pre">whobpyt.compat</span></code>)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -746,12 +798,16 @@ folder ID (<code class="docutils literal notranslate"><span class="pre">'gdown'<
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_egtmseeg"><code class="docutils literal notranslate"><span class="pre">fetch_egtmseeg()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_egmomi2023"><code class="docutils literal notranslate"><span class="pre">fetch_egmomi2023()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_egmomi2025"><code class="docutils literal notranslate"><span class="pre">fetch_egmomi2025()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_egismail2026"><code class="docutils literal notranslate"><span class="pre">fetch_egismail2026()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_eggriffiths2022"><code class="docutils literal notranslate"><span class="pre">fetch_eggriffiths2022()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.get_localdefaultdatapath"><code class="docutils literal notranslate"><span class="pre">get_localdefaultdatapath()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-datasets">Example datasets</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_egtmseeg"><code class="docutils literal notranslate"><span class="pre">fetch_egtmseeg()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_egmomi2023"><code class="docutils literal notranslate"><span class="pre">fetch_egmomi2023()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_egmomi2025"><code class="docutils literal notranslate"><span class="pre">fetch_egmomi2025()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_egismail2026"><code class="docutils literal notranslate"><span class="pre">fetch_egismail2026()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_eggriffiths2022"><code class="docutils literal notranslate"><span class="pre">fetch_eggriffiths2022()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_egschaefer200sc"><code class="docutils literal notranslate"><span class="pre">fetch_egschaefer200sc()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.get_localdefaultdatapath"><code class="docutils literal notranslate"><span class="pre">get_localdefaultdatapath()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#older-datasets">Older datasets</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_hcpl2k8"><code class="docutils literal notranslate"><span class="pre">fetch_hcpl2k8()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.fetch_MomiEtAlELife2023"><code class="docutils literal notranslate"><span class="pre">fetch_MomiEtAlELife2023()</span></code></a></li>
@@ -761,6 +817,10 @@ folder ID (<code class="docutils literal notranslate"><span class="pre">'gdown'<
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#download-helpers">Download helpers</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.pull_file"><code class="docutils literal notranslate"><span class="pre">pull_file()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.fetchers.pull_folder"><code class="docutils literal notranslate"><span class="pre">pull_folder()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synthetic-data-legacy">Synthetic data (legacy)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#whobpyt.datasets.gen_cube"><code class="docutils literal notranslate"><span class="pre">gen_cube()</span></code></a></li>
 </ul>
 </li>
 </ul>

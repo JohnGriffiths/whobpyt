@@ -8,14 +8,18 @@ Real connectome, synthetic EEG: stimulation, propagation, and fitting
 This follow-up to :ref:`ex-getting-started` replaces random anatomy with
 the 200-region Schaefer connectome, tract distances, subject lead field,
 and original motor-cortex stimulation weights used in :ref:`ex-momi2023`.
-It uses the current WhoBPyT Jansen-Rit implementation, not the paper's
-archived implementation or previously fitted parameters.
+It uses the current WhoBPyT API (:class:`~whobpyt.models.JansenRit`,
+:class:`~whobpyt.simulate.Simulator`, :class:`~whobpyt.inference.Fitter`
+and :func:`~whobpyt.inference.laplace`), not the paper's archived
+implementation or previously fitted parameters. :ref:`ex-api-tour` introduces
+the same API on a toy network.
 
 We first stimulate the original motor target and alternative motor and
 visual targets, then vary coupling to explore spatiotemporal propagation.
-Finally, we generate synthetic EEG, estimate parameters from motor-site
-responses, and test the resulting model on held-out visual stimulation.
-No empirical EEG or published fit is downloaded or used as a fitting target.
+Finally, we generate synthetic EEG, estimate parameters with uncertainty
+from motor-site responses, and test the resulting model on held-out visual
+stimulation. No empirical EEG or published fit is downloaded or used as a
+fitting target.
 
 Real anatomy does not make these simulations validated brain predictions.
 The neural parameters, short pulse, low noise, and fixed stimulation maps
@@ -41,21 +45,20 @@ import numpy as np
 import pandas as pd
 import torch
 
+from whobpyt.core import LogNormal, Param, Positive
 from whobpyt.datasets.fetchers import fetch_egmomi2023
-from whobpyt.datatypes import Parameter as par, Timeseries
-from whobpyt.models.jansen_rit import JansenRitModel, JansenRitParams
-from whobpyt.optimization.custom_cost_JR import CostsJR
-from whobpyt.run import ModelFitting
+from whobpyt.inference import Fitter, GaussianTimeSeries, NoiseWhitener, laplace
+from whobpyt.models import JansenRit
+from whobpyt.simulate import Simulator, stimuli
 
 # sphinx_gallery_thumbnail_number = 2
 
-np.random.seed(42)
 torch.manual_seed(42)
 data_dir = Path(fetch_egmomi2023(anatomy_only=True))
 sc = np.loadtxt(data_dir / 'Schaefer2018_200Parcels_7Networks_count.csv')
 dist = np.loadtxt(data_dir / 'Schaefer2018_200Parcels_7Networks_distance.csv')
 lm = np.load(data_dir / 'sub_1_leadfield', allow_pickle=False)
-original_weights = np.load(data_dir / 'stim_weights.npy', allow_pickle=False)
+original_weights = np.load(data_dir / 'stim_weights.npy', allow_pickle=False).ravel()
 atlas = pd.read_csv(
     data_dir / 'Schaefer2018_200Parcels_7Networks_order_FSLMNI152_2mm.Centroid_RAS.txt')
 labels = atlas['ROI Name'].str.strip().to_numpy()
@@ -99,6 +102,7 @@ for site, node in [('Right motor', right_motor), ('Left visual', visual_node)]:
     weights = np.zeros(n_nodes)
     weights[node] = np.linalg.norm(original_weights)
     site_weights[site] = weights
+sites = list(site_weights)
 
 for site, weights in site_weights.items():
     peak_node = int(np.argmax(weights))
@@ -128,74 +132,52 @@ fig.tight_layout()
 # and lead-field observation model. As in the quick demo, moderate coupling
 # and low noise make the transient easy to inspect. These are not the
 # high-noise, high-gain fitted settings from the archived Momi implementation.
-# Only inhibitory rate ``b`` and global coupling ``g`` will be estimated;
-# fitting thousands of edges and lead-field entries would obscure this lesson.
+# Parameters given as plain numbers are fixed; everything not listed keeps
+# the defaults in ``whobpyt.models.jansen_rit.DEFAULTS``. Only inhibitory
+# rate ``b`` and global coupling ``g`` will be estimated; fitting thousands
+# of edges and lead-field entries would obscure this lesson.
 #
 # The model interprets ``dist / mu`` as delays in output samples. At 1 kHz,
 # millimetre distances and ``mu=1.5`` correspond to 1.5 mm/ms (1.5 m/s).
+# ``ki`` (per-region input weight) keeps its default of one everywhere: the
+# spatial weights live in the stimulus tensor instead, so one model handles
+# every stimulation site. Stimuli have shape ``(batch, regions, samples,
+# steps_per_sample)``; stacking several along the first axis simulates them
+# side by side in one call.
 
-tr = 0.001
-step_size = 0.0001
-window_samples = 20
-steps_per_sample = int(tr / step_size)
 epoch_samples = 500
 stim_onset = 100
 pulse_samples = 5
+warmup = 500            # samples of rest simulated and discarded before recording
+fixed = dict(A=3.25, a=100.0, B=22.0, g_f=10.0, g_b=10.0, std_in=0.5, mu=1.5,
+             k=5.0, cy0=50.0, y0=0.0)
+generating = dict(b=50.0, g=100.0)
+reference_model = JansenRit(sc, dist, lm, params={**fixed, **generating})
+tr = reference_model.sample_period
 times_ms = (np.arange(epoch_samples) - stim_onset) * tr * 1000
 
 
-def make_model(fit=False, coupling=100):
-    """Use fixed anatomy and two optional learnable neural parameters."""
-    params = JansenRitParams(
-        A=par(3.25), a=par(100), B=par(22),
-        b=par(60 if fit else 50, 55, 20, fit, asRand=False),
-        g=par(75 if fit else coupling, 90, 50, fit, asRand=False),
-        g_f=par(10), g_b=par(10),
-        std_in=par(0.5), mu=par(1.5), k=par(5),
-        cy0=par(50), y0=par(0), ki=par(np.ones((n_nodes, 1))), lm=par(lm),
-    )
-    return JansenRitModel(
-        params, node_size=n_nodes, output_size=n_chans,
-        TRs_per_window=window_samples, step_size=step_size, tr=tr,
-        sc=sc, dist=dist, lm=lm, use_fit_gains=False, use_fit_lfm=False)
+def make_stimulus(weights, model=reference_model):
+    """A spatially weighted five-millisecond pulse, shape (1, N, T, steps)."""
+    return stimuli.pulse(model, epoch_samples, stim_onset, pulse_samples, amplitude=100.0,
+                         nodes=dict(enumerate(weights)))
 
 
-def make_stimulus(weights):
-    """Encode a spatially weighted five-millisecond pulse."""
-    stimulus = np.zeros((n_nodes, steps_per_sample, epoch_samples), dtype=np.float32)
-    stimulus[:, :, stim_onset:stim_onset + pulse_samples] = weights[:, None, None] * 100
-    return stimulus
-
-
-def simulate(model, stimulus, seed=7):
-    """Integrate after settling, using a local RNG for reproducible comparisons."""
-    windows = {name: [] for name in ['eeg', 'E', 'I']}
-    with torch.no_grad(), torch.random.fork_rng(devices=[]):
-        torch.manual_seed(seed)
-        state = torch.zeros(n_nodes, 6)
-        history = torch.zeros(n_nodes, max(500, int(dist.max() / 1.5) + 1))
-        resting = torch.zeros(n_nodes, steps_per_sample, window_samples)
-        for _ in range(100):
-            output, history = model(resting, state, history)
-            state = output['current_state']
-        for start in range(0, stimulus.shape[-1], window_samples):
-            external = torch.as_tensor(stimulus[:, :, start:start + window_samples])
-            output, history = model(external, state, history)
-            state = output['current_state']
-            for name in windows:
-                windows[name].append(output[name].numpy())
-    recording = {name: np.concatenate(parts, axis=1) for name, parts in windows.items()}
-    recording['source'] = recording['E'] - recording['I']
-    return recording
+def simulate(model, stimulus, seed=7, batch=None, values=None):
+    """Settle at rest, then record EEG and source activity E - I, each (B, ., T)."""
+    result = Simulator(model).run(n_samples=stimulus.shape[2], stimulus=stimulus,
+                                  warmup=warmup, seed=seed, batch=batch, values=values,
+                                  record=['eeg', 'E', 'I'])
+    return {'eeg': result['eeg'], 'source': result['E'] - result['I']}
 
 
 def baseline(data):
-    """Baseline correction for displaying each individual epoch."""
-    return data - data[:, :stim_onset].mean(axis=1, keepdims=True)
+    """Baseline correction (over the prestimulus samples) for display."""
+    return data - data[..., :stim_onset].mean(axis=-1, keepdims=True)
 
 
 def rms(data):
-    return np.sqrt(np.mean(data ** 2, axis=0))
+    return np.sqrt(np.mean(data ** 2, axis=-2))
 
 
 def mark_stimulus(ax):
@@ -218,15 +200,19 @@ def plot_source_map(ax, values, title, limit):
 # 4. Forward simulations: change the stimulation site
 # ----------------------------------------------------
 #
-# No optimization takes place here. Each site receives the same pulse
-# timing and input norm, with identical initial conditions and random-number
-# streams. Differences therefore come from the intervention location and
-# network dynamics, rather than a different noise realization.
-# Heatmaps retain atlas parcel order and share a symmetric colour scale.
+# No optimization takes place here. The three sites run as one batched
+# simulation: their stimuli are stacked along the batch axis, and each batch
+# member is an independent copy of the network. Each site receives the same
+# pulse timing and input norm after the same settling period. Members draw
+# their own (low-amplitude) noise, so small differences in the background
+# are noise; the evoked differences come from the intervention location
+# and network dynamics. Heatmaps retain atlas parcel order and share a
+# symmetric colour scale.
 
-reference_model = make_model()
-stimuli = {site: make_stimulus(weights) for site, weights in site_weights.items()}
-responses = {site: simulate(reference_model, stimulus) for site, stimulus in stimuli.items()}
+site_stimuli = {site: make_stimulus(weights) for site, weights in site_weights.items()}
+batched = simulate(reference_model, torch.cat(list(site_stimuli.values())), batch=len(sites))
+responses = {site: {key: value[i] for key, value in batched.items()}
+             for i, site in enumerate(sites)}
 source_limit = max(np.abs(baseline(recording['source'])).max()
                    for recording in responses.values())
 fig, axs = plt.subplots(2, 3, figsize=(13, 7), sharex=True, sharey='row',
@@ -267,25 +253,27 @@ fig.colorbar(image, ax=axs.ravel().tolist(), label='Change in E - I (mV)', shrin
 # 5. Forward simulations: vary coupling and measure propagation
 # --------------------------------------------------------------
 #
-# Sweep global coupling while holding the original motor input fixed.
-# Compare sensor GFP with source activity in parcels receiving **no direct
-# input**. This separates network propagation from direct recruitment.
-# The early (10-100 ms) and late (100-300 ms) summaries are descriptive
-# windows, not claims about the origins of particular human TEP components.
+# Sweep global coupling while holding the original motor input fixed. The
+# sweep is again one batched simulation: ``values={'g': ...}`` gives each
+# batch member its own coupling, overriding the model's value without
+# changing the model. Compare sensor GFP with source activity in parcels
+# receiving **no direct input**. This separates network propagation from
+# direct recruitment. The early (10-100 ms) and late (100-300 ms) summaries
+# are descriptive windows, not claims about the origins of particular human
+# TEP components.
 
-coupling_values = [50, 100, 150]
+coupling_values = [50.0, 100.0, 150.0]
 undriven = original_weights == 0
 early = (times_ms >= 10) & (times_ms < 100)
 late = (times_ms >= 100) & (times_ms < 300)
-sweep = {}
+swept = simulate(reference_model, site_stimuli['Original motor'],
+                 values={'g': torch.tensor(coupling_values)})
 fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
-for coupling in coupling_values:
-    recording = simulate(make_model(coupling=coupling), stimuli['Original motor'])
-    sweep[coupling] = recording
-    propagated = rms(baseline(recording['source'])[undriven])
-    axs[0].plot(times_ms, rms(baseline(recording['eeg'])), label=f'g = {coupling}')
-    axs[1].plot(times_ms, propagated, label=f'g = {coupling}')
-    print(f'g={coupling}: undriven-parcel RMS, '
+for i, coupling in enumerate(coupling_values):
+    propagated = rms(baseline(swept['source'][i])[undriven])
+    axs[0].plot(times_ms, rms(baseline(swept['eeg'][i])), label=f'g = {coupling:g}')
+    axs[1].plot(times_ms, propagated, label=f'g = {coupling:g}')
+    print(f'g={coupling:g}: undriven-parcel RMS, '
           f'early={propagated[early].mean():.4f}, late={propagated[late].mean():.4f} mV')
 axs[0].set(title='Sensor global field power', ylabel='GFP (a.u.)')
 axs[1].set(title='Propagation beyond directly stimulated parcels', ylabel='Source RMS (mV)')
@@ -297,15 +285,13 @@ fig.tight_layout()
 # Compare the spatial source pattern at 50 ms across the same coupling sweep.
 coupling_map_time = 50
 coupling_map_sample = int(np.argmin(np.abs(times_ms - coupling_map_time)))
-coupling_map_limit = max(
-    np.abs(baseline(recording['source'])[:, coupling_map_sample]).max()
-    for recording in sweep.values())
+coupling_maps = baseline(swept['source'])[:, :, coupling_map_sample]
+coupling_map_limit = np.abs(coupling_maps).max()
 fig, axs = plt.subplots(1, len(coupling_values), figsize=(12, 3.8),
                         sharex=True, sharey=True, layout='constrained')
-for ax, coupling in zip(axs, coupling_values):
-    image = plot_source_map(
-        ax, baseline(sweep[coupling]['source'])[:, coupling_map_sample],
-        f'g = {coupling}: {coupling_map_time} ms', coupling_map_limit)
+for ax, coupling, values in zip(axs, coupling_values, coupling_maps):
+    image = plot_source_map(ax, values, f'g = {coupling:g}: {coupling_map_time} ms',
+                            coupling_map_limit)
 fig.colorbar(image, ax=axs.tolist(), label='Change in E - I (mV)', shrink=0.8)
 
 # %%
@@ -315,44 +301,109 @@ fig.colorbar(image, ax=axs.tolist(), label='Change in E - I (mV)', shrink=0.8)
 # Build one continuous synthetic experiment with an original-motor epoch
 # followed by a right-motor epoch. Simulating the full sequence preserves
 # any inter-epoch carryover; do not concatenate independently reset targets
-# and pretend they form a continuous recording. ``ki`` is fixed to one and
-# the spatial weights are encoded in ``u``, so the same model can handle
-# multiple intervention sites without fitting their stimulation maps.
+# and pretend they form a continuous recording. To keep the fit affordable
+# on a CPU, training epochs are 200 samples long (pulse at 20 ms), so the
+# second pulse arrives while the late response to the first is still
+# decaying. The target is an evoked response: the average of ``n_trials``
+# independent noisy simulations of this sequence.
 #
 # Only these motor responses reach the optimizer. Visual stimulation is
 # excluded entirely. Training uses the raw sensor time series, not GFP,
 # selected peaks, baseline-corrected displays, or hidden source activity.
-# The priors are deliberately broad and offset from the generating values;
-# they do not specify the exact answer. ``lr_2ndLevel=0`` holds those priors
-# fixed instead of learning their precision during this short demonstration.
-# EEG uses the same arbitrary observation scale as the quick demo; data
-# scaling matters when balancing time-series error against prior penalties.
-# Four epochs illustrate the procedure,
-# not a thorough convergence or parameter-identifiability analysis.
+#
+# ``b`` and ``g`` become :class:`~whobpyt.core.Param` objects with
+# ``fit=True``. ``Positive()`` makes the optimizer work on their logarithms,
+# so the learning rate is a relative step. The log-normal priors are
+# deliberately broad (coefficients of variation 0.36 and 0.56) and their
+# medians (55 and 90) are offset from the generating values (50 and 100), so
+# they do not specify the exact answer. Fitting starts from the prior
+# medians.
 
+n_trials = 16
 training_sites = ['Original motor', 'Right motor']
-training_stimulus = np.concatenate([stimuli[site] for site in training_sites], axis=-1)
-training_target = simulate(reference_model, training_stimulus, seed=17)
-synthetic_recording = Timeseries(training_target['eeg'], tr)
-model = make_model(fit=True)
-initial_parameters = {name: getattr(model.params, name).value().item() for name in ['b', 'g']}
-initial_predictions = {site: simulate(model, stimulus, seed=19)
-                       for site, stimulus in stimuli.items()}
-np.random.seed(52)
-torch.manual_seed(52)
-fit = ModelFitting(model, CostsJR(model))
-fit.train(u=training_stimulus, empRecs=[synthetic_recording],
-          num_epochs=4, TPperWindow=window_samples, warmupWindow=50,
-          learningrate=0.5, lr_2ndLevel=0.0)
+train_onset, train_samples = 20, 200
+crop = slice(stim_onset - train_onset, stim_onset - train_onset + train_samples)
+training_stimulus = torch.cat([site_stimuli[site][:, :, crop] for site in training_sites],
+                              dim=2)
+n_train = training_stimulus.shape[2]
+training_trials = simulate(reference_model, training_stimulus, seed=17,
+                           batch=n_trials)['eeg']
+training_target = training_trials.mean(0)
+
+priors = dict(b=LogNormal(np.log(55.0), 0.36), g=LogNormal(np.log(90.0), 0.56))
+start = dict(b=55.0, g=90.0)
+model = JansenRit(sc, dist, lm, params={
+    **fixed, **{name: Param(start[name], fit=True, constraint=Positive(), prior=prior)
+                for name, prior in priors.items()}})
+
+# %%
+# The fitting recipe follows the parameter-recovery benchmarks (see the
+# "Fitting recommendations" in ``AGENTS.md``):
+#
+# * :class:`~whobpyt.inference.GaussianTimeSeries` is a proper Gaussian
+#   likelihood, so the fit is a maximum a posteriori (MAP) estimate and the
+#   curvature later gives a meaningful posterior width. Simulation noise is
+#   correlated in time and across channels; a
+#   :class:`~whobpyt.inference.NoiseWhitener` accounts for that. It is
+#   estimated here from the single synthetic trials behind the target, as
+#   it would be from single trials of a real recording
+#   (``NoiseWhitener.from_model`` estimates it from model simulations
+#   instead).
+# * ``n_noise=8`` simulates an ensemble of noise realizations per parameter
+#   set and compares the ensemble mean with the evoked target, removing the
+#   bias that noise adds to a squared error.
+# * Each optimizer step covers a ``window`` of 100 samples, and ``rewarmup``
+#   re-settles the network at rest before every pass through the recording.
+#
+# Each window costs a forward and backward pass through the 200-region
+# network for every ensemble member, a few seconds on one CPU core, so this
+# demonstration runs 10 epochs. The benchmarked recipe uses about 40; with
+# fewer, Adam stops short of the mode and the Newton steps below have more
+# work to do.
+
+fit_epochs = 10
+whitener = NoiseWhitener.from_trials(training_trials)
+objective = GaussianTimeSeries(sigma=1.0, whiten=whitener)
+fitter = Fitter(model, objective, lr=0.01, n_noise=8)
+fit = fitter.fit(training_target, stimulus=training_stimulus, epochs=fit_epochs, window=100,
+                 warmup=warmup, rewarmup=400, seed=52)
+
+# %%
+# Adam stops about one step (1%) from the mode, or further after a short
+# run. With data this informative, a 1% step spans many posterior standard
+# deviations, which is why the training loss levels off noisily rather than
+# converging. ``laplace(refine=k)`` takes up to ``k`` Newton steps to the mode of
+# the same objective (checking the result on independent noise), writes it
+# into the model (``apply=True``), and returns a Gaussian posterior from the
+# curvature there, including the correlation between ``b`` and ``g``. The
+# full recipe uses ``n_noise=128`` and ``refine=5``; here the ensemble and
+# the number of steps are reduced for run time. A small ensemble makes the
+# mode depend slightly on its particular noise realization.
+
+posterior = laplace(model, objective, training_target, window=100,
+                    stimulus=training_stimulus, warmup=warmup, n_noise=16, refine=2,
+                    apply=True, seed=5)
+summary = {row['name']: row for row in posterior.summary()}
+estimate = {name: float(model.params[name].value().detach()) for name in priors}
+for name in priors:
+    print(f"{name}: generating {generating[name]:g}, prior median {start[name]:g}, "
+          f"Adam {np.ravel(fit.history['params'][name][-1])[0]:.2f}, "
+          f"posterior {summary[name]['mean']:.2f} +/- {summary[name]['std']:.2f} "
+          f"(95% interval {summary[name]['q2.5']:.1f} to {summary[name]['q97.5']:.1f})")
+print(f'posterior correlation of log {posterior.names[0]} and log {posterior.names[1]}:',
+      round(float(posterior.correlation[0, 1]), 2))
+print('Newton steps taken:', len(posterior.info['refine_steps']),
+      '| rejected:', posterior.info['refine_rejected'])
 
 fig, axs = plt.subplots(1, 3, figsize=(12, 3.5))
-axs[0].plot(np.arange(1, len(fit.trainingStats.loss) + 1), fit.trainingStats.loss, 'o-')
-axs[0].set(title='Training loss', xlabel='Epoch', ylabel='Sensor RMSE')
-for ax, name, generating in zip(axs[1:], ['b', 'g'], [50, 100]):
-    values = np.concatenate([[initial_parameters[name]],
-                             np.asarray(fit.trainingStats.fit_params[name]).ravel()])
-    ax.plot(np.arange(len(values)), values, 'o-', label='Estimated')
-    ax.axhline(generating, color='black', ls='--', label='Generating value')
+axs[0].plot(np.arange(1, len(fit.loss) + 1), fit.loss, 'o-')
+axs[0].set(title='Training loss', xlabel='Epoch', ylabel='Neg. log posterior per window')
+for ax, name in zip(axs[1:], priors):
+    values = np.concatenate([[start[name]], np.ravel(fit.history['params'][name])])
+    ax.plot(np.arange(len(values)), values, 'o-', label='Adam (MAP)')
+    ax.errorbar(len(values), summary[name]['mean'], yerr=2 * summary[name]['std'], fmt='s',
+                color='tab:red', capsize=4, label='Laplace mean +/- 2 s.d.')
+    ax.axhline(generating[name], color='black', ls='--', label='Generating value')
     ax.set(title=f'Parameter {name}', xlabel='Epoch', ylabel='Value')
     ax.legend(fontsize=8)
 fig.tight_layout()
@@ -361,9 +412,15 @@ fig.tight_layout()
 # 7. Evaluate full propagation patterns and a held-out site
 # ---------------------------------------------------------
 #
-# Simulate fresh predictions for all three sites without updating parameters.
-# Target responses and predictions have different input-noise realizations;
-# before/after predictions use the same seed to isolate the effect of fitting.
+# Simulate fresh predictions for all three sites without updating
+# parameters, before fitting (prior medians) and after fitting (posterior
+# mode), and compare them with the generating model. To compare parameters
+# rather than noise realizations, these runs switch the input noise off
+# (``std_in=0``): the noise-free response stands in for the evoked response
+# at this low noise level. (Single noisy trials differ from each other by
+# about 20% in normalized RMSE, which would hide the effect of fitting.) All
+# three parameter sets and all three sites run as one batch of nine:
+# ``values`` gives each member its own ``b``, ``g`` and ``std_in``.
 # Each comparison includes every sensor and every poststimulus sample.
 # Normalized RMSE divides error RMS by target RMS; lower is better.
 # Correlation compares the flattened channel-by-time pattern, retaining sign,
@@ -374,8 +431,17 @@ fig.tight_layout()
 # propagation in parcels that were not directly stimulated. This diagnostic
 # is not available as ground truth when fitting real sensor recordings.
 
-fitted_predictions = {site: simulate(model, stimulus, seed=19)
-                      for site, stimulus in stimuli.items()}
+all_sites = torch.cat(list(site_stimuli.values()))
+parameter_sets = {'target': generating, 'before': start, 'after': estimate}
+values = {name: torch.tensor([s[name] for s in parameter_sets.values() for _ in sites])
+          for name in priors}
+values['std_in'] = torch.zeros(len(parameter_sets) * len(sites))
+predicted = simulate(reference_model, all_sites.repeat(len(parameter_sets), 1, 1, 1),
+                     seed=19, values=values)
+targets, initial_predictions, fitted_predictions = (
+    {site: {key: value[j * len(sites) + i] for key, value in predicted.items()}
+     for i, site in enumerate(sites)}
+    for j in range(len(parameter_sets)))
 
 
 def pattern_error(prediction, target):
@@ -388,7 +454,7 @@ def pattern_error(prediction, target):
 metrics = []
 fig, axs = plt.subplots(2, 3, figsize=(13, 7), sharex=True, sharey='row',
                         layout='constrained')
-for column, (site, target) in enumerate(responses.items()):
+for column, (site, target) in enumerate(targets.items()):
     before = initial_predictions[site]
     after = fitted_predictions[site]
     remote = site_weights[site] == 0
@@ -400,8 +466,10 @@ for column, (site, target) in enumerate(responses.items()):
         'EEG NRMSE before': pattern_error(before['eeg'], target['eeg']),
         'EEG NRMSE after': pattern_error(after['eeg'], target['eeg']),
         'EEG pattern correlation': np.corrcoef(target_pattern, after_pattern)[0, 1],
-        'Remote source NRMSE before': pattern_error(before['source'][remote], target['source'][remote]),
-        'Remote source NRMSE after': pattern_error(after['source'][remote], target['source'][remote]),
+        'Remote source NRMSE before': pattern_error(before['source'][remote],
+                                                    target['source'][remote]),
+        'Remote source NRMSE after': pattern_error(after['source'][remote],
+                                                   target['source'][remote]),
     })
     for recording, color, style, label in [
             (target, 'black', '-', 'Synthetic target'),
@@ -419,9 +487,6 @@ for column, (site, target) in enumerate(responses.items()):
         axs[row, column].legend(fontsize=7)
 metrics = pd.DataFrame(metrics).set_index('Site')
 print(metrics.round(3).to_string())
-print('Generating parameters: b=50, g=100')
-print('Estimated parameters:',
-      {name: round(getattr(model.params, name).value().item(), 3) for name in ['b', 'g']})
 
 # %%
 # Inspect the signed held-out spatiotemporal response directly. A GFP match
@@ -429,18 +494,23 @@ print('Estimated parameters:',
 # below share an amplitude scale and show every channel, including the
 # residual rather than only a selected successful trace.
 #
-# The short fit improves predictions without exactly recovering the
-# generating parameters: coupling can remain near its prior mean even
-# while sensor-pattern correlation is high. Residual source error and
-# parameter bias are reasons to explore additional interventions, longer
-# fits, and alternative priors, not to claim unique parameter recovery.
+# In this run the motor-site fit recovers ``b`` and ``g`` closely, with a
+# very narrow posterior: sixteen low-noise trials, a whitened likelihood and
+# a fitted model identical to the generator make two global parameters
+# highly identifiable. That precision is conditional on the model being
+# right. With real recordings, model misspecification (wrong anatomy, fixed
+# parameters, observation model) can shift estimates by far more than these
+# posterior widths, and a held-out site is then a much harder test than it is
+# here. Residual source error and parameter bias are reasons to explore
+# additional interventions, longer fits, and alternative priors, not to
+# claim unique parameter recovery.
 
 held_out = 'Left visual'
-held_target = baseline(responses[held_out]['eeg'])
+held_target = baseline(targets[held_out]['eeg'])
 held_prediction = baseline(fitted_predictions[held_out]['eeg'])
 map_time = 50
 map_sample = int(np.argmin(np.abs(times_ms - map_time)))
-target_source = baseline(responses[held_out]['source'])[:, map_sample]
+target_source = baseline(targets[held_out]['source'])[:, map_sample]
 before_source = baseline(initial_predictions[held_out]['source'])[:, map_sample]
 after_source = baseline(fitted_predictions[held_out]['source'])[:, map_sample]
 source_limit = max(np.abs(target_source).max(), np.abs(before_source).max(),
@@ -457,10 +527,11 @@ fig, axs = plt.subplots(1, 3, figsize=(13, 3.8), sharex=True, sharey=True,
                         layout='constrained')
 for ax, values, title in zip(
         axs, [held_target, held_prediction, held_prediction - held_target],
-        ['Held-out synthetic target', 'Prediction after motor-site fitting', 'Prediction minus target']):
+        ['Held-out synthetic target', 'Prediction after motor-site fitting',
+         'Prediction minus target']):
     image = ax.imshow(values, origin='lower', aspect='auto', cmap='RdBu_r',
-                       vmin=-sensor_limit, vmax=sensor_limit,
-                       extent=[times_ms[0], times_ms[-1], 0.5, n_chans + 0.5])
+                      vmin=-sensor_limit, vmax=sensor_limit,
+                      extent=[times_ms[0], times_ms[-1], 0.5, n_chans + 0.5])
     ax.set(title=title, ylabel='EEG channel')
     mark_stimulus(ax)
 fig.colorbar(image, ax=axs.tolist(), label='Baseline-corrected EEG (a.u.)', shrink=0.8)
@@ -472,11 +543,15 @@ fig.colorbar(image, ax=axs.tolist(), label='Baseline-corrected EEG (a.u.)', shri
 # * Add atlas-selected targets to ``site_weights`` and retain a separate
 #   held-out set. To estimate from another site's response, add that site to
 #   ``training_sites`` and regenerate the continuous synthetic experiment.
-# * Expand ``coupling_values`` or vary synaptic rates to ask which parts of
-#   the early/late propagation change. A larger response is not necessarily
-#   more spatially widespread; inspect the source maps and undriven parcels.
-# * Repeat fits from several starting points and with multiple independent
-#   noise seeds. Similar EEG fits need not imply unique neural parameters.
+# * Expand ``coupling_values`` or sweep several parameters at once
+#   (``Simulator.sweep``) to ask which parts of the early/late propagation
+#   change. A larger response is not necessarily more spatially widespread;
+#   inspect the source maps and undriven parcels.
+# * Run the full recipe (``fit_epochs=40``; ``laplace(..., n_noise=128,
+#   refine=5)``) and check whether the generating values fall inside the
+#   posterior intervals. Repeat with independent noise seeds, or with
+#   ``Fitter(n_starts=4)`` from prior draws: similar EEG fits need not imply
+#   unique neural parameters.
 # * Compare against shuffled-connectome or delayed-feedback interventions
 #   before attributing a particular component to recurrent propagation.
 #

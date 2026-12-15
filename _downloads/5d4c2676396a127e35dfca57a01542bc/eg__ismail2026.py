@@ -16,7 +16,7 @@ Nature Communications, `doi: 10.1038/s41467-026-71918-7 <https://doi.org/10.1038
 .. note::
 
    To reproduce the published results exactly, this example fits the
-   original model code from the paper, kept in ``whobpyt.depr.ismail2026``.
+   original model code from the paper, kept in ``whobpyt.archive.ismail2026``.
    That code differs from the current WhoBPyT API. To learn the current API,
    start with :ref:`ex-getting-started` and :ref:`ex-tmseeg`.
 """
@@ -59,7 +59,7 @@ import pickle
 import os
 import gdown
 from scipy.io import loadmat
-from whobpyt.depr.ismail2026.jansen_rit import ParamsModel, RNNJANSEN, Model_fitting, dataloader
+from whobpyt.archive.ismail2026.jansen_rit import ParamsModel, RNNJANSEN, Model_fitting, dataloader
 from whobpyt.datasets.fetchers import fetch_egismail2026
 import mne
 import matplotlib.pyplot as plt

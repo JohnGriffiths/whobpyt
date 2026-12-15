@@ -32,12 +32,13 @@
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=b3df3ca5" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=d2933bc1" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/fix-sidebar.css?v=52f27943" />
   
   <!-- So that users can add custom icons -->
@@ -46,7 +47,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../../_static/documentation_options.js?v=afeeb49e"></script>
+    <script src="../../_static/documentation_options.js?v=286342b3"></script>
     <script src="../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -56,13 +57,13 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'documentation/development/roadmap';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://griffithslab.github.io/whobpyt/_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://johngriffiths.github.io/whobpyt/_static/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <link rel="canonical" href="https://griffithslab.github.io/whobpyt/documentation/development/roadmap.html" />
+    <link rel="canonical" href="https://johngriffiths.github.io/whobpyt/documentation/development/roadmap.html" />
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -70,7 +71,7 @@
     <link rel="prev" title="Project Governance" href="governance.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0.dev0" />
+  <meta name="docsearch:version" content="0.2.0.dev0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -170,6 +171,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -207,26 +215,6 @@
       
       
         <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-2"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-2"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-      
-        <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -252,7 +240,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -269,6 +257,10 @@
     </div>
   
 
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -311,6 +303,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../science/index.html">
     Science
   </a>
@@ -341,26 +340,6 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-3"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-3"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-3"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-3">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-        
-          <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -386,7 +365,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -442,8 +421,82 @@
 <div>
   
   <section id="roadmap">
-<h1>Roadmap<a class="headerlink" href="#roadmap" title="Link to this heading">#</a></h1>
-<p>Coming soon!</p>
+<span id="id1"></span><h1>Roadmap<a class="headerlink" href="#roadmap" title="Link to this heading">#</a></h1>
+<p>This page lists what is known to be unfinished or untested, as recorded in
+the benchmark notes (<code class="docutils literal notranslate"><span class="pre">benchmarks/README.md</span></code>) and the developer guide
+(<code class="docutils literal notranslate"><span class="pre">AGENTS.md</span></code>) in the repository. It is a list of open questions, not of
+promises or dates. If you want to work on one of them, please say so in an
+<a class="reference external" href="https://github.com/GriffithsLab/whobpyt/issues">issue</a> first.</p>
+<section id="where-things-stand">
+<h2>Where things stand<a class="headerlink" href="#where-things-stand" title="Link to this heading">#</a></h2>
+<p>The current API (<code class="docutils literal notranslate"><span class="pre">whobpyt.core</span></code>, <code class="docutils literal notranslate"><span class="pre">models</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate</span></code>, <code class="docutils literal notranslate"><span class="pre">inference</span></code>,
+<code class="docutils literal notranslate"><span class="pre">analysis</span></code>, <code class="docutils literal notranslate"><span class="pre">io</span></code>) is the one to use for new work. The legacy API stays
+importable and numerically unchanged, but is not being extended, and the
+code of published papers is frozen in <code class="docutils literal notranslate"><span class="pre">whobpyt.archive</span></code>.</p>
+<p>Parameter recovery for Jansen-Rit evoked responses is benchmarked from 6 to
+200 regions, and neural posterior estimation for Wong-Wang fMRI at 66 and
+200 regions; the numbers are in <code class="docutils literal notranslate"><span class="pre">benchmarks/README.md</span></code>.</p>
+</section>
+<section id="open-questions-in-inference">
+<h2>Open questions in inference<a class="headerlink" href="#open-questions-in-inference" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt>Posteriors at low signal-to-noise</dt><dd><p>Laplace posteriors with the whitened likelihood are calibrated at low
+noise, but about 1.6× too narrow at very low SNR, probably because the
+posterior is non-Gaussian there (a curved ridge in <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">g</span></code>).
+Richer variational families and simulation-based inference should be
+compared on this case.</p>
+</dd>
+<dt>Variational inference needs its own benchmark</dt><dd><p><code class="docutils literal notranslate"><span class="pre">VariationalFitter</span></code> has not converged after the 10 epochs of the API
+tour example. How many epochs, samples and which family it needs has not
+been measured.</p>
+</dd>
+<dt>Weakly identified parameters at 200 regions</dt><dd><p>With the debiased Gauss-Newton curvature, the feedforward gain <code class="docutils literal notranslate"><span class="pre">g_f</span></code>
+gets honest intervals but, on the noisy 200-region problem, a larger
+error (7.9% to 13.8%). Eight seeds are too few to tell whether this is
+noise.</p>
+</dd>
+<dt>Refinement at low SNR</dt><dd><p>Newton refinement optimises one fixed noise ensemble. At low SNR this
+needs large ensembles (<code class="docutils literal notranslate"><span class="pre">n_noise=128</span></code>), which roughly doubles the cost.</p>
+</dd>
+</dl>
+</section>
+<section id="not-yet-tested">
+<h2>Not yet tested<a class="headerlink" href="#not-yet-tested" title="Link to this heading">#</a></h2>
+<p>These work in the code but have no benchmark yet:</p>
+<ul class="simple">
+<li><p>running on GPU;</p></li>
+<li><p>a 68-region network;</p></li>
+<li><p>fitting the conduction velocity <code class="docutils literal notranslate"><span class="pre">mu</span></code> (needs <code class="docutils literal notranslate"><span class="pre">delay_mode='linear'</span></code>);</p></li>
+<li><p>fitting the noise level <code class="docutils literal notranslate"><span class="pre">std_in</span></code>;</p></li>
+<li><p>FC and PSD objectives;</p></li>
+<li><p>simulation-based inference on evoked responses.</p></li>
+</ul>
+</section>
+<section id="fitting-real-tms-eeg">
+<h2>Fitting real TMS-EEG<a class="headerlink" href="#fitting-real-tms-eeg" title="Link to this heading">#</a></h2>
+<p>On real TMS-EEG data (split-half fits of the <code class="docutils literal notranslate"><span class="pre">eg__tmseeg</span></code> recording) the
+best fit so far reaches a test correlation of 0.59 against a data ceiling of
+0.93. The limit is the model and the optimisation, not overfitting. Long
+fits can become unstable and diverge, and <code class="docutils literal notranslate"><span class="pre">keep_best</span></code> only partly protects
+against this. Better optimisation for these large (over 100,000 parameter)
+fits is an open problem.</p>
+</section>
+<section id="fmri-with-neural-posterior-estimation">
+<h2>fMRI with neural posterior estimation<a class="headerlink" href="#fmri-with-neural-posterior-estimation" title="Link to this heading">#</a></h2>
+<p>At 200 regions, results match the original prototype once the training set
+is large enough, and keep improving with more simulations: the prototype
+used about 195,000 training simulations, the benchmark here up to 78,000.
+Recovery of <code class="docutils literal notranslate"><span class="pre">g_EE</span></code> is still the weakest of the global parameters.</p>
+</section>
+<section id="housekeeping">
+<h2>Housekeeping<a class="headerlink" href="#housekeeping" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The plotting functions in <code class="docutils literal notranslate"><span class="pre">whobpyt.visualization</span></code> still expect legacy
+<code class="docutils literal notranslate"><span class="pre">Timeseries</span></code> objects (convert with <code class="docutils literal notranslate"><span class="pre">SimulationResult.to_timeseries</span></code>).</p></li>
+<li><p>The Schaefer-200 connectomes are hosted on Google Drive until they move
+to OSF.</p></li>
+</ul>
+</section>
 </section>
 
 
@@ -481,6 +534,29 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-things-stand">Where things stand</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-questions-in-inference">Open questions in inference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#not-yet-tested">Not yet tested</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-real-tms-eeg">Fitting real TMS-EEG</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fmri-with-neural-posterior-estimation">fMRI with neural posterior estimation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#housekeeping">Housekeeping</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

@@ -32,12 +32,13 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=b3df3ca5" />
+    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=d2933bc1" />
     <link rel="stylesheet" type="text/css" href="../_static/css/fix-sidebar.css?v=52f27943" />
   
   <!-- So that users can add custom icons -->
@@ -46,7 +47,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
 
-    <script src="../_static/documentation_options.js?v=afeeb49e"></script>
+    <script src="../_static/documentation_options.js?v=286342b3"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,21 +58,21 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.19.0';
-        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://griffithslab.github.io/whobpyt/_static/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://johngriffiths.github.io/whobpyt/_static/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <link rel="canonical" href="https://griffithslab.github.io/whobpyt/auto_examples/index.html" />
+    <link rel="canonical" href="https://johngriffiths.github.io/whobpyt/auto_examples/index.html" />
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Getting started: simulate and fit a whole-brain model" href="eg__getting_started.html" />
-    <link rel="prev" title="Base classes" href="../documentation/api/base_classes.html" />
+    <link rel="next" title="Tour of the new API: simulate, sweep, fit, and get posteriors" href="eg__api_tour.html" />
+    <link rel="prev" title="Legacy fitting loop: implementation details" href="../documentation/api/legacy_implementation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.0.dev0" />
+  <meta name="docsearch:version" content="0.2.0.dev0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -171,6 +172,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../documentation/whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../documentation/science/index.html">
     Science
   </a>
@@ -208,26 +216,6 @@
       
       
         <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-2"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-2"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-2"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-2">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-      
-        <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -253,7 +241,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
       
@@ -312,6 +300,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../documentation/whats_new.html">
+    What's new
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../documentation/science/index.html">
     Science
   </a>
@@ -342,26 +337,6 @@
       <div class="sidebar-header-items__end">
         
           <div class="navbar-item">
-<div class="version-switcher__container dropdown pst-js-only">
-  <button id="pst-version-switcher-button-3"
-    type="button"
-    class="version-switcher__button btn btn-sm dropdown-toggle"
-    data-bs-toggle="dropdown"
-    aria-haspopup="listbox"
-    aria-controls="pst-version-switcher-list-3"
-    aria-label="Version switcher list"
-  >
-    Choose version  <!-- this text may get changed later by javascript -->
-    <span class="caret"></span>
-  </button>
-  <div id="pst-version-switcher-list-3"
-    class="version-switcher__menu dropdown-menu list-group-flush py-0"
-    role="listbox" aria-labelledby="pst-version-switcher-button-3">
-    <!-- dropdown will be populated by javascript on page load -->
-  </div>
-</div></div>
-        
-          <div class="navbar-item">
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
@@ -387,7 +362,7 @@
           
           
           
-          <a href="https://github.com/griffithslab/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+          <a href="https://github.com/JohnGriffiths/whobpyt" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-fw fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
         </li>
 </ul></div>
         
@@ -423,18 +398,35 @@
   <section id="whobpyt-examples">
 <span id="examples-gallery"></span><h1>WhoBPyT Examples<a class="headerlink" href="#whobpyt-examples" title="Link to this heading">#</a></h1>
 <p>Worked examples showing how to use WhoBPyT to build, fit, and analyse
-whole-brain models of neuroimaging and neurophysiology data. Most examples
-reproduce the main analyses of a published paper. Each one can be downloaded
-as a Python script or a Jupyter notebook using the links at the bottom of the
-example page.</p>
-<p>Start with <a class="reference internal" href="eg__getting_started.html#ex-getting-started"><span class="std std-ref">Getting started: simulate and fit a whole-brain model</span></a> for a quick demonstration of fitting
-mechanics on a toy network. Continue with <a class="reference internal" href="eg__getting_started_connectome.html#ex-getting-started-connectome"><span class="std std-ref">Real connectome, synthetic EEG: stimulation, propagation, and fitting</span></a>
-for real anatomical connectivity, alternative stimulation sites, and fitting
-to synthetic evoked responses before moving on to empirical paper examples.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="This tutorial walks through the core WhoBPyT workflow on a small toy network, so it runs in a minute or two on a laptop CPU and needs no data downloads."><img alt="" src="../_images/sphx_glr_eg__getting_started_thumb.png" />
+whole-brain models of neuroimaging and neurophysiology data. Each one can be
+downloaded as a Python script or a Jupyter notebook using the links at the
+bottom of the example page.</p>
+<p><strong>Tutorials</strong> (current API):</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="eg__getting_started.html#ex-getting-started"><span class="std std-ref">Getting started: simulate and fit a whole-brain model</span></a>: simulate and fit a Jansen-Rit model on a toy
+network, with posterior uncertainty. Start here.</p></li>
+<li><p><a class="reference internal" href="eg__api_tour.html#ex-api-tour"><span class="std std-ref">Tour of the new API: simulate, sweep, fit, and get posteriors</span></a>: a quick tour of parameters, batched sweeps,
+multi-start fitting, Laplace and variational posteriors.</p></li>
+<li><p><a class="reference internal" href="eg__getting_started_connectome.html#ex-getting-started-connectome"><span class="std std-ref">Real connectome, synthetic EEG: stimulation, propagation, and fitting</span></a>: real anatomy (Schaefer-200),
+alternative stimulation sites, propagation, and fitting synthetic
+evoked responses.</p></li>
+<li><p><a class="reference internal" href="eg__tmseeg.html#ex-tmseeg"><span class="std std-ref">Modelling TMS-EEG evoked responses</span></a>: fit a whole-brain model to an empirical TMS-evoked
+potential.</p></li>
+<li><p><a class="reference internal" href="eg__fmri_npe.html#ex-fmri-npe"><span class="std std-ref">Resting-state fMRI: Wong-Wang model and neural posterior estimation</span></a>: resting-state fMRI with the reduced Wong-Wang model
+and neural posterior estimation.</p></li>
+</ul>
+<p><strong>Paper replications</strong> reproduce published analyses with the original code
+kept in <code class="docutils literal notranslate"><span class="pre">whobpyt.archive</span></code> (Momi et al. 2023, 2025; Ismail et al. 2026).</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A quick tour of the whobpyt.core / models / simulate / inference API on a toy 6-region Jansen-Rit network. It runs on a laptop CPU in a few minutes and needs no downloads."><img alt="" src="../_images/sphx_glr_eg__api_tour_thumb.png" />
+<p><a class="reference internal" href="eg__api_tour.html"><span class="doc">Tour of the new API: simulate, sweep, fit, and get posteriors</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Tour of the new API: simulate, sweep, fit, and get posteriors</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Fit the reduced Wong-Wang (RWW) model with Balloon-Windkessel BOLD to resting-state fMRI, and get a full posterior for its parameters, with neural posterior estimation (NPE)."><img alt="" src="../_images/sphx_glr_eg__fmri_npe_thumb.png" />
+<p><a class="reference internal" href="eg__fmri_npe.html"><span class="doc">Resting-state fMRI: Wong-Wang model and neural posterior estimation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Resting-state fMRI: Wong-Wang model and neural posterior estimation</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="This tutorial walks through the core WhoBPyT workflow on a small toy network, so it runs in a few minutes on a laptop CPU and needs no data downloads."><img alt="" src="../_images/sphx_glr_eg__getting_started_thumb.png" />
 <p><a class="reference internal" href="eg__getting_started.html"><span class="doc">Getting started: simulate and fit a whole-brain model</span></a></p>
   <div class="sphx-glr-thumbnail-title">Getting started: simulate and fit a whole-brain model</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This follow-up to ex-getting-started replaces random anatomy with the 200-region Schaefer connectome, tract distances, subject lead field, and original motor-cortex stimulation weights used in ex-momi2023. It uses the current WhoBPyT Jansen-Rit implementation, not the paper&#x27;s archived implementation or previously fitted parameters."><img alt="" src="../_images/sphx_glr_eg__getting_started_connectome_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="This follow-up to ex-getting-started replaces random anatomy with the 200-region Schaefer connectome, tract distances, subject lead field, and original motor-cortex stimulation weights used in ex-momi2023. It uses the current WhoBPyT API (~whobpyt.models.JansenRit, Simulator, Fitter and laplace), not the paper&#x27;s archived implementation or previously fitted parameters. ex-api-tour introduces the same API on a toy network."><img alt="" src="../_images/sphx_glr_eg__getting_started_connectome_thumb.png" />
 <p><a class="reference internal" href="eg__getting_started_connectome.html"><span class="doc">Real connectome, synthetic EEG: stimulation, propagation, and fitting</span></a></p>
   <div class="sphx-glr-thumbnail-title">Real connectome, synthetic EEG: stimulation, propagation, and fitting</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="This example replicates the whole-brain modelling in Ismail et al. (Nature Communications 2026). If you use this code, please cite the paper:"><img alt="" src="../_images/sphx_glr_eg__ismail2026_thumb.png" />
@@ -446,7 +438,7 @@ to synthetic evoked responses before moving on to empirical paper examples.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="This example gives a replication and didactic explanation of the multi-site stereotactic (s)EEG modelling  and results reported in Momi et al. (Nature Comms 2025). "><img alt="" src="../_images/sphx_glr_eg__momi2025_thumb.png" />
 <p><a class="reference internal" href="eg__momi2025.html"><span class="doc">Gradients of Excitability and Recurrence Revealed by Stimulation Mapping and Whole-Brain Modelling</span></a></p>
   <div class="sphx-glr-thumbnail-title">Gradients of Excitability and Recurrence Revealed by Stimulation Mapping and Whole-Brain Modelling</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example shows how to organize the empirical eeg data, set-up JR model with user-defined learnable model parameters and train model. After train how to test model with new inputs (noises) to generate simulated EEG. Furethermore, show some analysis based on uncovered neural states from the model."><img alt="" src="../_images/sphx_glr_eg__tmseeg_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example fits a whole-brain Jansen-Rit model to an empirical TMS-evoked potential (TEP), following Momi et al. (2023). It uses the current WhoBPyT API (``whobpyt.core``, models, simulate, inference):"><img alt="" src="../_images/sphx_glr_eg__tmseeg_thumb.png" />
 <p><a class="reference internal" href="eg__tmseeg.html"><span class="doc">Modelling TMS-EEG evoked responses</span></a></p>
   <div class="sphx-glr-thumbnail-title">Modelling TMS-EEG evoked responses</div>
 </div></div><div class="toctree-wrapper compound">
@@ -474,20 +466,20 @@ to synthetic evoked responses before moving on to empirical paper examples.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../documentation/api/base_classes.html"
+       href="../documentation/api/legacy_implementation.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Base classes</p>
+        <p class="prev-next-title">Legacy fitting loop: implementation details</p>
       </div>
     </a>
     <a class="right-next"
-       href="eg__getting_started.html"
+       href="eg__api_tour.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Getting started: simulate and fit a whole-brain model</p>
+        <p class="prev-next-title">Tour of the new API: simulate, sweep, fit, and get posteriors</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
