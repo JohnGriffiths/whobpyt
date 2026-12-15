@@ -2,7 +2,7 @@ name: Docs
 
 on:
   push:
-    branches: [ main, dev, 'dev/*' ]
+    branches: [ main, dev, 'dev/*', overhaul ]
     tags: [ 'v*' ]        # release docs, deployed to /<version>/
   pull_request:
     branches: [ main, dev ]
@@ -73,7 +73,9 @@ jobs:
         retention-days: 7
 
     - name: Deploy Docs
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      # main publishes the site; so does overhaul, the development branch of
+      # the 0.2 rewrite (published from a fork while it is developed there).
+      if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/overhaul')
       uses: peaceiris/actions-gh-pages@v4
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}

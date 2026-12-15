@@ -25,6 +25,14 @@ version = release
 # docs built from main, otherwise the release number (e.g. "0.1.0").
 switcher_version = "dev" if ".dev" in release else release
 
+# Which GitHub repository the site is built from. On GitHub Actions this is
+# the repository running the workflow (so a fork's site links to the fork);
+# elsewhere it defaults to the main repository. Override with WHOBPYT_DOCS_REPO.
+_repo = os.environ.get("WHOBPYT_DOCS_REPO") or os.environ.get("GITHUB_REPOSITORY") \
+    or "GriffithsLab/whobpyt"
+gh_owner, gh_repo = _repo.split("/", 1)
+site_url = f"https://{gh_owner.lower()}.github.io/{gh_repo}/"
+
 # -- General configuration ---------------------------------------------------
 
 extensions = [
@@ -131,8 +139,8 @@ sphinx_gallery_conf = {
     # "launch binder" buttons on each example page. The notebooks and
     # binder/requirements.txt are published with the site to gh-pages.
     "binder": {
-        "org": "GriffithsLab",
-        "repo": "whobpyt",
+        "org": gh_owner,
+        "repo": gh_repo,
         "branch": "gh-pages",
         "binderhub_url": "https://mybinder.org",
         "dependencies": "./binder/requirements.txt",
@@ -145,7 +153,7 @@ sphinx_gallery_conf = {
 
 html_theme = "pydata_sphinx_theme"
 html_title = project
-html_baseurl = "https://griffithslab.github.io/whobpyt/"  # used for <link rel="canonical">
+html_baseurl = site_url  # used for <link rel="canonical">
 html_favicon = "_static/favicon.ico"
 html_static_path = ["_static"]
 html_css_files = ["style.css", "css/fix-sidebar.css"]
@@ -161,18 +169,20 @@ html_theme_options = {
     "icon_links": [
         dict(
             name="GitHub",
-            url="https://github.com/griffithslab/whobpyt",
+            url=f"https://github.com/{gh_owner}/{gh_repo}",
             icon="fa-brands fa-square-github fa-fw",
         ),
     ],
     "icon_links_label": "External Links",
     "navbar_start": ["navbar-logo"],
     "navbar_center": ["navbar-nav"],
-    "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
+    # The version switcher lists the main site's versions; hide it on forks.
+    "navbar_end": (["version-switcher"] if _repo == "GriffithsLab/whobpyt" else [])
+    + ["theme-switcher", "navbar-icon-links"],
     # The switcher reads the list of versions from the live site, so every
     # version's docs show the same, current list.
     "switcher": {
-        "json_url": "https://griffithslab.github.io/whobpyt/_static/versions.json",
+        "json_url": site_url + "_static/versions.json",
         "version_match": switcher_version,
     },
     "check_switcher": False,  # don't fetch json_url at build time (offline builds)
@@ -200,8 +210,8 @@ _logo_size = "5"
 
 html_context = {
     "default_mode": "auto",
-    "github_user": "griffithslab",
-    "github_repo": "whobpyt",
+    "github_user": gh_owner,
+    "github_repo": gh_repo,
     "github_version": "main",
     "doc_path": "doc",
     # Rendered by _templates/homepage.html on the front page
