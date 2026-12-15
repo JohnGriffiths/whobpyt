@@ -38,8 +38,34 @@ and `here <https://www.grifflab.com/publication/2023-momi-et-al-tmsevokedrespons
 and :doc:`papers using WhoBPyT <documentation/about/cited>` for more info on scientific background, 
 mathematical foundations, and technical implementation. 
 
-**To jump straight in**, follow the :doc:`installation instructions <documentation/usage/installation>`,
-work through the :ref:`getting started tutorial <ex-getting-started>`, and then explore the detailed
+.. grid:: 1 1 3 3
+   :gutter: 3
+   :class-container: sd-mt-4 sd-mb-2
+
+   .. grid-item-card:: :fas:`download` Install
+      :link: documentation/usage/installation
+      :link-type: doc
+      :class-card: sd-text-center
+
+      One ``pip install``, any OS, CPU or GPU.
+
+   .. grid-item-card:: :fas:`bolt` Quickstart
+      :link: documentation/usage/quickstart
+      :link-type: doc
+      :class-card: sd-text-center
+
+      Simulate, fit and get a posterior in about 20 lines.
+
+   .. grid-item-card:: :fas:`star` What's new in 0.2
+      :link: documentation/whats_new
+      :link-type: doc
+      :class-card: sd-text-center
+
+      Accurate fits, calibrated posteriors, fMRI at scale.
+
+**To jump straight in**, follow the :doc:`installation instructions <documentation/usage/installation>`
+and the :doc:`quickstart <documentation/usage/quickstart>`, work through the
+:ref:`getting started tutorial <ex-getting-started>`, and then explore the detailed
 worked examples linked below and in the :doc:`examples gallery <auto_examples/index>`.
 
 
@@ -50,6 +76,7 @@ worked examples linked below and in the :doc:`examples gallery <auto_examples/in
 
    About <documentation/about/index>
    Documentation <documentation/index>
+   What's new <documentation/whats_new>
    Science <documentation/science/index>  
    Contribute <documentation/development/index>  
    Examples <auto_examples/index>

@@ -37,30 +37,47 @@ See the `installation instructions`_ for details.
 
 .. _installation instructions: https://griffithslab.github.io/whobpyt/documentation/usage/installation.html
 
+.. _quickstart page: https://griffithslab.github.io/whobpyt/documentation/usage/quickstart.html
+
+.. _what's new: https://griffithslab.github.io/whobpyt/documentation/whats_new.html
+
 
 Quick start
 -----------
 
+Simulate a network, fit two parameters to (simulated) EEG, and get their
+posterior. Runs on a laptop CPU in a few minutes; see the
+`quickstart page`_ for the figures.
+
 .. code-block:: python
 
-    import numpy as np
-    from whobpyt.core import Param, Positive, LogNormal
+    import numpy as np, torch
     from whobpyt.io import toy_network
     from whobpyt.models import JansenRit
     from whobpyt.simulate import Simulator, stimuli
+    from whobpyt.core import Param, Positive, LogNormal
     from whobpyt.inference import Fitter, GaussianTimeSeries, laplace
 
-    net = toy_network(n_nodes=6, n_channels=4)
-    model = JansenRit(net["sc"], net["dist"], net["lead_field"], params={
-        "a": Param(90.0, fit=True, constraint=Positive(), prior=LogNormal(np.log(100), 0.2)),
-    })
+    net = toy_network(n_nodes=6, n_channels=4, seed=0)
+    settings = dict(g=500.0, std_in=0.0, cy0=50.0, y0=-2.0, mu=1.5, ki=np.eye(6)[0])
+    model = JansenRit(net["sc"], net["dist"], net["lead_field"], params=settings)
+    stim = stimuli.pulse(model, 200, onset=20, duration=5, amplitude=1000.0, nodes=0)
+    sim = Simulator(model).run(n_samples=200, stimulus=stim, warmup=300, seed=0)
 
-    stim = stimuli.pulse(model, 300, onset=50, duration=5, amplitude=1000.0, nodes=0)
-    sim = Simulator(model).run(n_samples=300, stimulus=stim, warmup=500, seed=0)  # sim["eeg"]: (1, 4, 300)
-    data = sim["eeg"][0]   # or your own recording, shape (channels, samples)
+    clean = torch.as_tensor(sim["eeg"][0])                 # (channels, samples)
+    noise_sd = float(0.2 * clean.std())
+    data = clean + noise_sd * torch.randn(clean.shape)      # or your own recording
 
-    fit = Fitter(model, GaussianTimeSeries(), n_starts=4).fit(data, stimulus=stim, epochs=20, window=20)
-    posterior = laplace(model, GaussianTimeSeries(), data, window=20, stimulus=stim)
+    unknown = dict(
+        a=Param(85.0, fit=True, constraint=Positive(), prior=LogNormal(np.log(100), 0.3)),
+        b=Param(60.0, fit=True, constraint=Positive(), prior=LogNormal(np.log(50), 0.3)))
+    model = JansenRit(net["sc"], net["dist"], net["lead_field"], params={**settings, **unknown})
+    objective = GaussianTimeSeries(sigma=noise_sd, fit_sigma=False)
+    Fitter(model, objective, lr=0.02).fit(data, stimulus=stim, epochs=15, window=200,
+                                          warmup=300, rewarmup=300)
+    post = laplace(model, objective, data, window=200, stimulus=stim, warmup=300,
+                   refine=5, apply=True)
+    print(post.summary())                                   # a ≈ 100, b ≈ 50, with intervals
 
 Or, without writing code::
 
@@ -72,4 +89,7 @@ The package is organised as ``core`` (parameters, priors), ``models``,
 ``simulate``, ``inference`` (MAP, multi-start, Laplace, variational, SBI) and
 ``analysis``. The previous API (``whobpyt.datatypes``, ``whobpyt.run.ModelFitting``,
 ``JansenRitModel``) still works; ``whobpyt.compat`` converts legacy objects.
+See `what's new`_ for everything that changed in 0.2, with benchmarks and a
+migration guide. Code for exact replications of published papers is in
+``whobpyt.archive``.
 Contributors (human or AI) should read ``AGENTS.md``.

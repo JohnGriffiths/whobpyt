@@ -21,17 +21,18 @@ One-time setup
 Each release
 ------------
 
-1. On ``main``, set the version in ``whobpyt/__init__.py``, for example
-   ``__version__ = "0.1.0"``.
+1. On ``main``, set the version in ``whobpyt/__init__.py``: drop the
+   ``.devN`` suffix, for example ``__version__ = "0.2.0.dev0"`` becomes
+   ``__version__ = "0.2.0"``.
 2. Add the new version to ``doc/_static/versions.json`` so it appears in the
    version switcher, and mark it as the preferred one:
 
    .. code-block:: json
 
       {
-        "name": "0.1.0 (stable)",
-        "version": "0.1.0",
-        "url": "https://griffithslab.github.io/whobpyt/0.1.0/",
+        "name": "0.2.0 (stable)",
+        "version": "0.2.0",
+        "url": "https://griffithslab.github.io/whobpyt/0.2.0/",
         "preferred": true
       }
 
@@ -40,16 +41,16 @@ Each release
 
    .. code-block:: console
 
-      $ git tag v0.1.0
-      $ git push origin v0.1.0
+      $ git tag v0.2.0
+      $ git push origin v0.2.0
 
    The tag must match the version exactly, or the release workflow stops.
    Creating a release on GitHub with this tag works too.
 4. The **Release** workflow builds the package and publishes it to PyPI,
    and the **Docs** workflow publishes the documentation at
-   ``https://griffithslab.github.io/whobpyt/0.1.0/``.
+   ``https://griffithslab.github.io/whobpyt/0.2.0/``.
 5. Back on ``main``, set the version to the next development version, for
-   example ``__version__ = "0.2.0.dev0"``.
+   example ``__version__ = "0.3.0.dev0"``.
 
 The documentation at the site root always shows the latest ``main`` branch,
 labelled "dev" in the version switcher.

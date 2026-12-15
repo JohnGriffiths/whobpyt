@@ -55,7 +55,9 @@ Windowed truncated back-propagation
    window the model is simulated from the state the previous window
    reached, the objective is evaluated, gradients flow back through that
    window only, and the state is detached and carried on. ``rewarmup``
-   re-settles the model from rest before each epoch.
+   simulates that many samples without gradients (and without stimulus)
+   before each later pass through a recording, so every epoch starts from
+   a settled state rather than from where the last one ended.
 
 Parameters and priors
    Adam acts on raw values. With ``prior_weight='auto'`` the negative log
@@ -137,7 +139,7 @@ Neural posterior estimation (``inference.npe``)
    simulation. This is the method for noise-driven data such as resting
    fMRI. For hundreds of parameters and features (e.g. 200 regions with
    per-region parameters) the default flow overfits; ``ARCH_REGULARISED``
-   (smaller couplings, wider embedding, dropout 0.1) with
+   (12 instead of 8 couplings, a deeper feature embedding, dropout 0.1) with
    ``weight_decay=1e-4, lr_plateau=True`` gave the lowest validation loss
    and better calibration in the 200-region prototype.
 

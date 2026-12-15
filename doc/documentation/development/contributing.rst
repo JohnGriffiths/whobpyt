@@ -47,32 +47,46 @@ No contribution is too small. Even fixing a typo helps!
 Code Style
 ----------
 
-whobpyt follows `PEP 8 <https://peps.python.org/pep-0008/>`__ style
-conventions. We use `Black <https://black.readthedocs.io/>`__ for automatic
-code formatting and `flake8 <https://flake8.pycqa.org/>`__ for linting.
+**Style**
 
-**Formatting**
-
-Before opening a pull request, please format your code with Black::
-
-   pip install black
-   black .
+Follow `PEP 8 <https://peps.python.org/pep-0008/>`__ and the style of the
+surrounding code. The repository does not enforce a formatter or linter, so
+please do not run one over whole files you are not otherwise changing (and
+never over ``whobpyt/archive``): it makes reviews much harder.
 
 **Docstrings**
 
 All public functions, classes, and methods should include docstrings following
 the `NumPy docstring standard
-<https://numpydoc.readthedocs.io/en/latest/format.html>`__.  This is the
+<https://numpydoc.readthedocs.io/en/latest/format.html>`__, and should state the
+shape of every array argument (for example ``(B, N, T)``). This is the
 convention used throughout the codebase and is required for the API reference
 documentation to build correctly.
 
-**Pre-commit (optional but recommended)**
+**Conventions of the current API**
 
-We recommend using `pre-commit <https://pre-commit.com/>`__ to run formatting
-and linting checks automatically on every commit::
+``AGENTS.md`` in the repository root is the developer guide (for people and
+for AI coding assistants). Read it before changing models or inference code.
+In short:
 
-   pip install pre-commit
-   pre-commit install
+- Every parameter value, state and output carries a leading batch dimension
+  ``B``; never assume ``B == 1``.
+- Models read their parameters only from the ``values`` passed to
+  ``forward``; all randomness comes from the ``generator`` argument.
+- Optimisers and posteriors work on unconstrained *raw* values; a
+  parameter's constraint maps raw to value.
+- ``JansenRit`` with default options must keep matching the legacy
+  ``JansenRitModel`` (``tests/test_jr_legacy_equivalence.py``). New numerical
+  behaviour goes behind an option that is off by default.
+- The legacy API (``whobpyt.datatypes``, ``run``, ``optimization``,
+  ``JansenRitModel``) is kept working but not extended, and
+  ``whobpyt/archive`` (frozen code of published papers) is not edited.
+
+A new model needs tests for shapes with ``B > 1``, determinism with a seeded
+generator, gradient flow to every fitted parameter, and batch independence
+(copy ``tests/test_simulate.py::test_batch_members_are_independent``).
+:doc:`/documentation/about/architecture` describes how to add a model or an
+objective.
 
 
 .. _pull-request-process:
@@ -101,12 +115,22 @@ Follow these steps to submit a pull request:
 
       pip install -e ".[dev]"
 
+   This installs WhoBPyT in editable mode with everything needed for the
+   tests, the examples and the documentation.
+
 5. **Make your changes** — Keep commits focused. Write clear, concise commit
    messages.
 
 6. **Run the tests** to ensure nothing is broken::
 
-      pytest tests/
+      pytest -q                    # the full suite
+      pytest -q -m "not slow"      # quicker, skips the slower tests
+
+   If you changed the documentation, build it without running the examples
+   gallery (much faster) and check for warnings::
+
+      cd doc
+      python -m sphinx -b html -D plot_gallery=0 . _build/html
 
 7. **Push your branch** to your fork::
 
@@ -125,7 +149,8 @@ Follow these steps to submit a pull request:
 - PRs are typically reviewed within a few weeks.
 - You may be asked to make changes before a PR is accepted — this is a normal
   part of collaborative development and is not a rejection.
-- Automated checks (CI) must pass before a PR can be merged.
+- Automated checks (CI: the test suite on Python 3.10 and 3.12, and a
+  package build) must pass before a PR can be merged.
 
 
 .. _issue-reporting:

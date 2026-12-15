@@ -4,7 +4,8 @@ Science Research Areas
 ======================
 
 WhoBPyT has been used to study three broad areas of brain function. Each page
-collects the worked examples relevant to that area.
+collects the worked examples relevant to that area; many of them replicate a
+published paper step by step (see :doc:`/documentation/about/cited`).
 
 .. grid:: 1 1 3 3
    :gutter: 3

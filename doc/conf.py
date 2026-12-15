@@ -35,6 +35,7 @@ extensions = [
     "sphinx_copybutton",
     "sphinx_design",
     "sphinx_gallery.gen_gallery",
+    "matplotlib.sphinxext.plot_directive",  # live figures in the quickstart
 ]
 
 templates_path = ["_templates"]
@@ -47,6 +48,18 @@ copybutton_prompt_text = r">>> |\.\.\. |\$ "
 copybutton_prompt_is_regexp = True
 
 # Link to other projects' docs (e.g. ``torch.Tensor``, ``mne.Evoked``)
+# matplotlib plot directive (quickstart): show the code, embed a PNG, no links.
+plot_include_source = True
+plot_html_show_source_link = False
+plot_html_show_formats = False
+plot_formats = [("png", 144)]
+plot_rcparams = {
+    "figure.autolayout": True, "font.size": 10, "axes.spines.top": False,
+    "axes.spines.right": False, "axes.grid": True, "axes.axisbelow": True, "grid.color": "0.92",
+    "axes.prop_cycle": "cycler(color=['#1b64be', '#e07b39', '#2a9d5c', '#c4405a'])",
+    "legend.frameon": False,
+}
+
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
     "numpy": ("https://numpy.org/doc/stable/", None),

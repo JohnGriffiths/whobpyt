@@ -12,6 +12,12 @@ Using WhoBPyT
 
       Install WhoBPyT and its dependencies on your own machine.
 
+   .. grid-item-card:: :fas:`bolt` Quickstart
+      :link: quickstart
+      :link-type: doc
+
+      Simulate, fit and get a posterior in about 20 lines.
+
    .. grid-item-card:: :fas:`book` Cookbook
       :link: cookbook
       :link-type: doc
@@ -35,6 +41,7 @@ Using WhoBPyT
    :hidden:
 
    Installation <installation>
+   Quickstart <quickstart>
    Cookbook <cookbook>
    GitHub Codespaces <running_in_codespaces>
    Run in your browser <running_in_colab>

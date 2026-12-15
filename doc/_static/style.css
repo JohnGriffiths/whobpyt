@@ -432,3 +432,23 @@ div.sphx-glr-animation video {
     margin-left: 0 !important;
     margin-right: 0 !important;
 }
+
+/* What's new / quickstart figures: framed, centred, readable captions */
+figure.wn-figure img,
+.bd-content .figure img[src*="plot_directive"],
+.bd-content img[src*="quickstart"] {
+  border: 1px solid var(--pst-color-border);
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.4rem;
+}
+figure.wn-figure figcaption {
+  font-size: 0.92em;
+  color: var(--pst-color-text-muted);
+  margin-top: 0.4rem;
+}
+/* cards on the landing pages: a gentle lift on hover */
+.sd-card.sd-card-hover:hover, a.sd-card:hover {
+  transform: translateY(-2px);
+  transition: transform 0.15s ease-in-out;
+}

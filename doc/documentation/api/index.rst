@@ -3,8 +3,13 @@
 Python API Reference
 ====================
 
-This section documents the public classes and functions of the ``whobpyt``
-package, organised by sub-module.
+The public classes and functions of the ``whobpyt`` package, one page per
+sub-package. Each page starts with a short note on when to use it.
+
+A typical script uses :doc:`core` to declare parameters, :doc:`models` to
+build a model, :doc:`simulate` to run it and :doc:`inference` to fit it.
+:doc:`analysis` provides the measures in between; :doc:`io` runs the same
+steps from a config file or the ``whobpyt`` command.
 
 .. toctree::
    :maxdepth: 2
@@ -15,8 +20,9 @@ package, organised by sub-module.
    Simulation <simulate>
    Inference <inference>
    Analysis <analysis>
+   Configs and command line <io>
    Datasets <datasets>
-   Visualization <visualization>
+   Converting legacy code <compat>
 
 .. toctree::
    :maxdepth: 2

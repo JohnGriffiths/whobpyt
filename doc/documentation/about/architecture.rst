@@ -45,8 +45,13 @@ ensembles, posteriors) is described on the :doc:`implementation` page.
 Typical workflow
 ----------------
 
+Given a connectome ``sc``, distances ``dist`` and a lead field
+``lead_field``, single EEG trials ``trials`` (trials × channels × samples)
+and their average ``evoked``:
+
 .. code-block:: python
 
+   import numpy as np
    from whobpyt.core import LogNormal, Param, Positive
    from whobpyt.inference import Fitter, GaussianTimeSeries, NoiseWhitener, laplace
    from whobpyt.models import JansenRit

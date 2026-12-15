@@ -7,10 +7,10 @@ import torch
 
 def plot_fc(recording, skip_dur=500):
     """
-    This function takes a Recording object and plots the functional connectivity based on its timeseries data.
+    This function takes a legacy ``whobpyt.datatypes.Timeseries`` and plots the functional connectivity based on its timeseries data.
 
     Parameters:
-    recording: Recording object containing the activity data.
+    recording: whobpyt.datatypes.Timeseries containing the activity data.
     skip_dur: Initial transient duration to skip (in seconds).
     """
 
@@ -34,11 +34,11 @@ def plot_fc(recording, skip_dur=500):
 
 def plot_timeseries(recording, pop_label):
     """
-    Takes a Recording object and plots the timeseries 
+    Takes a legacy ``whobpyt.datatypes.Timeseries`` and plots the timeseries 
     activity of a specific population.
 
     Parameters:
-    recording: Recording object containing the activity data.
+    recording: whobpyt.datatypes.Timeseries containing the activity data.
     pop_label: String representing the population label.
     """
     num_regions = recording.data.shape[0]
@@ -62,10 +62,10 @@ def plot_timeseries(recording, pop_label):
 
 def plot_psd(recording, minFreq=2, maxFreq=40):
     """
-    This function takes a Recording object and plots the power spectral density (PSD) based on its timeseries data.
+    This function takes a legacy ``whobpyt.datatypes.Timeseries`` and plots the power spectral density (PSD) based on its timeseries data.
 
     Parameters:
-    recording: Recording object containing the activity data.
+    recording: whobpyt.datatypes.Timeseries containing the activity data.
     minFreq: Minimum frequency to plot (in Hz).
     maxFreq: Maximum frequency to plot (in Hz).
     """

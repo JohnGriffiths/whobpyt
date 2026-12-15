@@ -9,6 +9,19 @@ your own research.
 .. grid:: 1 2 2 3
    :gutter: 3
 
+   .. grid-item-card:: :fas:`bolt` Quickstart
+      :link: usage/quickstart
+      :link-type: doc
+
+      Simulate, fit and get a posterior in about 20 lines.
+
+   .. grid-item-card:: :fas:`star` What's new in 0.2
+      :link: whats_new
+      :link-type: doc
+
+      Everything that changed since 0.1, with benchmarks and a migration
+      guide.
+
    .. grid-item-card:: :fas:`rocket` Getting started
       :link: ex-getting-started
       :link-type: ref
@@ -51,6 +64,7 @@ your own research.
    :hidden:
 
    About the Library <about/index>
+   What's new <whats_new>
    Installation and Usage <usage/index>
    Development and Contributor Guidelines <development/index>
    Scientific Research Topics <science/index>

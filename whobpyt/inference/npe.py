@@ -25,7 +25,7 @@ Nuisance variables (e.g. an unknown subject connectome around a template)
 are marginalised by drawing them per simulation with ``nuisance`` and
 leaving them out of ``names``.
 
-Ported from the Bayesian RWW prototypes (``whobpyt.depr.bayes_rww``):
+Ported from the Bayesian RWW prototypes (``bayes_rww`` in the whobpyt_rww_add development tree):
 RealNVP-style affine couplings with complementary random masks, conditioned
 on an MLP embedding of the standardised features.
 

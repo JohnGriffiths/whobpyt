@@ -20,13 +20,13 @@ project roadmap.
       :link: governance
       :link-type: doc
 
-      How decisions about the project are made.
+      Who looks after the project and how changes get in.
 
    .. grid-item-card:: :fas:`map` Roadmap
       :link: roadmap
       :link-type: doc
 
-      What we're working on next.
+      Open questions and what has not been tested yet.
 
    .. grid-item-card:: :fas:`tag` Making a release
       :link: releasing

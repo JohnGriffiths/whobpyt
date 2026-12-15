@@ -70,8 +70,9 @@ Building blocks are interchangeable
 -----------------------------------
 
 A fitting problem combines a model, a set of parameters, an objective
-function and a fitting procedure. WhoBPyT keeps these separate, with abstract
-base classes defining how they fit together, so that each can be swapped or
+function and a fitting procedure. WhoBPyT keeps these separate, with small
+base classes (``NeuralMassModel`` for models, ``Objective`` for objective
+functions) defining how they fit together, so that each can be swapped or
 extended independently. See :doc:`architecture` for details.
 
 
@@ -80,7 +81,9 @@ Check what the fitted model captures
 
 A good fit is the start of an analysis, not the end. Fitted parameters should
 be checked for how much individual-level information they actually carry,
-and for how robust they are. Because the PyTorch implementations may differ
+and for how robust they are. This is why WhoBPyT reports posteriors, not
+just best-fitting values: a parameter the data barely constrain shows up as
+a wide posterior instead of a confident-looking number. Because the PyTorch implementations may differ
 in small ways from the original form of a model, it is good practice to
 confirm that fitted parameters reproduce the same behaviour in an
 independent implementation.

@@ -9,9 +9,23 @@ start with :ref:`ex-getting-started` and :ref:`ex-api-tour`. For real data, see
 
 The recipes use the current API (``whobpyt.core``, ``models``, ``simulate``,
 ``inference``). The legacy API (``ModelFitting``, ``JansenRitModel``,
-``Parameter``) still works and is listed under :ref:`legacy-api`; convert
-legacy objects with ``JansenRit.from_legacy`` and
-``whobpyt.compat.stimulus_from_legacy``.
+``Parameter``) still works and is listed under :ref:`legacy-api`; the last
+recipe shows how to move a legacy model over.
+
+.. tip::
+
+   The recipes build on each other and assume you have a connectome
+   ``sc``, a distance matrix ``dist`` and a lead field ``lead_field``. To try
+   them without any data, use the toy network:
+
+   .. code-block:: python
+
+      import numpy as np
+      from whobpyt.io import toy_network
+      from whobpyt.models import JansenRit
+
+      net = toy_network(n_nodes=20, n_channels=8)
+      sc, dist, lead_field = net["sc"], net["dist"], net["lead_field"]
 
 .. contents:: Recipes
    :local:
@@ -38,8 +52,8 @@ Download the example datasets
 -----------------------------
 
 Each example has a fetcher in ``whobpyt.datasets.fetchers``. Data are
-downloaded once to ``~/.whobpyt/data`` and reused after that. Each fetcher
-returns the path of the folder it downloaded.
+downloaded once and reused after that. Each fetcher returns the path of the
+folder it downloaded.
 
 .. code-block:: python
 
@@ -49,8 +63,11 @@ returns the path of the folder it downloaded.
    data_dir = fetch_egtmseeg(dest_folder="/data/wbm")   # custom location
    data_dir = fetch_egtmseeg(redownload=True)           # force a fresh copy
 
-The other fetchers are ``fetch_egmomi2023``, ``fetch_egmomi2025``,
-``fetch_egismail2026`` and ``fetch_eggriffiths2022``.
+The default location is ``~/.whobpyt/data``. Some datasets are several GB,
+so to keep them off a small home directory set the ``WHOBPYT_DATA``
+environment variable (for example ``export WHOBPYT_DATA=/scratch/whobpyt``)
+before starting Python. :doc:`/documentation/about/datasets` lists every
+fetcher and what it downloads.
 
 
 Make a parameter fixed or fitted
@@ -74,7 +91,8 @@ what the optimiser and posteriors work on, to the parameter value. Its
                prior=Uniform(10, 90)),
    )
    model = JansenRit(sc, dist, lead_field, params=params)
-   print(model.params.summary())
+   for row in model.params.summary():
+       print(row["name"], row["value"], "fitted" if row["fit"] else "fixed")
 
 Anything you don't pass keeps the model's default (see
 ``whobpyt.models.jansen_rit.DEFAULTS``). Positive parameters fit best on a log
@@ -94,6 +112,7 @@ Stimuli have shape ``(1, regions, samples, steps_per_sample)``. Build them with
 
    stim = stimuli.pulse(model, n_samples=600, onset=100, duration=5, amplitude=100.0,
                         nodes={12: 1.0, 13: 0.5})      # region -> weight; None = all
+   stim.shape                                          # (1, 20, 600, 10)
 
 For Jansen-Rit the input is also scaled by the per-region gain ``ki``.
 ``k * ki`` multiplies the stimulus, so a TMS target map can go in ``ki``:
@@ -118,14 +137,17 @@ Simulate, and sweep parameters in one batch
                      stimulus=stim, warmup=2000, seed=0)   # 6 simulations at once
    sweep.meta["grid"]                                       # parameter set of each row
 
-Any parameter can be batched by passing ``values={name: (B, ...)}`` to ``run``:
-posterior draws, multi-start fits and sweeps all use this.
+``Simulator.run`` returns a :class:`~whobpyt.simulate.SimulationResult`;
+index it by output name to get a NumPy array. Any parameter can be batched
+by passing ``values={name: (B, ...)}`` to ``run``: posterior draws,
+multi-start fits and sweeps all use this.
 
 
 Prepare EEG data from MNE
 -------------------------
 
-Data are plain arrays of shape ``(channels, samples)``:
+Data are plain arrays of shape ``(channels, samples)``, at the model's
+sampling rate (1 kHz for ``JansenRit`` by default):
 
 .. code-block:: python
 
@@ -183,20 +205,25 @@ activity. Use summary statistics and NPE (:ref:`ex-fmri-npe`):
    from whobpyt.inference import simulate_bank, train_flow
    from whobpyt.models import WongWang
 
-   model = WongWang(template_sc, params=dict(
+   rww = WongWang(template_sc, params=dict(        # template_sc: (regions, regions)
        g=Param(50.0, fit=True, constraint=Interval(10, 90), prior=Uniform(10, 90)),
        g_EE=Param(2.0, fit=True, constraint=Interval(0.8, 3.2), prior=Uniform(0.8, 3.2))))
    summary = lambda out: bold_summaries(out["bold"], template_sc)
 
-   theta, x = simulate_bank(model, ["g", "g_EE"], summary, 20000, n_samples=1200,
+   theta, x = simulate_bank(rww, ["g", "g_EE"], summary, 20000, n_samples=1200,
                             warmup=100)                     # once, from the prior
    estimator = train_flow(theta, x, n_ensemble=5)
    estimator.save("rww_npe.pt")
 
-   post = estimator.posterior(model.params, ["g", "g_EE"],
+   # subject_bold: (regions, TRs), the same length as the simulations
+   post = estimator.posterior(rww.params, ["g", "g_EE"],
                               summary({"bold": subject_bold[None]})[0])
+   post.summary()                                  # mean, s.d. and 95% interval
 
-The estimator is amortised: apply it to every subject without simulating again.
+The estimator is amortised: apply it to every subject without simulating
+again. Reload it with ``NPEEstimator.load("rww_npe.pt")``. Building the bank
+is the expensive step (about 10 minutes for 20,000 simulations on one
+24-CPU node, see ``benchmarks/README.md``).
 
 
 Track convergence
@@ -205,6 +232,7 @@ Track convergence
 .. code-block:: python
 
    import matplotlib.pyplot as plt
+   from whobpyt.inference import EarlyStopping
 
    plt.plot(result.loss)                            # loss per epoch (best start)
    plt.plot(np.asarray(result.history["params"]["a"]))   # (epochs, n_starts)
@@ -218,15 +246,18 @@ Save and reload
 
 .. code-block:: python
 
-   import json, torch
+   import json
+   from pathlib import Path
+   from whobpyt.core import ParameterSet
+   from whobpyt.simulate import SimulationResult
 
    result.save("sub-01_fit")                        # history + summary, JSON
    res.save("sub-01_sim")                           # SimulationResult: .npz + .json
-   json.dump(model.params.spec(), open("sub-01_params.json", "w"))   # values, priors
+   Path("sub-01_params.json").write_text(json.dumps(model.params.spec()))  # values, priors
 
-   from whobpyt.core import ParameterSet
-   model = JansenRit(sc, dist, lead_field,
-                     params=ParameterSet.from_spec(json.load(open("sub-01_params.json"))))
+   res = SimulationResult.load("sub-01_sim")
+   spec = json.loads(Path("sub-01_params.json").read_text())
+   model = JansenRit(sc, dist, lead_field, params=ParameterSet.from_spec(spec))
 
 The same steps can be driven by a YAML config from the command line:
 ``whobpyt fit configs/jr_toy_fit.yaml --out runs/jr_fit``.
@@ -236,9 +267,36 @@ Plot simulated EEG with MNE
 ---------------------------
 
 Wrap a simulation in an ``Evoked`` with the empirical channel info to use
-MNE's plotting functions, such as topographic maps:
+MNE's plotting functions, such as topographic maps. The model's lead field
+must have one row per channel of ``epochs``, in the same order:
 
 .. code-block:: python
 
    sim = mne.EvokedArray(res["eeg"][0] / scale, epochs.info, tmin=-0.1)
    sim.plot_joint()
+
+
+Move a legacy model over
+------------------------
+
+A fitted legacy ``JansenRitModel`` (for example inside a saved
+``ModelFitting`` pickle) converts in one call, parameters, priors and
+connection gains included. With default options the new model gives the
+same numbers as the old one:
+
+.. code-block:: python
+
+   import pickle
+   from whobpyt.compat import stimulus_from_legacy
+
+   with open("Subject_1_low_voltage_fittingresults_stim_exp.pkl", "rb") as f:
+       fit = pickle.load(f)                       # a legacy ModelFitting object
+   model = JansenRit.from_legacy(fit.model)
+
+   u = np.zeros((model.n_nodes, 10, 400))         # legacy (regions, steps, samples)
+   u[:, :, 100:110] = 1.0
+   stim = stimulus_from_legacy(u)                 # -> (1, regions, samples, steps)
+
+Legacy priors are kept on the raw (log) scale; the legacy prior penalty's
+ReLU and learned prior precisions are not carried over (see
+:meth:`~whobpyt.models.JansenRit.from_legacy`).
