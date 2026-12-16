@@ -71,10 +71,18 @@ fits is an open problem.
 fMRI with neural posterior estimation
 -------------------------------------
 
-At 200 regions, results match the original prototype once the training set
-is large enough, and keep improving with more simulations: the prototype
-used about 195,000 training simulations, the benchmark here up to 78,000.
-Recovery of ``g_EE`` is still the weakest of the global parameters.
+At 200 regions, with the prototype's 195,000 training simulations, the
+results match or beat the original prototype (:ref:`ex-fmri-npe-200`).
+Open questions:
+
+* the regional node gains are weakly identified from one 20-minute scan,
+  because their effect is about the size of single-scan noise. Statistics
+  more sensitive to them, or several scans per subject, remain to be tried;
+* ``g_EE`` moves the statistics in almost the same way as ``g`` and stays
+  partly identified;
+* ``sigma_in`` is estimated slightly too low near the top of its prior range;
+* FC-PCA features memorise the training connectomes; the augmentation the
+  prototype used against this (``--pool-eps``) has not been benchmarked here.
 
 Housekeeping
 ------------
