@@ -192,12 +192,10 @@ def _new_params(kind, start=None, fit=ABG):
             for k, (m0, sd, _) in fit.items()}
 
 
-def run_new(problem, epochs, *, params="log", objective="gaussian", lr=0.05, n_starts=1,
-            window=WINDOW, fixed_noise=False, prior_weight="auto", scheduler=None,
-            grad_clip=None, init="prior", n_noise=1, debias=True, start_at_truth=False,
-            posterior=False, whiten=False, refine=0, laplace_noise=None, hessian="exact",
-            starts="fixed", gn_debias=True, **_):
-    from whobpyt.inference import Fitter, GaussianTimeSeries, TimeSeriesRMSE
+def _build(problem, params="log", start_at_truth=False, whiten=False, objective="gaussian",
+           debias=True):
+    """Model with the fitted parameters at their start values, stimulus and objective."""
+    from whobpyt.inference import GaussianTimeSeries, TimeSeriesRMSE
     from whobpyt.models import JansenRit
     from whobpyt.simulate import stimuli
 
@@ -214,6 +212,30 @@ def run_new(problem, epochs, *, params="log", objective="gaussian", lr=0.05, n_s
                                      seed=77_000 + problem["seed"], order=10)
     obj = (GaussianTimeSeries(sigma=1.0, debias=debias, whiten=W) if objective == "gaussian"
            else TimeSeriesRMSE(debias=debias))
+    return m, stim, obj
+
+
+def _score_posterior(post, problem, names, n=4000):
+    """Posterior mean, s.d., z-score and 95% coverage per parameter (value space)."""
+    draws = post.sample(n, torch.Generator().manual_seed(0))
+    out = {}
+    for k in names:
+        x = draws[k].detach().numpy().ravel()
+        t = problem["true"][k]
+        lo, hi = np.quantile(x, [0.025, 0.975])
+        out[k] = {"mean": float(x.mean()), "sd": float(x.std()),
+                  "z": float((t - x.mean()) / x.std()), "in95": bool(lo <= t <= hi)}
+    return out
+
+
+def run_new(problem, epochs, *, params="log", objective="gaussian", lr=0.05, n_starts=1,
+            window=WINDOW, fixed_noise=False, prior_weight="auto", scheduler=None,
+            grad_clip=None, init="prior", n_noise=1, debias=True, start_at_truth=False,
+            posterior=False, whiten=False, refine=0, laplace_noise=None, hessian="exact",
+            starts="fixed", gn_debias=True, **_):
+    from whobpyt.inference import Fitter
+
+    m, stim, obj = _build(problem, params, start_at_truth, whiten, objective, debias)
     f = Fitter(m, obj, lr=lr, n_starts=n_starts, fixed_noise=fixed_noise, init=init,
                prior_weight=prior_weight, scheduler=scheduler, grad_clip=grad_clip,
                n_noise=n_noise)
@@ -229,15 +251,7 @@ def run_new(problem, epochs, *, params="log", objective="gaussian", lr=0.05, n_s
         post = laplace(m, obj, problem["target"], window=window, stimulus=stim, warmup=SETTLE,
                        seed=problem["seed"], n_noise=laplace_noise or n_noise, names=list(names),
                        refine=refine, hessian=hessian, starts=starts, gn_debias=gn_debias)
-        draws = post.sample(4000, torch.Generator().manual_seed(0))
-        traj["_posterior"] = {}
-        for k in names:
-            x = draws[k].detach().numpy().ravel()
-            t = problem["true"][k]
-            lo, hi = np.quantile(x, [0.025, 0.975])
-            traj["_posterior"][k] = {"mean": float(x.mean()), "sd": float(x.std()),
-                                     "z": float((t - x.mean()) / x.std()),
-                                     "in95": bool(lo <= t <= hi)}
+        traj["_posterior"] = _score_posterior(post, problem, names)
         traj["_posterior"]["n_nonpositive_eigenvalues"] = post.info["n_nonpositive_eigenvalues"]
         traj["_posterior"]["refine_steps"] = post.info.get("refine_steps", [])
         traj["_posterior"]["refine_rejected"] = post.info.get("refine_rejected", False)
@@ -245,6 +259,58 @@ def run_new(problem, epochs, *, params="log", objective="gaussian", lr=0.05, n_s
         traj["_posterior"]["starts"] = post.info.get("starts", "fixed")
         traj["_posterior"]["gn_debias"] = post.info.get("gn_debias")
         traj["_sigma"] = float(obj.params["sigma"].value().detach())
+    return est, traj
+
+
+def run_vi(problem, epochs, *, family="meanfield", n_samples=8, lr=0.01, scheduler=None,
+           n_noise=8, window=100, init="prior", map_epochs=40, laplace_noise=128,
+           init_scale=0.05, rank=2, resample="window", **_):
+    """VariationalFitter on the whitened likelihood (same model, objective and loop as MAP).
+
+    ``init='prior'``: q starts at the prior means with s.d. ``init_scale``.
+    ``init='laplace'``: first the recommended recipe (MAP ``map_epochs`` epochs +
+    ``laplace(refine=5, apply=True)``), then VI started from that Gaussian.
+    The posterior summary of q after every epoch is kept in ``traj['_vi_epochs']``.
+    """
+    from whobpyt.core import ParameterSet
+    from whobpyt.inference import Fitter, VariationalFitter, laplace
+
+    m, stim, obj = _build(problem, whiten=True)
+    names = fit_names(problem)
+    kw = dict(window=window, stimulus=stim, warmup=SETTLE, rewarmup=400, seed=problem["seed"],
+              verbose=False)
+    traj = {"_vi_epochs": {k: [] for k in names}}
+    q0 = None
+    if init == "laplace":
+        t_map = time.time()
+        Fitter(m, obj, lr=0.01, n_noise=n_noise).fit(problem["target"], epochs=map_epochs, **kw)
+        q0 = laplace(m, obj, problem["target"], window=window, stimulus=stim, warmup=SETTLE,
+                     seed=problem["seed"], n_noise=laplace_noise, names=list(names), refine=5,
+                     apply=True)
+        traj["_laplace"] = _score_posterior(q0, problem, names)
+        traj["_laplace"]["time_s"] = time.time() - t_map
+
+    gen = torch.Generator().manual_seed(1)
+
+    def track(fitter, epoch, logs):
+        with torch.no_grad():
+            u = fitter.q().sample((2000,))
+            raw = ParameterSet.unflatten(u, fitter.layout)
+            for k in names:
+                x = m.params[k].value(raw[k]).reshape(-1)
+                traj["_vi_epochs"][k].append([float(x.mean()), float(x.std())])
+        return False
+
+    vf = VariationalFitter(m, obj, family=family, n_samples=n_samples, lr=lr, rank=rank,
+                           scheduler=scheduler, n_noise=n_noise, init=q0,
+                           init_scale=init_scale, resample=resample, callbacks=[track])
+    t_vi = time.time()
+    res = vf.fit(problem["target"], epochs=epochs, **kw)
+    traj["_posterior"] = _score_posterior(vf.posterior, problem, names)
+    traj["_posterior"]["vi_s"] = time.time() - t_vi
+    traj["_elbo_loss"] = [float(np.mean(l)) for l in res.history["loss"]]
+    traj["_sigma"] = float(obj.params["sigma"].value().detach())
+    est = {k: traj["_posterior"][k]["mean"] for k in names}
     return est, traj
 
 
@@ -310,6 +376,23 @@ METHODS = {
                                               hessian="gn", starts="consistent")),
     "white_ens8_w600_refine": (run_new, dict(lr=0.01, n_noise=8, window=600, whiten=True,
                                              posterior=True, refine=5, laplace_noise=32)),
+    # variational inference (whitened likelihood, n_noise=8, window=100); see README
+    # from the prior, constant lr 0.01 (q after every epoch is recorded)
+    "vi_mf_s8": (run_vi, dict(family="meanfield", n_samples=8)),
+    "vi_fr_s8": (run_vi, dict(family="fullrank", n_samples=8)),
+    "vi_lr_s8": (run_vi, dict(family="lowrank", n_samples=8)),
+    "vi_fr_s32": (run_vi, dict(family="fullrank", n_samples=32)),
+    "vi_fr_s8_rec": (run_vi, dict(family="fullrank", n_samples=8, resample="recording")),
+    "vi_fr_s8_cos": (run_vi, dict(family="fullrank", n_samples=8, scheduler="cosine")),
+    "vi_fr_s8_rec_cos": (run_vi, dict(family="fullrank", n_samples=8, resample="recording",
+                                      scheduler="cosine")),
+    # started from the recommended recipe's Laplace posterior (MAP 40 epochs + refine)
+    # same as vi_fr_s8 but q starts 10x narrower: tests whether the final width depends on the start
+    "vi_fr_s8_narrow": (run_vi, dict(family="fullrank", n_samples=8, init_scale=0.005)),
+    "vi_fr_s8_lap": (run_vi, dict(family="fullrank", n_samples=8, init="laplace", lr=0.002)),
+    "vi_mf_s8_lap": (run_vi, dict(family="meanfield", n_samples=8, init="laplace", lr=0.002)),
+    "vi_fr_s8_rec_lap": (run_vi, dict(family="fullrank", n_samples=8, init="laplace",
+                                      lr=0.002, resample="recording")),
     "rmse_ens8": (run_new, dict(params="legacy_like", objective="rmse", lr=0.5,
                                 prior_weight=1.0, n_noise=8)),
 }

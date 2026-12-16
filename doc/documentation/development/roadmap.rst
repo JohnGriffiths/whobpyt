@@ -28,13 +28,17 @@ Posteriors at low signal-to-noise
    Laplace posteriors with the whitened likelihood are calibrated at low
    noise, but about 1.6× too narrow at very low SNR, probably because the
    posterior is non-Gaussian there (a curved ridge in ``a``, ``b``, ``g``).
-   Richer variational families and simulation-based inference should be
-   compared on this case.
+   Gaussian variational inference does not fix this: converged, it is as
+   narrow as Laplace there. Non-Gaussian posteriors (simulation-based
+   inference, flow-based variational families) should be compared on this
+   case.
 
-Variational inference needs its own benchmark
-   ``VariationalFitter`` has not converged after the 10 epochs of the API
-   tour example. How many epochs, samples and which family it needs has not
-   been measured.
+Variational inference converges slowly in its width
+   ``VariationalFitter`` needs about 100 epochs for its mean, and longer for
+   its width, which after a few hundred epochs still depends on its
+   starting width (``init_scale``). A faster update of the width (separate
+   learning rate, natural gradient) would remove the need for a good start.
+   Mean-field is too narrow for correlated parameters.
 
 Weakly identified parameters at 200 regions
    With the debiased Gauss-Newton curvature, the feedforward gain ``g_f``

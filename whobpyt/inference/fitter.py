@@ -239,6 +239,9 @@ class Fitter:
         """Raw values for this window and the per-batch ``-log prior`` term."""
         return self.raw, -self.model.params.log_prior(self.raw)
 
+    def _new_recording(self) -> None:
+        """Called before the (re)warm-up of each recording in every epoch."""
+
     def _reduce(self, loss_b: Tensor) -> Tensor:
         return loss_b.sum()  # starts are independent
 
@@ -390,6 +393,7 @@ class Fitter:
             ep_loss, ep_data, ep_prior = [], [], []
             fc_rs = []
             for ri, (rec, stim) in enumerate(zip(recs, stims)):
+                self._new_recording()
                 wu = warmup if (epoch == 0 and ri == 0) else rewarmup
                 if wu:
                     state = run_warmup(state, wu)

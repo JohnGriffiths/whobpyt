@@ -343,7 +343,8 @@ and offers four ways to get one. Choose by problem:
    * - :class:`~whobpyt.inference.VariationalFitter`
      - Mean-field, low-rank or full-rank Gaussian *q*, fitted through the
        same windowed loop.
-     - Non-Gaussian-ish posteriors; a check on Laplace.
+     - A check on Laplace (start narrow, 100+ epochs). Benchmarked: not
+       better calibrated than Laplace; mean-field too narrow.
    * - :mod:`~whobpyt.inference.npe`
      - Neural posterior estimation: simulate a bank from the prior, train a
        conditional normalising flow on summary statistics, then read off the

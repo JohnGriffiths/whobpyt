@@ -270,3 +270,60 @@ def test_gn_debias_removes_ensemble_noise_bias():
     exact = J_mu.T @ J_mu
     assert torch.allclose(deb, exact, rtol=0.05, atol=2.0)
     assert (plain.diagonal() - exact.diagonal()).min() > 0.5 * M * 4 / K  # bias ~ M*4/K = 25
+
+
+def _two_param_model():
+    sc = np.array([[0, .3, 0], [.3, 0, .3], [0, .3, 0]])
+    return LinearNetwork(sc, params={
+        "sigma": Param(1e-6, constraint=Positive()),
+        "obs_gain": Param(1.0, fit=True, prior=Normal(1.0, 0.5)),
+        "tau": Param(0.02, fit=True, constraint=Positive(), prior=LogNormal(np.log(0.02), 0.3))})
+
+
+@pytest.mark.parametrize("family", ["meanfield", "lowrank", "fullrank"])
+def test_variational_init_from_gaussian_posterior(family):
+    """``init=`` starts q at a given Gaussian (exactly for full rank, diagonal for mean field)."""
+    from whobpyt.inference.posterior import GaussianPosterior
+    m = _two_param_model()
+    names = ["obs_gain", "tau"]
+    cov = torch.tensor([[0.04, 0.012], [0.012, 0.01]])
+    loc = torch.tensor([1.5, float(np.log(0.03))])
+    post = GaussianPosterior(m.params, m.params.layout(names), loc, torch.linalg.cholesky(cov))
+    vf = VariationalFitter(m, GaussianTimeSeries(sigma=0.3, fit_sigma=False), family=family,
+                           rank=2, init=post)
+    vf._setup()
+    q = vf.q()
+    assert torch.allclose(q.mean, loc)
+    expect = torch.diag(torch.diagonal(cov)) if family == "meanfield" else cov
+    got = q.covariance_matrix if family != "meanfield" else torch.diag(q.variance)
+    assert torch.allclose(got, expect, atol=1e-6)
+    with pytest.raises(ValueError):
+        VariationalFitter(m, GaussianTimeSeries(), names=["obs_gain"], init=post)
+
+
+@pytest.mark.parametrize("family", ["meanfield", "lowrank", "fullrank"])
+def test_variational_resample_per_recording(problem, family):
+    """resample='recording' reuses one set of draws for the warm-up and every window."""
+    m = _two_param_model()
+    vf = VariationalFitter(m, GaussianTimeSeries(sigma=SIGMA, fit_sigma=False), family=family,
+                           n_samples=4, lr=1e-3, resample="recording")
+    seen = []
+    orig = vf._standard_draws
+
+    def spy():
+        eps = orig()
+        seen.append(eps)
+        return eps
+
+    vf._standard_draws = spy
+    vf.fit(problem["y"], epochs=2, window=WINDOW, stimulus=problem["stim"], warmup=50,
+           rewarmup=50, verbose=False)
+    assert len(seen) == 2  # one set of draws per recording and epoch
+    with torch.no_grad():  # the transform reproduces q's distribution
+        u = vf._transform(torch.randn(20000, seen[0].shape[1]))
+    assert torch.allclose(u.mean(0), vf.q().mean, atol=0.02)
+    q = vf.q()
+    cov = q.covariance_matrix if family != "meanfield" else torch.diag(q.variance)
+    assert torch.allclose(torch.cov(u.T), cov, atol=0.02, rtol=0.05)
+    with pytest.raises(ValueError):
+        VariationalFitter(m, GaussianTimeSeries(), resample="epoch")

@@ -397,6 +397,67 @@ prediction would need (1 = correct amplitude).
 
 Results: `results/tep_real/*.jsonl` (plus `*_evoked.npy`, the predicted evoked response).
 
+## Variational inference (`recovery.py` `vi_*`, `vi_convergence.py`)
+
+Does `VariationalFitter` (a Gaussian q fitted through the same windowed loop
+by maximising the ELBO) give better-calibrated posteriors than the
+recommended Laplace recipe, especially at low SNR where Laplace is too
+narrow? Same problems, whitened likelihood and noise ensemble (8 members)
+as the Laplace rows; 8 MC samples of q per step, Adam `lr=0.01`, 200 epochs
+from the prior means; 8 seeds (7 for one run, whose last seed was killed for
+memory). q's mean and s.d. are recorded after every epoch
+(`vi_convergence.py`). Results in `results/vi/`; Laplace rows:
+`vi/small_laplace_dgn128.jsonl`, `pair_small_medium_deb.jsonl`.
+
+| method | condition | err% | succ | cov95 | z s.d. | min |
+|---|---|---|---|---|---|---|
+| Laplace (MAP + `laplace(refine=5)`) | small_lownoise | 0.12 | 8/8 | 1.00 | 0.5 | 7 |
+| | small_highnoise | 1.34 | 3/8 | 0.71 | 1.5 | 4 |
+| | medium_many_noisy | 1.13 | 4/8 | 0.84 | 1.4 | 10 |
+| VI full-rank, q starts at s.d. 0.05 | small_lownoise | 0.35 | 8/8 | 1.00 | 0.2 | 17 |
+| | small_highnoise | 2.03 | 4/8 | 0.92 | 1.1 | 17 |
+| | medium_many_noisy | 1.16 | 1/8 | 0.93 | 0.9 | 50 |
+| VI full-rank, q starts at s.d. 0.005 | small_lownoise | 0.21 | 8/8 | 0.96 | 1.0 | 32 |
+| | small_highnoise | 2.59 | 4/8 | 0.71 | 1.6 | 32 |
+| VI full-rank, started from Laplace (`lr=0.002`, 60 epochs) | small_lownoise | 0.10 | 8/8 | 0.96 | 0.7 | 12 |
+| | small_highnoise | 1.36 | 4/8 | 0.71 | 1.5 | 12 |
+| | medium_many_noisy | 1.15 | 4/8 | 0.80 | 1.3 | 35 |
+| VI low-rank (rank 2) | medium_many_noisy | 1.37 | 2/8 | 0.84 | 1.5 | 51 |
+| VI mean-field | small_lownoise | 0.34 | 8/8 | 1.00 | 0.4 | 17 |
+| | small_highnoise | 1.68 | 3/8 | 0.54 | 2.5 | 17 |
+| | medium_many_noisy | 1.17 | 2/8 | 0.68 | 2.4 | 26 |
+
+("min": minutes per fit, including MAP and Laplace where used; the VI
+times are on 16-CPU nodes shared by 16 fits.)
+
+- **The width of q depends on where it starts.** Started wide (s.d. 0.05),
+  q is still 5× too wide at low noise after 200 epochs (z s.d. 0.2, and
+  falling slowly); started 10× narrower it ends calibrated at low noise (z
+  s.d. 1.0) but as narrow as Laplace at high noise (1.6). The apparently
+  honest high-noise intervals of the wide start (z s.d. 0.9–1.1) are
+  therefore unconverged width, not a better posterior. Converged from
+  below, **Gaussian VI is no better calibrated than Laplace at low SNR**,
+  which supports the non-Gaussian-posterior explanation (a Gaussian q under
+  the reverse KL cannot cover a curved ridge).
+- **Laplace-started VI stays at Laplace** (z s.d. 1.3–1.5 at high noise).
+- **Mean-field is clearly too narrow** when parameters are correlated (z
+  s.d. 2.4–2.5 at high noise, 0.54–0.68 coverage). Low-rank is in between.
+- **Convergence:** q's mean needs about 100 epochs (low noise: 1.0% error
+  at 60, 0.37% at 100); its width converges more slowly, especially from
+  above. Averaging q over the last quarter of the epochs lowers the
+  low-noise error (0.09–0.14%), because a constant learning rate keeps the
+  mean jittering.
+- 32 MC samples instead of 8 (`vi_fr_s32`) and one draw per recording
+  instead of per window (`resample='recording'`, `vi_fr_s8_rec`) made no
+  clear difference.
+- VI costs 3–5× the time of the Laplace recipe.
+
+**Recommendation:** keep MAP + `laplace(refine=5, apply=True)`. Use
+`VariationalFitter` as a check, full-rank, with `init_scale` at or below the
+expected posterior s.d. (or `init=` a Laplace posterior) and at least 100
+epochs; check that q's s.d. has stopped changing. For low-SNR posteriors,
+non-Gaussian methods (SBI, or a flow-based q) remain to be compared.
+
 ## Open issues
 
 - **Refinement ensemble size matters at low SNR.** Newton refinement optimises
@@ -408,8 +469,9 @@ Results: `results/tep_real/*.jsonl` (plus `*_evoked.npy`, the predicted evoked r
   95% coverage 0.86 (vs 0.71), z s.d. 1.4 (vs 2.0), for 2.3× the time
   (`results/white3_many.jsonl` vs `white4_many_validated.jsonl`).
 - High-noise posteriors are still about 1.6× too narrow, probably because the
-  posterior is non-Gaussian (a curved ridge in a, b, g). Variational inference
-  with a richer family, or SBI, should be compared here.
+  posterior is non-Gaussian (a curved ridge in a, b, g). Gaussian VI does
+  not fix this (see "Variational inference"); a non-Gaussian q or SBI should
+  be compared here.
 - ~~Laplace cost~~ (addressed). Refinement needs a curvature matrix per Newton
   step. The exact Hessian takes d double-backward passes through a
   `laplace_noise`-member simulation, using 37 GB at 200 regions with 128 members.
@@ -420,8 +482,10 @@ Results: `results/tep_real/*.jsonl` (plus `*_evoked.npy`, the predicted evoked r
   (noisy, 128 members: median error 1.1%, 95% coverage 0.84 vs 0.86, z s.d. 1.43 vs 1.42).
   It is 3× faster end to end (9–10 vs 31 min per fit) (`results/gn_many.jsonl`).
   Forward-mode AD (`torch.func.jvp`) was 5–20× slower than a plain simulation, so it is not used.
-- The `VariationalFitter` in `examples/eg__api_tour.py` has not converged after
-  10 epochs (97 ± 4 vs Laplace 100 ± 0.07); VI needs its own benchmark.
+- ~~VI benchmark~~ (done, see "Variational inference"). The width of q
+  converges slowly, so it depends on `init_scale` within a few hundred
+  epochs; a faster scale update (separate learning rate, natural gradient)
+  would make VI usable without a good start.
 - At 200 regions the noisy `g_f` error got worse with debiasing (7.9% → 13.8%)
   while its intervals became honest (z s.d. 1.3). 8 seeds are too few to tell
   whether this is noise.

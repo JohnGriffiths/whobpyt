@@ -98,7 +98,12 @@ objective parameters go in `self.params` as `Param`s.
 - `laplace(...)` after MAP — fast Gaussian posterior with correlations, for
   scalar/small parameters. Needs a likelihood objective.
 - `VariationalFitter(family='lowrank'|'fullrank'|'meanfield')` — posterior via
-  the same windowed loop.
+  the same windowed loop. A check on Laplace, not better calibrated (see
+  `benchmarks/README.md`, "Variational inference"): use `fullrank`, start
+  narrow (`init_scale` at or below the expected posterior s.d., or
+  `init=<laplace posterior>`), run ≥100 epochs and check that q's s.d. has
+  stopped changing; its width converges slowly and depends on the start.
+  Mean-field is too narrow when parameters are correlated.
 - `inference.npe` (`simulate_bank` → `train_flow` → `NPEEstimator.posterior`)
   — neural posterior estimation on summary statistics, no extra dependency;
   proper treatment of stochastic dynamics, amortised over subjects. The
