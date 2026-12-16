@@ -863,7 +863,9 @@ quantities (global and regional parameters, node gains) and 195,000
 training simulations, it matches or beats the prototype it replaces:
 calibrated 90% intervals (coverage 0.91–0.99 for the global parameters),
 global coupling recovered with r = 0.94 against 0.87, and a slightly
-better validation likelihood (<code class="docutils literal notranslate"><span class="pre">benchmarks/README.md</span></code>).</p>
+better validation likelihood. The <a class="reference internal" href="../auto_examples/eg__fmri_npe_200.html#ex-fmri-npe-200"><span class="std std-ref">200-region example</span></a>
+shows which parameters this works for, and why the regional node gains
+remain weakly identified.</p>
 <figure class="align-default" id="id5">
 <a class="wn-figure reference internal image-reference" href="../_images/fmri_npe.png"><img alt="NPE recovery of fMRI parameters" class="wn-figure" src="../_images/fmri_npe.png" style="width: 100%;" />
 </a>
@@ -1005,6 +1007,15 @@ Resting-state fMRI</div>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="../auto_examples/eg__fmri_npe.html#ex-fmri-npe"><span class="std std-ref">Resting-state fMRI: Wong-Wang model and neural posterior estimation</span></a></div>
 </div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+fMRI at 200 regions</div>
+<p class="sd-card-text">401 unknowns per subject: what can be recovered, and why.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="../auto_examples/eg__fmri_npe_200.html#ex-fmri-npe-200"><span class="std std-ref">Resting-state fMRI at 200 regions: what can be recovered, and why</span></a></div>
+</div>
 </div>
 </div>
 </section>
@@ -1019,8 +1030,10 @@ too narrow, probably because the posterior is not Gaussian there.</p></li>
 expect wide intervals.</p></li>
 <li><p>Real TMS-EEG fits explain about a third of the variance of held-out
 trials (split-half test r ≈ 0.6, against a noise ceiling of 0.93).</p></li>
-<li><p>At 200 regions, NPE needs on the order of 10⁵ simulations for the
-regional parameters.</p></li>
+<li><p>At 200 regions, NPE needs on the order of 10⁵ simulations, and the
+regional node gains are only weakly recovered from one 20-minute scan
+(r ≈ 0.25): their effect on the data is about the size of single-scan
+noise (<a class="reference internal" href="../auto_examples/eg__fmri_npe_200.html#ex-fmri-npe-200"><span class="std std-ref">Resting-state fMRI at 200 regions: what can be recovered, and why</span></a>).</p></li>
 <li><p>Not yet benchmarked: GPU runs, fitting <code class="docutils literal notranslate"><span class="pre">mu</span></code>, FC/PSD objectives on
 evoked data.</p></li>
 </ul>

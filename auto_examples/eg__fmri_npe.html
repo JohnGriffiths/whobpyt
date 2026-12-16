@@ -68,7 +68,7 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Getting started: simulate and fit a whole-brain model" href="eg__getting_started.html" />
+    <link rel="next" title="Resting-state fMRI at 200 regions: what can be recovered, and why" href="eg__fmri_npe_200.html" />
     <link rel="prev" title="Tour of the new API: simulate, sweep, fit, and get posteriors" href="eg__api_tour.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -462,9 +462,6 @@ WhoBPyT data cache.</p>
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">template</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">log1p</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">w</span></a><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy-linalg sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html#numpy.linalg.norm" title="numpy.linalg.norm"><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">log1p</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">w</span></a><span class="p">)</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="tuple"><span class="n">template</span><span class="o">.</span><span class="n">shape</span></a><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Downloaded https://files.ca-1.osf.io/v1/resources/u7kgw/providers/osfstorage/6837772e428f2b32e585b232/?zip= to /home/runner/.whobpyt/data/eg__griffiths2022
-</pre></div>
-</div>
 <p>The two parameters to infer get uniform priors. An <code class="docutils literal notranslate"><span class="pre">Interval</span></code>
 constraint maps each to an unbounded (“raw”, here logit) coordinate, which
 is where the flow works, so posterior draws always stay inside the prior box.
@@ -538,7 +535,7 @@ statistics. This is the expensive step, and it does not depend on any data.</p>
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><a class="sphx-glr-backref-module-torch sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="torch.Tensor"><span class="n">theta</span></a><span class="p">)</span><span class="si">}</span><span class="s2"> simulations, features </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><a class="sphx-glr-backref-module-torch sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pytorch.org/docs/stable/size.html#torch.Size" title="torch.Size"><span class="n">x</span><span class="o">.</span><span class="n">shape</span></a><span class="p">)</span><span class="si">}</span><span class="s2">, </span><span class="s2">&quot;</span><span class="w">
 </span>      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-time sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/time.html#time.time" title="time.time"><span class="n">time</span><span class="o">.</span><span class="n">time</span></a><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">t_start</span></a><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s so far</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>4000 simulations, features (4000, 12), 157 s so far
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>4000 simulations, features (4000, 12), 106 s so far
 </pre></div>
 </div>
 <p>How informative are the statistics? Each one plotted against <code class="docutils literal notranslate"><span class="pre">g</span></code>:</p>
@@ -562,7 +559,7 @@ parameters. The benchmark uses the defaults with an ensemble of 5.</p>
 </span>                 <span class="n">patience</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">trained on </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">est</span><span class="o">.</span><span class="n">info</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">n_train</span><span class="s1">'</span><span class="p">]</span><span class="si">}</span><span class="s2"> pairs in </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">est</span><span class="o">.</span><span class="n">info</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">train_s</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>trained on 3800 pairs in 6 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>trained on 3800 pairs in 7 s
 </pre></div>
 </div>
 </section>
@@ -622,7 +619,7 @@ are uniform, and 90% intervals contain the truth 90% of the time.</p>
 </span></pre></div></div>
 <img src="../_images/sphx_glr_eg__fmri_npe_004.png" srcset="../_images/sphx_glr_eg__fmri_npe_004.png" alt="g: 90% coverage 0.96, g_EE: 90% coverage 0.90" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>g: 90% intervals contain the truth for 96% of 100 test subjects
 g_EE: 90% intervals contain the truth for 90% of 100 test subjects
-total run time 169 s
+total run time 119 s
 </pre></div>
 </div>
 </section>
@@ -635,13 +632,15 @@ information: autocorrelation alone gives r = 0.97 / 0.93 for g / g_EE;
 FC alone gives r = 0.90 / 0.88.</p></li>
 <li><p>Region-specific parameters, such as <code class="docutils literal notranslate"><span class="pre">node_gain</span></code> in
 <a class="reference internal" href="../documentation/api/models.html#whobpyt.models.WongWang" title="whobpyt.models.WongWang"><code class="xref py py-class docutils literal notranslate"><span class="pre">WongWang</span></code></a>, need region-level statistics
-(<a class="reference internal" href="../documentation/api/analysis.html#whobpyt.analysis.bold_node_summaries" title="whobpyt.analysis.bold_node_summaries"><code class="xref py py-func docutils literal notranslate"><span class="pre">whobpyt.analysis.bold_node_summaries()</span></code></a>).</p></li>
+(<a class="reference internal" href="../documentation/api/analysis.html#whobpyt.analysis.bold_node_summaries" title="whobpyt.analysis.bold_node_summaries"><code class="xref py py-func docutils literal notranslate"><span class="pre">whobpyt.analysis.bold_node_summaries()</span></code></a>). The
+<a class="reference internal" href="eg__fmri_npe_200.html#ex-fmri-npe-200"><span class="std std-ref">200-region example</span></a> shows which of them can be
+recovered from a single scan, and why.</p></li>
 <li><p>For empirical data, compute <code class="docutils literal notranslate"><span class="pre">bold_summaries</span></code> on the preprocessed BOLD
 (regions x TRs), with the same number of TRs as the simulations.</p></li>
 </ul>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (2 minutes 48.981 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 58.925 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-eg-fmri-npe-py">
 <div class="binder-badge docutils container">
 <a class="reference external image-reference" href="https://mybinder.org/v2/gh/JohnGriffiths/whobpyt/gh-pages?urlpath=lab/tree/notebooks/auto_examples/eg__fmri_npe.ipynb"><img alt="Launch binder" src="../_images/binder_badge_logo.svg" style="width: 150px;" />
@@ -682,11 +681,11 @@ FC alone gives r = 0.90 / 0.88.</p></li>
       </div>
     </a>
     <a class="right-next"
-       href="eg__getting_started.html"
+       href="eg__fmri_npe_200.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Getting started: simulate and fit a whole-brain model</p>
+        <p class="prev-next-title">Resting-state fMRI at 200 regions: what can be recovered, and why</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
