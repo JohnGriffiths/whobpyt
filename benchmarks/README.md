@@ -249,7 +249,10 @@ in its `STATUS.md`) with the current API.
 - **Training** on 24 CPUs: 40 files (38,912 training pairs after the 5%
   validation split): 6.5–10 s per epoch, early stop after about 210 epochs
   (24–36 min). 80 files (77,824 pairs): 13 s per epoch, stopped by the
-  500-epoch cap while still improving (110 min). Evaluation: 2–3 min on 8 CPUs.
+  500-epoch cap while still improving (110 min). 200 files (194,560 pairs,
+  as in the prototype; 96 GB RAM): 50 s per epoch, 500 epochs (7 h), still
+  improving slowly after two learning-rate halvings. Evaluation: 2–3 min on
+  8 CPUs.
 - **Metrics** (as `npehet.py`): SBC-style 90% coverage (rank of the truth
   among 500 posterior draws within the central 90%), per parameter group,
   on the 4096 calibration draws; on cohort / realsc (2000 draws each):
@@ -280,12 +283,16 @@ Results (`results/rww200/eval_*.json`, `comparison.md`; prototype numbers from
 | v2 | whobpyt (38912 train), realsc | 445.3 | 0.90 / 0.90 / 0.97 / 0.81 / 0.89 | 0.83 (9.7) | 0.37 | 0.55 | 0.24 | 0.66 | 0.910 -> 0.910 (40%) |
 | v2 | whobpyt (77824 train), cohort | 384.3 | 0.94 / 0.91 / 0.99 / 0.83 / 0.92 | 0.94 (5.8) | 0.54 | 0.63 | 0.22 | 0.70 | 0.902 -> 0.903 (42%) |
 | v2 | whobpyt (77824 train), realsc | 384.3 | 0.94 / 0.91 / 0.99 / 0.83 / 0.92 | 0.87 (8.7) | 0.50 | 0.62 | 0.21 | 0.70 | 0.910 -> 0.910 (37%) |
+| v2 | whobpyt (194560 train), cohort | 330.5 | 0.95 / 0.93 / 0.91 / 0.86 / 0.93 | 0.94 (5.4) | 0.58 | 0.64 | 0.25 | 0.75 | 0.902 -> 0.903 (44%) |
+| v2 | whobpyt (194560 train), realsc | 330.5 | 0.95 / 0.93 / 0.91 / 0.86 / 0.93 | 0.90 (8.1) | 0.63 | 0.64 | 0.24 | 0.75 | 0.910 -> 0.910 (43%) |
 | pca500 | prototype (194560 train), cohort | 326.7 | 0.96 / 0.92 / 0.98 / 0.90 / 0.94 | 0.88 (8.2) | 0.57 | 0.66 | 0.52 | 0.69 | 0.900 -> 0.905 (82%) |
 | pca500 | prototype (194560 train), realsc | 326.7 | 0.96 / 0.92 / 0.98 / 0.90 / 0.94 | 0.92 (7.5) | 0.71 | 0.67 | 0.26 | 0.70 | 0.910 -> 0.909 (35%) |
 | pca500 | whobpyt (38912 train), cohort | 442.3 | 0.90 / 0.89 / 0.97 / 0.82 / 0.89 | 0.93 (5.8) | 0.45 | 0.56 | 0.31 | 0.63 | 0.902 -> 0.904 (58%) |
 | pca500 | whobpyt (38912 train), realsc | 442.3 | 0.90 / 0.89 / 0.97 / 0.82 / 0.89 | 0.84 (9.2) | 0.37 | 0.54 | 0.29 | 0.63 | 0.910 -> 0.910 (43%) |
 | pca500 | whobpyt (77824 train), cohort | 384.9 | 0.95 / 0.91 / 0.99 / 0.85 / 0.92 | 0.93 (6.0) | 0.56 | 0.64 | 0.43 | 0.66 | 0.902 -> 0.906 (70%) |
 | pca500 | whobpyt (77824 train), realsc | 384.9 | 0.95 / 0.91 / 0.99 / 0.85 / 0.92 | 0.86 (8.5) | 0.50 | 0.63 | 0.27 | 0.67 | 0.910 -> 0.910 (40%) |
+| pca500 | whobpyt (194560 train), cohort | 323.4 | 0.95 / 0.92 / 0.99 / 0.89 / 0.94 | 0.95 (5.6) | 0.65 | 0.67 | 0.56 | 0.69 | 0.902 -> 0.908 (76%) |
+| pca500 | whobpyt (194560 train), realsc | 323.4 | 0.95 / 0.92 / 0.99 / 0.89 / 0.94 | 0.89 (8.3) | 0.56 | 0.68 | 0.30 | 0.70 | 0.910 -> 0.910 (38%) |
 
 "SBC" columns: coverage on the 4096 calibration draws (η, δ: all 199/200
 elements pooled). "η sd ratio": mean posterior sd over the prior sd 0.2
@@ -293,10 +300,21 @@ elements pooled). "η sd ratio": mean posterior sd over the prior sd 0.2
 and with the posterior-mean connectome (share of simulations improved).
 
 - **Training-set size dominates.** Validation NLL falls from 442–445 (39k)
-  to 384–385 (78k); the prototype reached 327–333 with 195k. With 39k pairs
+  to 384–385 (78k) and 323–331 (195k); the prototype reached 327–333 with
+  the same 195k. With 39k pairs
   the posteriors of the global parameters are slightly overconfident
   (90% coverage 0.89–0.90) and η is clearly overconfident (0.81).
-- **At 78k the results match the prototype** within its own spread:
+- **At 195k (the prototype's training-set size) whobpyt matches or beats
+  the prototype.** Validation NLL 330.5 (v2) and 323.4 (PCA) against 332.5
+  and 326.7. Calibration g / g_EE / η / δ 0.95 / 0.92–0.93 / 0.86–0.89 /
+  0.93–0.94 (prototype 0.95–0.96 / 0.92 / 0.86–0.90 / 0.93–0.94);
+  `sigma_in` 0.91 (v2, slightly overconfident) and 0.99 (PCA), prototype
+  0.95 and 0.98. g r 0.94–0.95 on the cohort (prototype 0.87–0.88; MAE 5.5
+  vs 8.2) and 0.89–0.90 on real SCs (0.92–0.94). g_EE caught up: r 0.58–0.65
+  cohort, 0.56–0.63 real SC (prototype 0.56–0.57 and 0.71–0.72). δ r
+  0.64–0.68 (0.63–0.67). η r 0.25 (v2) and 0.56 (PCA) on the cohort
+  (prototype 0.20 and 0.52), 0.24 and 0.30 on real SCs (0.22 and 0.26).
+- **At 78k the results already match the prototype** within its own spread:
   calibration g / g_EE / δ 0.94–0.95 / 0.91 / 0.92 (prototype 0.95–0.96 /
   0.92 / 0.93–0.94); `sigma_in` 0.99 (slightly underconfident; prototype
   0.95–0.98); η 0.83–0.85, mildly overconfident as in the prototype
@@ -314,7 +332,7 @@ and with the posterior-mean connectome (share of simulations improved).
 
 **Differences from the prototype** (none should change the metrics beyond noise):
 - Training set size: the prototype used 200 bank files (194,560 training
-  pairs), not ~40k. Here 40 and 80 files.
+  pairs). Here 40, 80 and 200 files.
 - Optimiser: the prototype's `out_emp*` used variant C's architecture with
   Adam and weight decay 1e-6 (`npehet.py`); here AdamW with weight decay
   1e-4 (`ARCH_REGULARISED` recipe). Prototype: GPU, 500 epochs (cap);

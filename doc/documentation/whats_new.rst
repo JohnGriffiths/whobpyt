@@ -399,8 +399,12 @@ fMRI and simulation-based inference
   :class:`~whobpyt.analysis.FCPCA`.
 
 On held-out simulations NPE recovers global coupling with r = 0.99 and
-calibrated intervals at 66 regions, and runs at 200 regions with 401
-inferred quantities (global and regional parameters, node gains).
+calibrated intervals at 66 regions. At 200 regions, with 401 inferred
+quantities (global and regional parameters, node gains) and 195,000
+training simulations, it matches or beats the prototype it replaces:
+calibrated 90% intervals (coverage 0.91–0.99 for the global parameters),
+global coupling recovered with r = 0.94 against 0.87, and a slightly
+better validation likelihood (``benchmarks/README.md``).
 
 .. figure:: /_static/whatsnew/fmri_npe.png
    :alt: NPE recovery of fMRI parameters
