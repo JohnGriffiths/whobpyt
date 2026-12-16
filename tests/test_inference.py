@@ -36,8 +36,9 @@ def problem():
     sxx, sxy = (x ** 2).sum(), (x * y).sum()
     prec = sxx / SIGMA ** 2 + 1 / PRIOR[1] ** 2
     mean = (sxy / SIGMA ** 2 + PRIOR[0] / PRIOR[1] ** 2) / prec
-    return dict(stim=stim, y=torch.as_tensor(y, dtype=torch.float32), mean=mean,
-                sd=prec ** -0.5)
+    # plain floats: pytest>=9.2 rejects numpy float32 tolerances in approx
+    return dict(stim=stim, y=torch.as_tensor(y, dtype=torch.float32), mean=float(mean),
+                sd=float(prec ** -0.5))
 
 
 def fit_kwargs(p):
@@ -104,7 +105,7 @@ def test_laplace_refine_finds_mode_from_offset_start(problem):
 def test_variational_matches_exact_posterior(problem):
     m = make_model()
     vf = VariationalFitter(m, GaussianTimeSeries(sigma=SIGMA, fit_sigma=False),
-                           n_samples=16, lr=0.05, init_scale=0.1)
+                           n_samples=16, lr=0.05, init_scale=0.01)  # start narrow (see AGENTS.md)
     vf.fit(problem["y"], epochs=150, **fit_kwargs(problem))
     loc = float(m.params.obs_gain.value())
     sd = float(vf.posterior.covariance[0, 0].sqrt())
