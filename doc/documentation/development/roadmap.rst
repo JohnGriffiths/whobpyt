@@ -88,6 +88,33 @@ Open questions:
 * FC-PCA features memorise the training connectomes; the augmentation the
   prototype used against this (``--pool-eps``) has not been benchmarked here.
 
+Paper models in the current API
+-------------------------------
+
+The current-API versions of the paper replications
+(:ref:`ex-momi2023-newapi`, :ref:`ex-momi2025-newapi`,
+:ref:`ex-ismail2026-newapi`) reproduce each archived model to about 1e-6, but
+each needs a small subclass of ``JansenRit`` written in the example. Options
+on ``JansenRit`` would remove them:
+
+* which populations send and receive long-range coupling, and its sign onto
+  the inhibitory population (Momi 2023 couples E to E only; Momi 2025 uses
+  a + sign onto I and a Laplacian on P);
+* a ``log1p`` connectivity transform (Momi 2023);
+* a coupling ``mask`` value, for virtual dissections and lesions, and
+  switching coupling off from a given time (Momi 2023 and 2025);
+* which population the stimulus drives and which get noise (Momi 2023);
+* lead-field normalisation: none, L1 or L2 (Momi 2023, Ismail 2026);
+* constant population drives ``kE``/``kI`` (Ismail 2026);
+* ``compat`` converters and pickle loaders for the archived fits, which were
+  saved under module paths that no longer exist.
+
+Refits with :class:`~whobpyt.inference.Fitter` match the published fits on
+the early evoked response. They do not reproduce Ismail et al.'s beta
+lateralisation for the example subject. No single trials ship with these
+datasets, so there is no noise whitener and the Laplace widths in these
+examples are too narrow.
+
 Housekeeping
 ------------
 

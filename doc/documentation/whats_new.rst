@@ -314,6 +314,13 @@ Concept map
 (:func:`~whobpyt.compat.param_from_legacy`) and stimulus arrays
 (:func:`~whobpyt.compat.stimulus_from_legacy`).
 
+The 0.1 examples are kept, with their code unchanged, in
+:ref:`examples-legacy`. With the same random seed they print the same numbers
+on 0.2 as on 0.1, and ``tests/test_legacy_imports.py`` checks that every 0.1
+module still imports. Each paper replication also has a current-API companion
+(:ref:`ex-momi2023-newapi`, :ref:`ex-momi2025-newapi`,
+:ref:`ex-ismail2026-newapi`) that checks the new model against the archived one.
+
 
 .. _wn-inference:
 

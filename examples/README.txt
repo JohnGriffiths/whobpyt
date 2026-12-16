@@ -24,3 +24,9 @@ bottom of the example page.
 
 **Paper replications** reproduce published analyses with the original code
 kept in ``whobpyt.archive`` (Momi et al. 2023, 2025; Ismail et al. 2026).
+Each has a companion that redoes the analysis with the current API and checks
+it against the original model: :ref:`ex-momi2023-newapi`,
+:ref:`ex-momi2025-newapi`, :ref:`ex-ismail2026-newapi`.
+
+**Original 0.1 examples** (:ref:`examples-legacy`): the 0.1 tutorials with
+their code unchanged, showing that 0.1 code still runs.
