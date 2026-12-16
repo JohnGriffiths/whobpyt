@@ -332,10 +332,12 @@ class JansenRit(NeuralMassModel):
 
         W = self.connectivity(v)
         sign = torch.tensor([1.0, 1.0, -1.0], device=dev)  # input to I is inhibitory
-        Ws = torch.stack([W["p2p"], W["p2e"], W["p2i"]], -1) * sign  # (B, N, N, 3)
+        # the three matrices can have different batch sizes (only one batched)
+        Ws = torch.stack(torch.broadcast_tensors(W["p2p"], W["p2e"], W["p2i"]), -1) * sign  # (B, N, N, 3)
         lm_t = self.lead_field(v)
         if self.use_laplacian:  # row-sum (Laplacian) coefficients on (P, E-I, E-I)
-            lap = torch.stack([-W["p2p"].sum(-1), -W["p2e"].sum(-1), W["p2i"].sum(-1)], -1)
+            lap = torch.stack(torch.broadcast_tensors(
+                -W["p2p"].sum(-1), -W["p2e"].sum(-1), W["p2i"].sum(-1)), -1)
 
         Y, V = x[..., :3], x[..., 3:]                      # positions, velocities
         mu = v["mu"].reshape(-1)

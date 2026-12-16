@@ -102,6 +102,27 @@ def test_batch_members_are_independent(toy_network, delay_mode):
         torch.testing.assert_close(batched["eeg"][b:b + 1], alone["eeg"], rtol=1e-5, atol=1e-5)
 
 
+@pytest.mark.parametrize("name", ["w_p2p", "w_p2e", "w_p2i"])
+def test_one_batched_gain_matrix(toy_network, name):
+    """A batch of values for only one of the three gain matrices broadcasts.
+
+    Regression: the coupling matrices were stacked without broadcasting, so
+    ``values={'w_p2i': (B, N, N)}`` alone raised in ``forward``.
+    """
+    net = toy_network
+    m = JansenRit(net["sc"], net["dist"], net["lm"],
+                  params=dict(g=500.0, std_in=0.0, ki=net["ki"][:, 0]))
+    n = net["sc"].shape[0]
+    w = 0.1 * torch.randn(3, n, n, generator=torch.Generator().manual_seed(1))
+    state = m.initial_state(3, generator=torch.Generator().manual_seed(0))
+    stim = stimuli.pulse(m, 40, 10, 5, 1000.0, nodes=0)
+    batched, _ = m({k: v.clone() for k, v in state.items()}, 40, stim, {name: w})
+    for b in range(3):
+        alone, _ = m({k: v[b:b + 1].clone() for k, v in state.items()}, 40, stim,
+                     {name: w[b:b + 1]})
+        torch.testing.assert_close(batched["eeg"][b:b + 1], alone["eeg"], rtol=1e-5, atol=1e-5)
+
+
 @pytest.mark.parametrize("delay_mode", ["legacy", "linear"])
 @pytest.mark.parametrize("short", [False, True])
 def test_delay_lookup_matches_reference(delay_mode, short):
