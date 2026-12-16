@@ -444,12 +444,16 @@ code of published papers is frozen in <code class="docutils literal notranslate"
 <dt>Posteriors at low signal-to-noise</dt><dd><p>Laplace posteriors with the whitened likelihood are calibrated at low
 noise, but about 1.6× too narrow at very low SNR, probably because the
 posterior is non-Gaussian there (a curved ridge in <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">g</span></code>).
-Richer variational families and simulation-based inference should be
-compared on this case.</p>
+Gaussian variational inference does not fix this: converged, it is as
+narrow as Laplace there. Non-Gaussian posteriors (simulation-based
+inference, flow-based variational families) should be compared on this
+case.</p>
 </dd>
-<dt>Variational inference needs its own benchmark</dt><dd><p><code class="docutils literal notranslate"><span class="pre">VariationalFitter</span></code> has not converged after the 10 epochs of the API
-tour example. How many epochs, samples and which family it needs has not
-been measured.</p>
+<dt>Variational inference converges slowly in its width</dt><dd><p><code class="docutils literal notranslate"><span class="pre">VariationalFitter</span></code> needs about 100 epochs for its mean, and longer for
+its width, which after a few hundred epochs still depends on its
+starting width (<code class="docutils literal notranslate"><span class="pre">init_scale</span></code>). A faster update of the width (separate
+learning rate, natural gradient) would remove the need for a good start.
+Mean-field is too narrow for correlated parameters.</p>
 </dd>
 <dt>Weakly identified parameters at 200 regions</dt><dd><p>With the debiased Gauss-Newton curvature, the feedforward gain <code class="docutils literal notranslate"><span class="pre">g_f</span></code>
 gets honest intervals but, on the noisy 200-region problem, a larger
@@ -484,10 +488,45 @@ fits is an open problem.</p>
 </section>
 <section id="fmri-with-neural-posterior-estimation">
 <h2>fMRI with neural posterior estimation<a class="headerlink" href="#fmri-with-neural-posterior-estimation" title="Link to this heading">#</a></h2>
-<p>At 200 regions, results match the original prototype once the training set
-is large enough, and keep improving with more simulations: the prototype
-used about 195,000 training simulations, the benchmark here up to 78,000.
-Recovery of <code class="docutils literal notranslate"><span class="pre">g_EE</span></code> is still the weakest of the global parameters.</p>
+<p>At 200 regions, with the prototype’s 195,000 training simulations, the
+results match or beat the original prototype (<a class="reference internal" href="../../auto_examples/eg__fmri_npe_200.html#ex-fmri-npe-200"><span class="std std-ref">Resting-state fMRI at 200 regions: what can be recovered, and why</span></a>).
+Open questions:</p>
+<ul class="simple">
+<li><p>the regional node gains are weakly identified from one 20-minute scan,
+because their effect is about the size of single-scan noise. Statistics
+more sensitive to them, or several scans per subject, remain to be tried;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">g_EE</span></code> moves the statistics in almost the same way as <code class="docutils literal notranslate"><span class="pre">g</span></code> and stays
+partly identified;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sigma_in</span></code> is estimated slightly too low near the top of its prior range;</p></li>
+<li><p>FC-PCA features memorise the training connectomes; the augmentation the
+prototype used against this (<code class="docutils literal notranslate"><span class="pre">--pool-eps</span></code>) has not been benchmarked here.</p></li>
+</ul>
+</section>
+<section id="paper-models-in-the-current-api">
+<h2>Paper models in the current API<a class="headerlink" href="#paper-models-in-the-current-api" title="Link to this heading">#</a></h2>
+<p>The current-API versions of the paper replications
+(<a class="reference internal" href="../../auto_examples/eg__momi2023_newapi.html#ex-momi2023-newapi"><span class="std std-ref">Recurrent network feedback in TMS-EEG evoked responses (current API)</span></a>, <a class="reference internal" href="../../auto_examples/eg__momi2025_newapi.html#ex-momi2025-newapi"><span class="std std-ref">Gradients of excitability and recurrence (Momi et al., 2025) with the current WhoBPyT API</span></a>,
+<a class="reference internal" href="../../auto_examples/eg__ismail2026_newapi.html#ex-ismail2026-newapi"><span class="std std-ref">Ismail et al. 2026 with the current API: language lateralization</span></a>) reproduce each archived model to about 1e-6, but
+each needs a small subclass of <code class="docutils literal notranslate"><span class="pre">JansenRit</span></code> written in the example. Options
+on <code class="docutils literal notranslate"><span class="pre">JansenRit</span></code> would remove them:</p>
+<ul class="simple">
+<li><p>which populations send and receive long-range coupling, and its sign onto
+the inhibitory population (Momi 2023 couples E to E only; Momi 2025 uses
+a + sign onto I and a Laplacian on P);</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">log1p</span></code> connectivity transform (Momi 2023);</p></li>
+<li><p>a coupling <code class="docutils literal notranslate"><span class="pre">mask</span></code> value, for virtual dissections and lesions, and
+switching coupling off from a given time (Momi 2023 and 2025);</p></li>
+<li><p>which population the stimulus drives and which get noise (Momi 2023);</p></li>
+<li><p>lead-field normalisation: none, L1 or L2 (Momi 2023, Ismail 2026);</p></li>
+<li><p>constant population drives <code class="docutils literal notranslate"><span class="pre">kE</span></code>/<code class="docutils literal notranslate"><span class="pre">kI</span></code> (Ismail 2026);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compat</span></code> converters and pickle loaders for the archived fits, which were
+saved under module paths that no longer exist.</p></li>
+</ul>
+<p>Refits with <a class="reference internal" href="../api/inference.html#whobpyt.inference.Fitter" title="whobpyt.inference.Fitter"><code class="xref py py-class docutils literal notranslate"><span class="pre">Fitter</span></code></a> match the published fits on
+the early evoked response. They do not reproduce Ismail et al.’s beta
+lateralisation for the example subject. No single trials ship with these
+datasets, so there is no noise whitener and the Laplace widths in these
+examples are too narrow.</p>
 </section>
 <section id="housekeeping">
 <h2>Housekeeping<a class="headerlink" href="#housekeeping" title="Link to this heading">#</a></h2>
@@ -553,6 +592,7 @@ to OSF.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#not-yet-tested">Not yet tested</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fitting-real-tms-eeg">Fitting real TMS-EEG</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fmri-with-neural-posterior-estimation">fMRI with neural posterior estimation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#paper-models-in-the-current-api">Paper models in the current API</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#housekeeping">Housekeeping</a></li>
 </ul>
   </nav></div>

@@ -260,6 +260,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -417,7 +421,12 @@ potential.</p></li>
 and neural posterior estimation.</p></li>
 </ul>
 <p><strong>Paper replications</strong> reproduce published analyses with the original code
-kept in <code class="docutils literal notranslate"><span class="pre">whobpyt.archive</span></code> (Momi et al. 2023, 2025; Ismail et al. 2026).</p>
+kept in <code class="docutils literal notranslate"><span class="pre">whobpyt.archive</span></code> (Momi et al. 2023, 2025; Ismail et al. 2026).
+Each has a companion that redoes the analysis with the current API and checks
+it against the original model: <a class="reference internal" href="eg__momi2023_newapi.html#ex-momi2023-newapi"><span class="std std-ref">Recurrent network feedback in TMS-EEG evoked responses (current API)</span></a>,
+<a class="reference internal" href="eg__momi2025_newapi.html#ex-momi2025-newapi"><span class="std std-ref">Gradients of excitability and recurrence (Momi et al., 2025) with the current WhoBPyT API</span></a>, <a class="reference internal" href="eg__ismail2026_newapi.html#ex-ismail2026-newapi"><span class="std std-ref">Ismail et al. 2026 with the current API: language lateralization</span></a>.</p>
+<p><strong>Original 0.1 examples</strong> (<a class="reference internal" href="legacy/index.html#examples-legacy"><span class="std std-ref">Original 0.1 examples (legacy API)</span></a>): the 0.1 tutorials with
+their code unchanged, showing that 0.1 code still runs.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A quick tour of the whobpyt.core / models / simulate / inference API on a toy 6-region Jansen-Rit network. It runs on a laptop CPU in a few minutes and needs no downloads."><img alt="" src="../_images/sphx_glr_eg__api_tour_thumb.png" />
 <p><a class="reference internal" href="eg__api_tour.html"><span class="doc">Tour of the new API: simulate, sweep, fit, and get posteriors</span></a></p>
   <div class="sphx-glr-thumbnail-title">Tour of the new API: simulate, sweep, fit, and get posteriors</div>
@@ -436,15 +445,42 @@ kept in <code class="docutils literal notranslate"><span class="pre">whobpyt.arc
 </div><div class="sphx-glr-thumbcontainer" tooltip="This example replicates the whole-brain modelling in Ismail et al. (Nature Communications 2026). If you use this code, please cite the paper:"><img alt="" src="../_images/sphx_glr_eg__ismail2026_thumb.png" />
 <p><a class="reference internal" href="eg__ismail2026.html"><span class="doc">Replicating Ismail et al. 2026</span></a></p>
   <div class="sphx-glr-thumbnail-title">Replicating Ismail et al. 2026</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example redoes the whole-brain modelling of Ismail et al. (2026) with the current WhoBPyT API: JansenRit, Simulator and stimuli, Fitter and laplace, and whobpyt.analysis. If you use it, please cite the paper:"><img alt="" src="../_images/sphx_glr_eg__ismail2026_newapi_thumb.png" />
+<p><a class="reference internal" href="eg__ismail2026_newapi.html"><span class="doc">Ismail et al. 2026 with the current API: language lateralization</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Ismail et al. 2026 with the current API: language lateralization</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="This example gives a replication and didactic explanation of the TMS-EEG modelling  and results reported in Momi, Wang, &amp; Griffiths (ELife 2023). "><img alt="" src="../_images/sphx_glr_eg__momi2023_thumb.png" />
 <p><a class="reference internal" href="eg__momi2023.html"><span class="doc">The Role of Recurrent Network Feedback in TMS-EEG Evoked Responses</span></a></p>
   <div class="sphx-glr-thumbnail-title">The Role of Recurrent Network Feedback in TMS-EEG Evoked Responses</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example revisits Momi, Wang &amp; Griffiths (eLife 2023) with the current WhoBPyT API: JansenRit, Simulator, whobpyt.simulate.stimuli, Fitter, laplace and whobpyt.analysis. It is the current-API companion of ex-momi2023, which replicates the paper exactly with the original code (kept in whobpyt.archive.momi2023) and should be used for that."><img alt="" src="../_images/sphx_glr_eg__momi2023_newapi_thumb.png" />
+<p><a class="reference internal" href="eg__momi2023_newapi.html"><span class="doc">Recurrent network feedback in TMS-EEG evoked responses (current API)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Recurrent network feedback in TMS-EEG evoked responses (current API)</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="This example gives a replication and didactic explanation of the multi-site stereotactic (s)EEG modelling  and results reported in Momi et al. (Nature Comms 2025). "><img alt="" src="../_images/sphx_glr_eg__momi2025_thumb.png" />
 <p><a class="reference internal" href="eg__momi2025.html"><span class="doc">Gradients of Excitability and Recurrence Revealed by Stimulation Mapping and Whole-Brain Modelling</span></a></p>
   <div class="sphx-glr-thumbnail-title">Gradients of Excitability and Recurrence Revealed by Stimulation Mapping and Whole-Brain Modelling</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example revisits the multi-site intracerebral stimulation study of Momi et al. (Nature Communications 2025) with the current WhoBPyT API (~whobpyt.models.JansenRit, Simulator, Fitter, laplace, whobpyt.analysis)."><img alt="" src="../_images/sphx_glr_eg__momi2025_newapi_thumb.png" />
+<p><a class="reference internal" href="eg__momi2025_newapi.html"><span class="doc">Gradients of excitability and recurrence (Momi et al., 2025) with the current WhoBPyT API</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gradients of excitability and recurrence (Momi et al., 2025) with the current WhoBPyT API</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="This example fits a whole-brain Jansen-Rit model to an empirical TMS-evoked potential (TEP), following Momi et al. (2023). It uses the current WhoBPyT API (``whobpyt.core``, models, simulate, inference):"><img alt="" src="../_images/sphx_glr_eg__tmseeg_thumb.png" />
 <p><a class="reference internal" href="eg__tmseeg.html"><span class="doc">Modelling TMS-EEG evoked responses</span></a></p>
   <div class="sphx-glr-thumbnail-title">Modelling TMS-EEG evoked responses</div>
+</div></div><div class="toctree-wrapper compound">
+</div>
+<section id="original-0-1-examples-legacy-api">
+<h2>Original 0.1 examples (legacy API)<a class="headerlink" href="#original-0-1-examples-legacy-api" title="Link to this heading">#</a></h2>
+<p>The tutorials as they were in WhoBPyT 0.1, with their code unchanged. They run
+on 0.2 as they did on 0.1, so scripts written against the 0.1 API keep working.
+Each has an updated version that uses the current API (linked at the top of
+each page). The paper replications above also still use their original code,
+from <code class="docutils literal notranslate"><span class="pre">whobpyt.archive</span></code> (formerly <code class="docutils literal notranslate"><span class="pre">whobpyt.depr</span></code>, which still imports).</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="This follow-up to ex-getting-started-legacy replaces random anatomy with the 200-region Schaefer connectome, tract distances, subject lead field, and original motor-cortex stimulation weights used in ex-momi2023. It uses the current WhoBPyT Jansen-Rit implementation, not the paper&#x27;s archived implementation or previously fitted parameters."><img alt="" src="../_images/sphx_glr_eg__getting_started_connectome_legacy_thumb.png" />
+<p><a class="reference internal" href="legacy/eg__getting_started_connectome_legacy.html"><span class="doc">Real connectome, synthetic EEG: stimulation, propagation, and fitting (0.1 API)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Real connectome, synthetic EEG: stimulation, propagation, and fitting (0.1 API)</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="This tutorial walks through the core WhoBPyT workflow on a small toy network, so it runs in a minute or two on a laptop CPU and needs no data downloads."><img alt="" src="../_images/sphx_glr_eg__getting_started_legacy_thumb.png" />
+<p><a class="reference internal" href="legacy/eg__getting_started_legacy.html"><span class="doc">Getting started: simulate and fit a whole-brain model (0.1 API)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Getting started: simulate and fit a whole-brain model (0.1 API)</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example shows how to organize the empirical eeg data, set-up JR model with user-defined learnable model parameters and train model. After train how to test model with new inputs (noises) to generate simulated EEG. Furethermore, show some analysis based on uncovered neural states from the model."><img alt="" src="../_images/sphx_glr_eg__tmseeg_legacy_thumb.png" />
+<p><a class="reference internal" href="legacy/eg__tmseeg_legacy.html"><span class="doc">Modelling TMS-EEG evoked responses (0.1 API)</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Modelling TMS-EEG evoked responses (0.1 API)</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 <div class="sphx-glr-footer sphx-glr-footer-gallery docutils container">
@@ -456,6 +492,7 @@ kept in <code class="docutils literal notranslate"><span class="pre">whobpyt.arc
 </div>
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
 </section>
 
 
@@ -493,6 +530,24 @@ kept in <code class="docutils literal notranslate"><span class="pre">whobpyt.arc
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-0-1-examples-legacy-api">Original 0.1 examples (legacy API)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

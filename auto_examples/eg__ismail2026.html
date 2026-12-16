@@ -68,7 +68,7 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="The Role of Recurrent Network Feedback in TMS-EEG Evoked Responses" href="eg__momi2023.html" />
+    <link rel="next" title="Ismail et al. 2026 with the current API: language lateralization" href="eg__ismail2026_newapi.html" />
     <link rel="prev" title="Real connectome, synthetic EEG: stimulation, propagation, and fitting" href="eg__getting_started_connectome.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -462,21 +462,6 @@ inhibition to drive laterality. This work provides a developmental framework for
 <p>We use an example dataset for one subject on a public Google Drive folder</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">output_dir</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-whobpyt-datasets-fetchers sphx-glr-backref-type-py-function reference internal" href="../documentation/api/datasets.html#whobpyt.datasets.fetchers.fetch_egismail2026" title="whobpyt.datasets.fetchers.fetch_egismail2026"><span class="n">fetch_egismail2026</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[1/13] Downloading distance.txt
-[2/13] Downloading emp_noise_source.npy
-[3/13] Downloading emp_verb_source.npy
-[4/13] Downloading info.pkl
-[5/13] Downloading info_nosubjinfo.pkl
-[6/13] Downloading leadfield_3d.mat
-[7/13] Downloading noise_evoked.npy
-[8/13] Downloading sim_noise_sensor.npy
-[9/13] Downloading sim_noise_source.npy
-[10/13] Downloading sim_verb_sensor.npy
-[11/13] Downloading sim_verb_source.npy
-[12/13] Downloading verb_evoked.npy
-[13/13] Downloading weights.csv
-</pre></div>
-</div>
 </section>
 <section id="load-functional-data">
 <h2>3. Load Functional Data<a class="headerlink" href="#load-functional-data" title="Link to this heading">#</a></h2>
@@ -560,34 +545,34 @@ Evoked MEG data averaged across trials (-100 to 400 ms)</p>
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Finished fitting model to noise trials</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Parameter containing:
-tensor([[-0.1422,  0.0472, -0.3343,  ..., -0.5458,  0.3409,  0.1353],
-        [-0.0651,  0.6041, -0.1942,  ..., -1.1807,  0.8641,  0.1334],
-        [-0.0168,  0.9293, -0.1060,  ..., -1.4122,  1.1605,  0.1077],
+tensor([[-0.1088,  0.0571, -0.3345,  ..., -0.5354,  0.3452,  0.1103],
+        [-0.0450,  0.6026, -0.1872,  ..., -1.1614,  0.8532,  0.1313],
+        [-0.0100,  0.9326, -0.1216,  ..., -1.3943,  1.1762,  0.1074],
         ...,
-        [ 0.3030,  0.0760,  0.5146,  ..., -0.2458, -0.3042, -0.3181],
-        [ 0.0588, -0.0468,  0.2484,  ..., -0.1447, -0.1134, -0.0400],
-        [ 0.6590,  0.8217,  0.7513,  ..., -0.5269, -0.9381, -0.7823]],
+        [ 0.3259,  0.0945,  0.5427,  ..., -0.2310, -0.3055, -0.3399],
+        [ 0.0868, -0.0597,  0.2422,  ..., -0.1315, -0.1155, -0.0243],
+        [ 0.6613,  0.8142,  0.7491,  ..., -0.5384, -0.9550, -0.8035]],
        requires_grad=True)
-epoch:  0 -225602.45
-epoch:  0 0.3143809739448985 cos_sim:  -0.021028477482500946
-epoch:  1 -226261.55
-epoch:  1 0.3778428295799262 cos_sim:  0.08530672827573843
-0.397672190492912 cos_sim:  0.13292033416947324
+epoch:  0 -225528.42
+epoch:  0 0.3061430919191836 cos_sim:  -0.009180346027581414
+epoch:  1 -226187.45
+epoch:  1 0.3725462121099549 cos_sim:  0.06178648409827598
+0.40885945666292983 cos_sim:  0.12472553389706018
 Finished fitting model to verb trials
 Parameter containing:
-tensor([[-0.1422,  0.0472, -0.3343,  ..., -0.5458,  0.3409,  0.1353],
-        [-0.0651,  0.6041, -0.1942,  ..., -1.1807,  0.8641,  0.1334],
-        [-0.0168,  0.9293, -0.1060,  ..., -1.4122,  1.1605,  0.1077],
+tensor([[-0.1088,  0.0571, -0.3345,  ..., -0.5354,  0.3452,  0.1103],
+        [-0.0450,  0.6026, -0.1872,  ..., -1.1614,  0.8532,  0.1313],
+        [-0.0100,  0.9326, -0.1216,  ..., -1.3943,  1.1762,  0.1074],
         ...,
-        [ 0.3030,  0.0760,  0.5146,  ..., -0.2458, -0.3042, -0.3181],
-        [ 0.0588, -0.0468,  0.2484,  ..., -0.1447, -0.1134, -0.0400],
-        [ 0.6590,  0.8217,  0.7513,  ..., -0.5269, -0.9381, -0.7823]],
+        [ 0.3259,  0.0945,  0.5427,  ..., -0.2310, -0.3055, -0.3399],
+        [ 0.0868, -0.0597,  0.2422,  ..., -0.1315, -0.1155, -0.0243],
+        [ 0.6613,  0.8142,  0.7491,  ..., -0.5384, -0.9550, -0.8035]],
        requires_grad=True)
-epoch:  0 -225609.36
-epoch:  0 0.2287186471833493 cos_sim:  -0.13092623364613237
-epoch:  1 -226272.31
-epoch:  1 0.2804415810746647 cos_sim:  -0.07139772570308658
-0.2828494431541531 cos_sim:  -0.028889541536084307
+epoch:  0 -225528.5
+epoch:  0 0.22072034997485082 cos_sim:  -0.13243975481153103
+epoch:  1 -226184.8
+epoch:  1 0.2827708441540717 cos_sim:  -0.07350431903703693
+0.29240072048089727 cos_sim:  -0.029288523592123757
 Finished fitting model to noise trials
 </pre></div>
 </div>
@@ -682,8 +667,8 @@ Create longer empty array with same shape and fill with the first 500 ms</p>
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sim_source_noise</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">noise_F</span><span class="o">.</span><span class="n">output_sim</span><span class="o">.</span><span class="n">P_test</span></a><span class="w">
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sim_sensor_noise</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">noise_F</span><span class="o">.</span><span class="n">output_sim</span><span class="o">.</span><span class="n">eeg_test</span></a><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>0.40584378480755495 cos_sim:  0.08329311176238559
-0.2534086359850736 cos_sim:  -0.041513041800844475
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>0.42569693891805277 cos_sim:  0.0759777617520633
+0.264145577456524 cos_sim:  -0.045640881190149994
 </pre></div>
 </div>
 </section>
@@ -754,7 +739,7 @@ We will load the empirical source data (model was fitted with sensor MEG data) a
 </div>
 <p><strong>Results Description:</strong>
 Remarkably, despite being trained solely on early responses (0–400 ms), the models generalized beyond the fitted time window and domain, predicting beta-band oscillations (13-30 Hz) observed in a later time window during language production (700–1200 ms; Fig. 1B) in the frequency domain (Fig. 1D). This is a non-trivial result that highlights the model’s capacity to link temporal and spectral features of neural dynamics during the task. For this adolescent subject, models predicted a left-lateralized pattern, with left-right difference in the noun-noise beta power difference. Specifically, lower beta power, relative to noise trials, in the left frontal lobe (ERD) and greater beta power in the right (ERS) was observed. In the paper (Figure 1E) we compare the pattern of beta ERD/S between young children and adolescents and uur simulations captured developmental differences in the degree of lateralization of language production oscillatory patterns in response to speech versus noise (Fig. 1E).</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (4 minutes 45.940 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (3 minutes 43.993 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-eg-ismail2026-py">
 <div class="binder-badge docutils container">
 <a class="reference external image-reference" href="https://mybinder.org/v2/gh/JohnGriffiths/whobpyt/gh-pages?urlpath=lab/tree/notebooks/auto_examples/eg__ismail2026.ipynb"><img alt="Launch binder" src="../_images/binder_badge_logo.svg" style="width: 150px;" />
@@ -795,11 +780,11 @@ Remarkably, despite being trained solely on early responses (0–400 ms), the mo
       </div>
     </a>
     <a class="right-next"
-       href="eg__momi2023.html"
+       href="eg__ismail2026_newapi.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">The Role of Recurrent Network Feedback in TMS-EEG Evoked Responses</p>
+        <p class="prev-next-title">Ismail et al. 2026 with the current API: language lateralization</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

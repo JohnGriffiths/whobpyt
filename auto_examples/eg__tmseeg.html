@@ -68,7 +68,8 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="prev" title="Gradients of Excitability and Recurrence Revealed by Stimulation Mapping and Whole-Brain Modelling" href="eg__momi2025.html" />
+    <link rel="next" title="Original 0.1 examples (legacy API)" href="legacy/index.html" />
+    <link rel="prev" title="Gradients of excitability and recurrence (Momi et al., 2025) with the current WhoBPyT API" href="eg__momi2025_newapi.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0.dev0" />
@@ -465,13 +466,7 @@ only used for the noise model.</p>
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">onset</span></a> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.argmin.html#numpy.argmin" title="numpy.argmin"><span class="n">np</span><span class="o">.</span><span class="n">argmin</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">abs</span></a><span class="p">(</span><span class="n">epochs</span><span class="o">.</span><span class="n">times</span><span class="p">)</span><span class="p">)</span><span class="p">)</span>      <span class="c1"># sample of the TMS pulse (t = 0)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n_trials</span></a><span class="si">}</span><span class="s2"> trials, </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">n_chans</span></a><span class="si">}</span><span class="s2"> channels, </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">T</span></a><span class="si">}</span><span class="s2"> samples; pulse at sample </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">onset</span></a><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[1/6] Downloading Schaefer2018_200Parcels_7Networks_count.csv
-[2/6] Downloading Schaefer2018_200Parcels_7Networks_order_FSLMNI152_2mm.Centroid_RAS.txt
-[3/6] Downloading stim_weights.npy
-[4/6] Downloading Subject_1_low_voltage.fif
-[5/6] Downloading Subject_1_low_voltage_fittingresults_stim_exp.pkl
-[6/6] Downloading Subject_1_low_voltage_lf.npy
-100 trials, 60 channels, 400 samples; pulse at sample 100
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>100 trials, 60 channels, 400 samples; pulse at sample 100
 </pre></div>
 </div>
 </section>
@@ -657,27 +652,27 @@ few seconds on one CPU; we run 20 epochs to keep the build short.</p>
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">axes</span></a><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.tight_layout.html#matplotlib.pyplot.tight_layout" title="matplotlib.pyplot.tight_layout"><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_eg__tmseeg_002.png" srcset="../_images/sphx_glr_eg__tmseeg_002.png" alt="data term (neg. log-likelihood), parameters relative to start" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>epoch 1/20  loss 1607.7401 (best of 1)  data 1559.2888  fc_r 0.401
-epoch 2/20  loss 1566.4921 (best of 1)  data 1518.0393  fc_r 0.285
-epoch 3/20  loss 1520.7411 (best of 1)  data 1472.2864  fc_r 0.453
-epoch 4/20  loss 1305.2737 (best of 1)  data 1256.8153  fc_r 0.422
-epoch 5/20  loss 1251.4821 (best of 1)  data 1203.0211  fc_r 0.370
-epoch 6/20  loss 1084.9583 (best of 1)  data 1036.4958  fc_r 0.416
-epoch 7/20  loss 1016.7280 (best of 1)  data 968.2639  fc_r 0.394
-epoch 8/20  loss 975.6541 (best of 1)  data 927.1882  fc_r 0.356
-epoch 9/20  loss 1030.0881 (best of 1)  data 981.6164  fc_r 0.463
-epoch 10/20  loss 605.1290 (best of 1)  data 556.6558  fc_r 0.384
-epoch 11/20  loss 798.4872 (best of 1)  data 750.0144  fc_r 0.494
-epoch 12/20  loss 585.6166 (best of 1)  data 537.1458  fc_r 0.417
-epoch 13/20  loss 653.9366 (best of 1)  data 605.4670  fc_r 0.311
-epoch 14/20  loss 752.2876 (best of 1)  data 703.8184  fc_r 0.398
-epoch 15/20  loss 420.4818 (best of 1)  data 372.0108  fc_r 0.432
-epoch 16/20  loss 371.8876 (best of 1)  data 323.4120  fc_r 0.436
-epoch 17/20  loss 450.1601 (best of 1)  data 401.6779  fc_r 0.414
-epoch 18/20  loss 261.1867 (best of 1)  data 212.6923  fc_r 0.502
-epoch 19/20  loss 94.6433 (best of 1)  data 46.1357  fc_r 0.418
-epoch 20/20  loss 206.9932 (best of 1)  data 158.4697  fc_r 0.387
-fit: 103 s
+<img src="../_images/sphx_glr_eg__tmseeg_002.png" srcset="../_images/sphx_glr_eg__tmseeg_002.png" alt="data term (neg. log-likelihood), parameters relative to start" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>epoch 1/20  loss 1607.8640 (best of 1)  data 1559.4127  fc_r 0.401
+epoch 2/20  loss 1566.4861 (best of 1)  data 1518.0332  fc_r 0.285
+epoch 3/20  loss 1520.7642 (best of 1)  data 1472.3094  fc_r 0.453
+epoch 4/20  loss 1305.3077 (best of 1)  data 1256.8494  fc_r 0.422
+epoch 5/20  loss 1251.5342 (best of 1)  data 1203.0732  fc_r 0.370
+epoch 6/20  loss 1084.9636 (best of 1)  data 1036.5012  fc_r 0.416
+epoch 7/20  loss 1016.8033 (best of 1)  data 968.3392  fc_r 0.394
+epoch 8/20  loss 975.7529 (best of 1)  data 927.2870  fc_r 0.356
+epoch 9/20  loss 1030.1853 (best of 1)  data 981.7134  fc_r 0.463
+epoch 10/20  loss 605.1620 (best of 1)  data 556.6888  fc_r 0.384
+epoch 11/20  loss 798.4493 (best of 1)  data 749.9764  fc_r 0.494
+epoch 12/20  loss 585.6889 (best of 1)  data 537.2180  fc_r 0.417
+epoch 13/20  loss 654.0364 (best of 1)  data 605.5668  fc_r 0.311
+epoch 14/20  loss 752.1277 (best of 1)  data 703.6585  fc_r 0.398
+epoch 15/20  loss 420.4296 (best of 1)  data 371.9586  fc_r 0.432
+epoch 16/20  loss 371.9367 (best of 1)  data 323.4610  fc_r 0.436
+epoch 17/20  loss 450.1351 (best of 1)  data 401.6528  fc_r 0.414
+epoch 18/20  loss 261.3186 (best of 1)  data 212.8242  fc_r 0.502
+epoch 19/20  loss 94.6470 (best of 1)  data 46.1394  fc_r 0.418
+epoch 20/20  loss 206.9799 (best of 1)  data 158.4564  fc_r 0.387
+fit: 94 s
 {'a': 111.17, 'b': 44.7, 'g': 92.58, 'cy0': 0.43} sigma = 0.319
 </pre></div>
 </div>
@@ -699,16 +694,16 @@ into the model. Only the scalar parameters are included; the offsets and
 </span>          <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">(95% </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">row</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">q2.5</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> .. </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">row</span></a><span class="p">[</span><span class="s1">'</span><span class="s1">q97.5</span><span class="s1">'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">posterior correlation:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-whobpyt-inference sphx-glr-backref-type-py-property reference internal" href="../documentation/api/inference.html#whobpyt.inference.GaussianPosterior.correlation" title="whobpyt.inference.GaussianPosterior.correlation"><span class="n">post</span><span class="o">.</span><span class="n">correlation</span><span class="o">.</span><span class="n">numpy</span></a><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>laplace: 122 s; refinement rejected: False
-   a:   121.43 +/- 8.78   (95% 105.44 .. 140.23)
-   b:   124.00 +/- 22.61   (95% 84.29 .. 173.17)
-   g:    89.27 +/- 3.94   (95% 81.58 .. 97.12)
- cy0:     0.71 +/- 0.23   (95% 0.35 .. 1.24)
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>laplace: 99 s; refinement rejected: False
+   a:   121.27 +/- 9.10   (95% 104.72 .. 140.81)
+   b:   123.97 +/- 22.45   (95% 84.53 .. 172.95)
+   g:    89.23 +/- 4.26   (95% 80.85 .. 97.70)
+ cy0:     0.72 +/- 0.22   (95% 0.37 .. 1.25)
 posterior correlation:
- [[ 1.   -0.98 -0.99 -0.97]
- [-0.98  1.    0.96  0.99]
- [-0.99  0.96  1.    0.95]
- [-0.97  0.99  0.95  1.  ]]
+ [[ 1.   -0.99 -0.99 -0.97]
+ [-0.99  1.    0.97  0.99]
+ [-0.99  0.97  1.    0.96]
+ [-0.97  0.99  0.96  1.  ]]
 </pre></div>
 </div>
 </section>
@@ -747,7 +742,7 @@ ensemble average (which whitening amplifies).</p>
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.tight_layout.html#matplotlib.pyplot.tight_layout" title="matplotlib.pyplot.tight_layout"><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <img src="../_images/sphx_glr_eg__tmseeg_003.png" srcset="../_images/sphx_glr_eg__tmseeg_003.png" alt="Global field power" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>starting values: r = 0.20, r_channel = 0.25, r_gfp = 0.58, R2 = 0.04, R2_whitened = -0.24
-         fitted: r = 0.07, r_channel = 0.08, r_gfp = 0.55, R2 = -0.01, R2_whitened = -2.47
+         fitted: r = 0.07, r_channel = 0.08, r_gfp = 0.55, R2 = -0.02, R2_whitened = -2.56
 </pre></div>
 </div>
 <p>Butterfly plots and topographies with MNE, at the peaks of the empirical
@@ -809,7 +804,7 @@ parameters the scalar estimates are no longer well identified.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">total run time: </span><span class="si">{</span><a class="sphx-glr-backref-module-time sphx-glr-backref-type-py-function reference external" href="https://docs.python.org/3/library/time.html#time.time" title="time.time"><span class="n">time</span><span class="o">.</span><span class="n">time</span></a><span class="p">(</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">t_start</span></a><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>total run time: 251 s
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>total run time: 205 s
 </pre></div>
 </div>
 </section>
@@ -818,7 +813,7 @@ parameters the scalar estimates are no longer well identified.</p>
 <p>Momi, D., Wang, Z., Griffiths, J.D. (2023). “TMS-evoked responses are driven
 by recurrent large-scale network dynamics.” eLife, 10.7554/eLife.83232.
 <a class="reference external" href="https://doi.org/10.7554/eLife.83232">https://doi.org/10.7554/eLife.83232</a></p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (4 minutes 11.361 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (3 minutes 24.975 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-eg-tmseeg-py">
 <div class="binder-badge docutils container">
 <a class="reference external image-reference" href="https://mybinder.org/v2/gh/JohnGriffiths/whobpyt/gh-pages?urlpath=lab/tree/notebooks/auto_examples/eg__tmseeg.ipynb"><img alt="Launch binder" src="../_images/binder_badge_logo.svg" style="width: 150px;" />
@@ -850,13 +845,22 @@ by recurrent large-scale network dynamics.” eLife, 10.7554/eLife.83232.
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="eg__momi2025.html"
+       href="eg__momi2025_newapi.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Gradients of Excitability and Recurrence Revealed by Stimulation Mapping and Whole-Brain Modelling</p>
+        <p class="prev-next-title">Gradients of excitability and recurrence (Momi et al., 2025) with the current WhoBPyT API</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="legacy/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Original 0.1 examples (legacy API)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

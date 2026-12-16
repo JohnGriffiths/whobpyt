@@ -68,8 +68,8 @@
     <link rel="icon" href="../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Modelling TMS-EEG evoked responses" href="eg__tmseeg.html" />
-    <link rel="prev" title="The Role of Recurrent Network Feedback in TMS-EEG Evoked Responses" href="eg__momi2023.html" />
+    <link rel="next" title="Gradients of excitability and recurrence (Momi et al., 2025) with the current WhoBPyT API" href="eg__momi2025_newapi.html" />
+    <link rel="prev" title="Recurrent network feedback in TMS-EEG evoked responses (current API)" href="eg__momi2023_newapi.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.2.0.dev0" />
@@ -565,22 +565,7 @@ high-order network, a substantial reduction or disappearance of evoked component
 <p>Download data</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="str"><span class="n">data_folder</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-whobpyt-datasets-fetchers sphx-glr-backref-type-py-function reference internal" href="../documentation/api/datasets.html#whobpyt.datasets.fetchers.fetch_egmomi2025" title="whobpyt.datasets.fetchers.fetch_egmomi2025"><span class="n">fetch_egmomi2025</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[1/16] Downloading example-bem
-[2/16] Downloading example-src.fif
-[3/16] Downloading example-trans.fif
-[4/16] Downloading lh.Schaefer2018_200Parcels_7Networks_order.annot
-[5/16] Downloading rh.Schaefer2018_200Parcels_7Networks_order.annot
-[6/16] Downloading sub_dist.pickle
-[7/16] Downloading example_ieeg.fif
-[8/16] Downloading example_Schaefer2018_200Parcels_7Networks_rewritten.nii
-[9/16] Downloading all_eeg_evoked.npy
-[10/16] Downloading all_epo_seeg.pkl
-[11/16] Downloading example_epoched.fif
-[12/16] Downloading dist_Schaefer_1000parcels_7net.pkl
-[13/16] Downloading example-fittingresults.pkl
-[14/16] Downloading dist_Schaefer_1000parcels_7net.pkl
-[15/16] Downloading eeg_template.fif
-[16/16] Downloading model_results.npy
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[1/1] Downloading example-bem
 </pre></div>
 </div>
 </section>
@@ -929,7 +914,7 @@ high-order network, a substantial reduction or disappearance of evoked component
 </span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">elapsed_time</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">end_time</span></a> <span class="o">-</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">start_time</span></a><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Elapsed time: </span><span class="si">{</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">elapsed_time</span></a><span class="si">}</span><span class="s2"> seconds</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_eg__momi2025_006.png" srcset="../_images/sphx_glr_eg__momi2025_006.png" alt="Early response -2-37ms, Late response 37-78ms, Late response 78-400ms" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Elapsed time: 1.9912817478179932 seconds
+<img src="../_images/sphx_glr_eg__momi2025_006.png" srcset="../_images/sphx_glr_eg__momi2025_006.png" alt="Early response -2-37ms, Late response 37-78ms, Late response 78-400ms" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Elapsed time: 1.6562519073486328 seconds
 </pre></div>
 </div>
 </section>
@@ -1225,10 +1210,9 @@ high-order network, a substantial reduction or disappearance of evoked component
 </span><span class="w">
 </span><span class="n">model</span> <span class="o">=</span> <a class="sphx-glr-backref-module-torch-nn sphx-glr-backref-type-py-class reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="torch.nn.Module"><span class="n">RNNJANSEN</span></a><span class="p">(</span><span class="n">params</span><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">node_size</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">node_size</span></a><span class="p">,</span> <span class="n">TRs_per_window</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">TPperWindow</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">step_size</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">step_size</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">output_size</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">output_size</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">tr</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="float"><span class="n">tr</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sc</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sc</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">lm</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">lm</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">dist</span></a><span class="o">=</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">dist</span></a><span class="p">,</span> <span class="n">use_fit_gains</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Renamed /home/runner/.whobpyt/data/eg__momi2025/anatomical/example-bem to /home/runner/.whobpyt/data/eg__momi2025/anatomical/example-bem.fif
-    Average patch normals will be employed in the rotation to the local surface coordinates....
-    Converting to surface-based source orientations...
-    [done]
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Average patch normals will be employed in the rotation to the local surface coordinates....
+Converting to surface-based source orientations...
+[done]
 </pre></div>
 </div>
 <p>Create objective function</p>
@@ -1283,11 +1267,11 @@ with open(load_path, 'rb') as f:
 </ul>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Epoch:  0
 torch.Size([200, 3, 2])
-eeg epoch:  0 loss: 1.8057117 Pseudo FC_cor:  0.5024361815928567 cos_sim:  0.076691028035525
+eeg epoch:  0 loss: 1.7823113 Pseudo FC_cor:  0.4729628449622153 cos_sim:  0.08043789261028261
 Epoch:  1
 torch.Size([200, 3, 2])
-eeg epoch:  1 loss: 0.854103 Pseudo FC_cor:  0.5231732441111738 cos_sim:  0.2569539337873404
-eeg Pseudo FC_cor:  0.8220368275635574 cos_sim:  0.6439191163280066
+eeg epoch:  1 loss: 0.8559788 Pseudo FC_cor:  0.5144398566793347 cos_sim:  0.2625026618753615
+eeg Pseudo FC_cor:  0.8066363135034867 cos_sim:  0.6160825053684722
 No projector specified for this dataset. Please consider the method self.add_proj.
 No projector specified for this dataset. Please consider the method self.add_proj.
 </pre></div>
@@ -1692,7 +1676,7 @@ plt.legend()
 # Show the plot
 plt.show()&quot;&quot;&quot;</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (4 minutes 50.631 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 8.799 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-eg-momi2025-py">
 <div class="binder-badge docutils container">
 <a class="reference external image-reference" href="https://mybinder.org/v2/gh/JohnGriffiths/whobpyt/gh-pages?urlpath=lab/tree/notebooks/auto_examples/eg__momi2025.ipynb"><img alt="Launch binder" src="../_images/binder_badge_logo.svg" style="width: 150px;" />
@@ -1725,20 +1709,20 @@ plt.show()&quot;&quot;&quot;</span><span class="w">
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="eg__momi2023.html"
+       href="eg__momi2023_newapi.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">The Role of Recurrent Network Feedback in TMS-EEG Evoked Responses</p>
+        <p class="prev-next-title">Recurrent network feedback in TMS-EEG evoked responses (current API)</p>
       </div>
     </a>
     <a class="right-next"
-       href="eg__tmseeg.html"
+       href="eg__momi2025_newapi.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Modelling TMS-EEG evoked responses</p>
+        <p class="prev-next-title">Gradients of excitability and recurrence (Momi et al., 2025) with the current WhoBPyT API</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

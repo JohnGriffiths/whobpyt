@@ -513,7 +513,7 @@ learning rate is a relative step; 0.01 is the benchmarked default.</p>
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.title.html#matplotlib.pyplot.title" title="matplotlib.pyplot.title"><span class="n">plt</span><span class="o">.</span><span class="n">title</span></a><span class="p">(</span><span class="s2">&quot;</span><span class="s2">a (blue) and b (orange) for each start; dotted = truth</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.tight_layout.html#matplotlib.pyplot.tight_layout" title="matplotlib.pyplot.tight_layout"><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_eg__api_tour_003.png" srcset="../_images/sphx_glr_eg__api_tour_003.png" alt="a (blue) and b (orange) for each start; dotted = truth" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'a': 101.79034423828125, 'b': 49.38494110107422}
+<img src="../_images/sphx_glr_eg__api_tour_003.png" srcset="../_images/sphx_glr_eg__api_tour_003.png" alt="a (blue) and b (orange) for each start; dotted = truth" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'a': 101.79039764404297, 'b': 49.384952545166016}
 </pre></div>
 </div>
 </section>
@@ -536,8 +536,8 @@ ensembles and a whitened likelihood, <a class="reference internal" href="../docu
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">raw-space correlation:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <a class="sphx-glr-backref-module-whobpyt-inference sphx-glr-backref-type-py-property reference internal" href="../documentation/api/inference.html#whobpyt.inference.GaussianPosterior.correlation" title="whobpyt.inference.GaussianPosterior.correlation"><span class="n">post</span><span class="o">.</span><span class="n">correlation</span><span class="o">.</span><span class="n">numpy</span></a><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>refined estimate: {'a': 99.69, 'b': 50.21}
-{'name': 'a', 'mean': 99.68384552001953, 'std': 0.2147967368364334, 'q2.5': 99.27291870117188, 'median': 99.6794662475586, 'q97.5': 100.12057495117188}
-{'name': 'b', 'mean': 50.20603561401367, 'std': 0.3280259072780609, 'q2.5': 49.56766128540039, 'median': 50.2073974609375, 'q97.5': 50.84628677368164}
+{'name': 'a', 'mean': 99.68402862548828, 'std': 0.21480034291744232, 'q2.5': 99.27310943603516, 'median': 99.67965698242188, 'q97.5': 100.12076568603516}
+{'name': 'b', 'mean': 50.20595932006836, 'std': 0.32805171608924866, 'q2.5': 49.5675163269043, 'median': 50.20733642578125, 'q97.5': 50.846248626708984}
 raw-space correlation:
  [[ 1.   -0.13]
  [-0.13  1.  ]]
@@ -558,8 +558,8 @@ and <code class="docutils literal notranslate"><span class="pre">lr</span></code
 </span><span class="k">for</span> <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">row</span></a> <span class="ow">in</span> <a class="sphx-glr-backref-module-whobpyt-inference sphx-glr-backref-type-py-method reference internal" href="../documentation/api/inference.html#whobpyt.inference.GaussianPosterior.summary" title="whobpyt.inference.GaussianPosterior.summary"><span class="n">vf</span><span class="o">.</span><span class="n">posterior</span><span class="o">.</span><span class="n">summary</span></a><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
 </span>    <span class="nb">print</span><span class="p">(</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="dict"><span class="n">row</span></a><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'name': 'a', 'mean': 99.73176574707031, 'std': 0.41624921560287476, 'q2.5': 98.93666076660156, 'median': 99.72286987304688, 'q97.5': 100.5793228149414}
-{'name': 'b', 'mean': 49.95151138305664, 'std': 0.29053667187690735, 'q2.5': 49.39248275756836, 'median': 49.95294952392578, 'q97.5': 50.51579284667969}
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>{'name': 'a', 'mean': 99.95984649658203, 'std': 0.4196602702140808, 'q2.5': 99.15821075439453, 'median': 99.95088195800781, 'q97.5': 100.81436157226562}
+{'name': 'b', 'mean': 50.094905853271484, 'std': 0.30675527453422546, 'q2.5': 49.50288009643555, 'median': 50.09550857543945, 'q97.5': 50.68410873413086}
 </pre></div>
 </div>
 </section>
@@ -580,7 +580,7 @@ directly, so they run as one batch.</p>
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.tight_layout.html#matplotlib.pyplot.tight_layout" title="matplotlib.pyplot.tight_layout"><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-pyplot sphx-glr-backref-type-py-function reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show" title="matplotlib.pyplot.show"><span class="n">plt</span><span class="o">.</span><span class="n">show</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_eg__api_tour_004.png" srcset="../_images/sphx_glr_eg__api_tour_004.png" alt="Posterior predictive, channel 0" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (2 minutes 13.615 seconds)</p>
+<img src="../_images/sphx_glr_eg__api_tour_004.png" srcset="../_images/sphx_glr_eg__api_tour_004.png" alt="Posterior predictive, channel 0" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 47.065 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-eg-api-tour-py">
 <div class="binder-badge docutils container">
 <a class="reference external image-reference" href="https://mybinder.org/v2/gh/JohnGriffiths/whobpyt/gh-pages?urlpath=lab/tree/notebooks/auto_examples/eg__api_tour.ipynb"><img alt="Launch binder" src="../_images/binder_badge_logo.svg" style="width: 150px;" />

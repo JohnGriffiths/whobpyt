@@ -465,13 +465,6 @@ used in the original example, not a single participant’s complete anatomy.</p>
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sc</span></a> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sc</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sc</span><span class="o">.</span><span class="n">T</span></a><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sc</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">log1p</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sc</span></a><span class="p">)</span> <span class="o">/</span> <a class="sphx-glr-backref-module-numpy-linalg sphx-glr-backref-type-py-function reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html#numpy.linalg.norm" title="numpy.linalg.norm"><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html#numpy.ufunc" title="numpy.ufunc"><span class="n">np</span><span class="o">.</span><span class="n">log1p</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">sc</span></a><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[1/5] Downloading sub_1_leadfield
-[2/5] Downloading stim_weights.npy
-[3/5] Downloading Schaefer2018_200Parcels_7Networks_distance.csv
-[4/5] Downloading Schaefer2018_200Parcels_7Networks_count.csv
-[5/5] Downloading Schaefer2018_200Parcels_7Networks_order_FSLMNI152_2mm.Centroid_RAS.txt
-</pre></div>
-</div>
 </section>
 <section id="choose-stimulation-targets-in-atlas-space">
 <h2>2. Choose stimulation targets in atlas space<a class="headerlink" href="#choose-stimulation-targets-in-atlas-space" title="Link to this heading">#</a></h2>
@@ -763,16 +756,16 @@ work to do.</p>
 </span><a class="sphx-glr-backref-module-whobpyt-inference sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../documentation/api/inference.html#whobpyt.inference.FitResult" title="whobpyt.inference.FitResult"><span class="n">fit</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-whobpyt-inference sphx-glr-backref-type-py-method reference internal" href="../documentation/api/inference.html#whobpyt.inference.Fitter.fit" title="whobpyt.inference.Fitter.fit"><span class="n">fitter</span><span class="o">.</span><span class="n">fit</span></a><span class="p">(</span><a class="sphx-glr-backref-module-numpy sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="numpy.ndarray"><span class="n">training_target</span></a><span class="p">,</span> <span class="n">stimulus</span><span class="o">=</span><a class="sphx-glr-backref-module-torch sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.pytorch.org/docs/stable/tensors.html#torch.Tensor" title="torch.Tensor"><span class="n">training_stimulus</span></a><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">fit_epochs</span></a><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span><span class="w">
 </span>                 <a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">warmup</span></a><span class="o">=</span><a class="sphx-glr-backref-module-builtins sphx-glr-backref-type-py-class sphx-glr-backref-instance reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="int"><span class="n">warmup</span></a><span class="p">,</span> <span class="n">rewarmup</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">52</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>epoch 1/10  loss 29430.1895 (best of 1)  data 29430.1289  fc_r 0.997
-epoch 2/10  loss 17708.4141 (best of 1)  data 17708.3535  fc_r 0.999
-epoch 3/10  loss 10587.2344 (best of 1)  data 10587.1670  fc_r 0.999
-epoch 4/10  loss 6995.7212 (best of 1)  data 6995.6484  fc_r 0.999
-epoch 5/10  loss 5852.1196 (best of 1)  data 5852.0425  fc_r 1.000
-epoch 6/10  loss 6018.7383 (best of 1)  data 6018.6597  fc_r 0.999
-epoch 7/10  loss 6396.7373 (best of 1)  data 6396.6592  fc_r 1.000
-epoch 8/10  loss 6507.4023 (best of 1)  data 6507.3257  fc_r 0.999
-epoch 9/10  loss 6176.8271 (best of 1)  data 6176.7529  fc_r 1.000
-epoch 10/10  loss 5871.3335 (best of 1)  data 5871.2607  fc_r 0.999
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>epoch 1/10  loss 29406.6602 (best of 1)  data 29406.5996  fc_r 0.997
+epoch 2/10  loss 17680.4121 (best of 1)  data 17680.3496  fc_r 0.999
+epoch 3/10  loss 10567.9385 (best of 1)  data 10567.8711  fc_r 0.999
+epoch 4/10  loss 6984.7720 (best of 1)  data 6984.6992  fc_r 0.999
+epoch 5/10  loss 5849.9590 (best of 1)  data 5849.8818  fc_r 1.000
+epoch 6/10  loss 6022.9922 (best of 1)  data 6022.9141  fc_r 0.999
+epoch 7/10  loss 6400.5498 (best of 1)  data 6400.4717  fc_r 1.000
+epoch 8/10  loss 6508.6807 (best of 1)  data 6508.6045  fc_r 0.999
+epoch 9/10  loss 6173.2842 (best of 1)  data 6173.2100  fc_r 1.000
+epoch 10/10  loss 5868.6753 (best of 1)  data 5868.6025  fc_r 0.999
 </pre></div>
 </div>
 <p>Adam stops about one step (1%) from the mode, or further after a short
@@ -813,8 +806,8 @@ mode depend slightly on its particular noise realization.</p>
 </span>    <a class="sphx-glr-backref-module-matplotlib-axes sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.legend.html#matplotlib.axes.Axes.legend" title="matplotlib.axes.Axes.legend"><span class="n">ax</span><span class="o">.</span><span class="n">legend</span></a><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w">
 </span><a class="sphx-glr-backref-module-matplotlib-figure sphx-glr-backref-type-py-method reference external" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.tight_layout.html#matplotlib.figure.Figure.tight_layout" title="matplotlib.figure.Figure.tight_layout"><span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_eg__getting_started_connectome_006.png" srcset="../_images/sphx_glr_eg__getting_started_connectome_006.png" alt="Training loss, Parameter b, Parameter g" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>b: generating 50, prior median 55, Adam 50.24, posterior 49.98 +/- 0.03 (95% interval 49.9 to 50.1)
-g: generating 100, prior median 90, Adam 100.56, posterior 100.04 +/- 0.02 (95% interval 100.0 to 100.1)
+<img src="../_images/sphx_glr_eg__getting_started_connectome_006.png" srcset="../_images/sphx_glr_eg__getting_started_connectome_006.png" alt="Training loss, Parameter b, Parameter g" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>b: generating 50, prior median 55, Adam 50.24, posterior 49.99 +/- 0.03 (95% interval 49.9 to 50.1)
+g: generating 100, prior median 90, Adam 100.55, posterior 100.04 +/- 0.02 (95% interval 100.0 to 100.1)
 posterior correlation of log b and log g: -0.02
 Newton steps taken: 2 | rejected: False
 </pre></div>
@@ -978,7 +971,7 @@ workflow and published recurrent-feedback analyses are in <a class="reference in
 <p>Reference: Momi D, Wang Z, Griffiths JD (2023), <em>TMS-evoked responses are
 driven by recurrent large-scale network dynamics</em>, eLife 12:e83232.
 <a class="reference external" href="https://doi.org/10.7554/eLife.83232">https://doi.org/10.7554/eLife.83232</a></p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (2 minutes 52.082 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (2 minutes 1.566 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-eg-getting-started-connectome-py">
 <div class="binder-badge docutils container">
 <a class="reference external image-reference" href="https://mybinder.org/v2/gh/JohnGriffiths/whobpyt/gh-pages?urlpath=lab/tree/notebooks/auto_examples/eg__getting_started_connectome.ipynb"><img alt="Launch binder" src="../_images/binder_badge_logo.svg" style="width: 150px;" />

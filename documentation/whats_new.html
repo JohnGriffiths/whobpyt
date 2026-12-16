@@ -767,6 +767,12 @@ simulation and fit is reproducible.</p>
 <p><code class="xref py py-mod docutils literal notranslate"><span class="pre">whobpyt.compat</span></code> converts legacy parameters
 (<a class="reference internal" href="api/compat.html#whobpyt.compat.param_from_legacy" title="whobpyt.compat.param_from_legacy"><code class="xref py py-func docutils literal notranslate"><span class="pre">param_from_legacy()</span></code></a>) and stimulus arrays
 (<a class="reference internal" href="api/compat.html#whobpyt.compat.stimulus_from_legacy" title="whobpyt.compat.stimulus_from_legacy"><code class="xref py py-func docutils literal notranslate"><span class="pre">stimulus_from_legacy()</span></code></a>).</p>
+<p>The 0.1 examples are kept, with their code unchanged, in
+<a class="reference internal" href="../auto_examples/legacy/index.html#examples-legacy"><span class="std std-ref">Original 0.1 examples (legacy API)</span></a>. With the same random seed they print the same numbers
+on 0.2 as on 0.1, and <code class="docutils literal notranslate"><span class="pre">tests/test_legacy_imports.py</span></code> checks that every 0.1
+module still imports. Each paper replication also has a current-API companion
+(<a class="reference internal" href="../auto_examples/eg__momi2023_newapi.html#ex-momi2023-newapi"><span class="std std-ref">Recurrent network feedback in TMS-EEG evoked responses (current API)</span></a>, <a class="reference internal" href="../auto_examples/eg__momi2025_newapi.html#ex-momi2025-newapi"><span class="std std-ref">Gradients of excitability and recurrence (Momi et al., 2025) with the current WhoBPyT API</span></a>,
+<a class="reference internal" href="../auto_examples/eg__ismail2026_newapi.html#ex-ismail2026-newapi"><span class="std std-ref">Ismail et al. 2026 with the current API: language lateralization</span></a>) that checks the new model against the archived one.</p>
 </section>
 </section>
 <section id="bayesian-inference">
@@ -801,7 +807,8 @@ the exact Hessian, little memory), debiased for noise ensembles.</p></td>
 <tr class="row-even"><td><p><a class="reference internal" href="api/inference.html#whobpyt.inference.VariationalFitter" title="whobpyt.inference.VariationalFitter"><code class="xref py py-class docutils literal notranslate"><span class="pre">VariationalFitter</span></code></a></p></td>
 <td><p>Mean-field, low-rank or full-rank Gaussian <em>q</em>, fitted through the
 same windowed loop.</p></td>
-<td><p>Non-Gaussian-ish posteriors; a check on Laplace.</p></td>
+<td><p>A check on Laplace (start narrow, 100+ epochs). Benchmarked: not
+better calibrated than Laplace; mean-field too narrow.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="api/inference.html#module-whobpyt.inference.npe" title="whobpyt.inference.npe"><code class="xref py py-mod docutils literal notranslate"><span class="pre">npe</span></code></a></p></td>
 <td><p>Neural posterior estimation: simulate a bank from the prior, train a
