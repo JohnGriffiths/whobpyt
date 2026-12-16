@@ -858,8 +858,12 @@ and marginalise it in NPE.</p></li>
 <a class="reference internal" href="api/analysis.html#whobpyt.analysis.FCPCA" title="whobpyt.analysis.FCPCA"><code class="xref py py-class docutils literal notranslate"><span class="pre">FCPCA</span></code></a>.</p></li>
 </ul>
 <p>On held-out simulations NPE recovers global coupling with r = 0.99 and
-calibrated intervals at 66 regions, and runs at 200 regions with 401
-inferred quantities (global and regional parameters, node gains).</p>
+calibrated intervals at 66 regions. At 200 regions, with 401 inferred
+quantities (global and regional parameters, node gains) and 195,000
+training simulations, it matches or beats the prototype it replaces:
+calibrated 90% intervals (coverage 0.91–0.99 for the global parameters),
+global coupling recovered with r = 0.94 against 0.87, and a slightly
+better validation likelihood (<code class="docutils literal notranslate"><span class="pre">benchmarks/README.md</span></code>).</p>
 <figure class="align-default" id="id5">
 <a class="wn-figure reference internal image-reference" href="../_images/fmri_npe.png"><img alt="NPE recovery of fMRI parameters" class="wn-figure" src="../_images/fmri_npe.png" style="width: 100%;" />
 </a>
