@@ -212,7 +212,9 @@ print(f"total run time {time.time() - t_start:.0f} s")
 #   FC alone gives r = 0.90 / 0.88.
 # * Region-specific parameters, such as ``node_gain`` in
 #   :class:`~whobpyt.models.WongWang`, need region-level statistics
-#   (:func:`whobpyt.analysis.bold_node_summaries`).
+#   (:func:`whobpyt.analysis.bold_node_summaries`). The
+#   :ref:`200-region example <ex-fmri-npe-200>` shows which of them can be
+#   recovered from a single scan, and why.
 # * For empirical data, compute ``bold_summaries`` on the preprocessed BOLD
 #   (regions x TRs), with the same number of TRs as the simulations.
 plt.show()

@@ -404,7 +404,9 @@ quantities (global and regional parameters, node gains) and 195,000
 training simulations, it matches or beats the prototype it replaces:
 calibrated 90% intervals (coverage 0.91–0.99 for the global parameters),
 global coupling recovered with r = 0.94 against 0.87, and a slightly
-better validation likelihood (``benchmarks/README.md``).
+better validation likelihood. The :ref:`200-region example <ex-fmri-npe-200>`
+shows which parameters this works for, and why the regional node gains
+remain weakly identified.
 
 .. figure:: /_static/whatsnew/fmri_npe.png
    :alt: NPE recovery of fMRI parameters
@@ -544,6 +546,12 @@ New tutorials
 
       Wong-Wang and neural posterior estimation.
 
+   .. grid-item-card:: fMRI at 200 regions
+      :link: ex-fmri-npe-200
+      :link-type: ref
+
+      401 unknowns per subject: what can be recovered, and why.
+
 
 Known limitations
 =================
@@ -557,7 +565,9 @@ yourself:
   expect wide intervals.
 * Real TMS-EEG fits explain about a third of the variance of held-out
   trials (split-half test r ≈ 0.6, against a noise ceiling of 0.93).
-* At 200 regions, NPE needs on the order of 10⁵ simulations for the
-  regional parameters.
+* At 200 regions, NPE needs on the order of 10⁵ simulations, and the
+  regional node gains are only weakly recovered from one 20-minute scan
+  (r ≈ 0.25): their effect on the data is about the size of single-scan
+  noise (:ref:`ex-fmri-npe-200`).
 * Not yet benchmarked: GPU runs, fitting ``mu``, FC/PSD objectives on
   evoked data.

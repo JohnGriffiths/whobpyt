@@ -308,7 +308,7 @@ and with the posterior-mean connectome (share of simulations improved).
   the prototype.** Validation NLL 330.5 (v2) and 323.4 (PCA) against 332.5
   and 326.7. Calibration g / g_EE / η / δ 0.95 / 0.92–0.93 / 0.86–0.89 /
   0.93–0.94 (prototype 0.95–0.96 / 0.92 / 0.86–0.90 / 0.93–0.94);
-  `sigma_in` 0.91 (v2, slightly overconfident) and 0.99 (PCA), prototype
+  `sigma_in` 0.91 (v2; too low near the top of its range) and 0.99 (PCA), prototype
   0.95 and 0.98. g r 0.94–0.95 on the cohort (prototype 0.87–0.88; MAE 5.5
   vs 8.2) and 0.89–0.90 on real SCs (0.92–0.94). g_EE caught up: r 0.58–0.65
   cohort, 0.56–0.63 real SC (prototype 0.56–0.57 and 0.71–0.72). δ r
@@ -329,6 +329,16 @@ and with the posterior-mean connectome (share of simulations improved).
   posterior-mean connectome there. This is the pool-memorisation effect the
   prototype found (its fix: `ConnectomePrior(sig_pool_eps=...)`,
   `--pool-eps`). With fewer training pairs the effect is smaller.
+
+**Why the results look like this:** `examples/eg__fmri_npe_200.py` (docs
+gallery, "fMRI at 200 regions") measures how far each unknown moves the
+summary statistics compared with the noise of one scan. It also plots the
+results above from `results/rww200/figdata.npz` (written by
+`rww200.py figdata`; synthetic quantities only). The global parameters move
+the statistics by about 100 noise units, and δ by about 30 per region.
+η moves them by about 1 per region, so it is weakly identified from one
+scan whatever the bank size. `g` and `g_EE` move the statistics in almost the
+same direction (cosine 0.99), which is why `g_EE` recovery stays partial.
 
 **Differences from the prototype** (none should change the metrics beyond noise):
 - Training set size: the prototype used 200 bank files (194,560 training

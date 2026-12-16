@@ -37,6 +37,7 @@ Usage (see ``benchmarks/README.md`` for the slurm commands)::
     python benchmarks/rww200.py train --pca 0        # and --pca 500
     python benchmarks/rww200.py evaluate --pca 0     # and --pca 500
     python benchmarks/rww200.py report
+    python benchmarks/rww200.py figdata   # arrays for examples/eg__fmri_npe_200.py
 """
 
 from __future__ import annotations
@@ -328,6 +329,68 @@ def evaluate(pca_k, threads, data=None, n_sbc_draws=500, n_draws=2000, n_train=N
     return res
 
 
+def figdata(threads, data=None, n_draws=500, out=None):
+    """Small arrays for the gallery example ``examples/eg__fmri_npe_200.py``.
+
+    Synthetic quantities only: truths, posterior means / sds / ranks of the
+    global parameters, per-simulation recovery scores of the regional ones,
+    the regional noise pattern of one example simulation (a prior draw), and
+    the training curves. No connectome or node-gain vector (both are derived
+    from HCP subjects) is stored.
+    """
+    from whobpyt.analysis import FCPCA
+    from whobpyt.inference import NPEEstimator
+    torch.set_num_threads(threads)
+    template, _, _, _ = load_sc(data)
+    m = make_model(template)
+    D = {}
+    for t in ("v2", "pca500"):
+        for n_train in (40, 80, 200):
+            p = OUT / f"npe_{tag(int(t[3:]) if t != 'v2' else 0, n_train)}.pt"
+            est = NPEEstimator.load(p)
+            D[f"{t}_n{n_train}_val_nll"] = np.asarray(est.info["val_nll"][0], np.float32)
+            D[f"{t}_n{n_train}_n_train"] = est.info["n_train"]
+            e = json.loads((OUT / f"eval_{tag(int(t[3:]) if t != 'v2' else 0, n_train)}.json").read_text())
+            D[f"{t}_n{n_train}_eval"] = json.dumps(e)
+        est = NPEEstimator.load(OUT / f"npe_{tag(int(t[3:]) if t != 'v2' else 0, 200)}.pt")
+        pca = None if not est.extra.get("fc_pca") else FCPCA.from_state(est.extra["fc_pca"])
+        sets = {"sbc": load_features([f"bank_{k:03d}" for k in SBC_TASKS], pca)}
+        for nm in ("cohort", "realsc"):
+            d = load_file(nm)
+            F = d["F"] if pca is None else torch.cat([d["F"], pca.transform(d["FC"].float())], 1)
+            sets[nm] = (d["theta"], F)
+        for nm, (theta, F) in sets.items():
+            T = values(m, theta)
+            g = {k: dict(truth=T[k], mean=[], sd=[], rank=[], q05=[], q95=[])
+                 for k in ("g", "g_EE", "sigma_in")}
+            r_eta, r_delta, hist_eta, hist_delta = [], [], np.zeros(20), np.zeros(20)
+            for i in range(len(F)):
+                s = values(m, est.sample(F[i], n_draws, seed=20_000 + i))
+                for k, v in g.items():
+                    x = s[k].ravel()
+                    v["mean"].append(x.mean()); v["sd"].append(x.std())
+                    v["rank"].append(float((x < T[k][i].item()).mean()))
+                    q = np.percentile(x, [5, 95]); v["q05"].append(q[0]); v["q95"].append(q[1])
+                for k, rr, hh in (("node_gain", r_eta, hist_eta), ("sigma_in_dev", r_delta, hist_delta)):
+                    rr.append(_corr(s[k].mean(0), T[k][i]))
+                    hh += np.histogram((s[k] < T[k][i]).mean(0), bins=20, range=(0, 1))[0]
+                if nm == "sbc" and i == 7:   # example simulation: regional noise pattern
+                    D[f"{t}_example_delta_truth"] = T["sigma_in_dev"][i].astype(np.float32)
+                    D[f"{t}_example_delta_mean"] = s["sigma_in_dev"].mean(0).astype(np.float32)
+                    D[f"{t}_example_delta_sd"] = s["sigma_in_dev"].std(0).astype(np.float32)
+            for k, v in g.items():
+                for q, a in v.items():
+                    D[f"{t}_{nm}_{k}_{q}"] = np.asarray(a, np.float32).ravel()
+            D[f"{t}_{nm}_r_eta"] = np.asarray(r_eta, np.float32)
+            D[f"{t}_{nm}_r_delta"] = np.asarray(r_delta, np.float32)
+            D[f"{t}_{nm}_rankhist_eta"] = hist_eta
+            D[f"{t}_{nm}_rankhist_delta"] = hist_delta
+            print(t, nm, len(F), flush=True)
+    path = Path(out) if out else OUT / "figdata.npz"
+    np.savez_compressed(path, **D)
+    print(path, path.stat().st_size / 1e6, "MB", flush=True)
+
+
 #: Prototype results: ``out_emp`` (v2 features) and ``out_emp_pca`` (v2 + FC-PCA 500),
 #: from their ``summary.json`` (also in STATUS.md, "Empirical-SC NPE ...").
 PROTOTYPE = {
@@ -384,7 +447,7 @@ def report():
 
 def main(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=["bank", "train", "evaluate", "report"])
+    p.add_argument("stage", choices=["bank", "train", "evaluate", "report", "figdata"])
     p.add_argument("--index", type=int, help="bank: slurm array index into tasks()")
     p.add_argument("--task", help="bank: task number, 'cohort' or 'realsc'")
     p.add_argument("--n-train-tasks", type=int, default=N_TRAIN_TASKS)
@@ -409,6 +472,8 @@ def main(argv=None):
         train(a.pca, a.n_train_tasks, a.max_epochs, a.threads)
     elif a.stage == "evaluate":
         evaluate(a.pca, a.threads, a.data, n_train=a.n_train_tasks)
+    elif a.stage == "figdata":
+        figdata(a.threads, a.data)
     else:
         report()
 
